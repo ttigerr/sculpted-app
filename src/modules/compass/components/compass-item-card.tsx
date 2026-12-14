@@ -14,7 +14,7 @@ type CompassItemProps = {
   setValue: (val: number) => void;
   isDisable: boolean;
   note: any;
-  setNote: (val: String) => void;
+  setNote: (val: string) => void;
 };
 
 const CompassItem: React.FC<CompassItemProps> = ({ 

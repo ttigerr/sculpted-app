@@ -7,7 +7,7 @@ import {Text} from 'src/modules/core/ui-library';
 
 const CustomProgressBar: React.FC<ProgressBarProps> = ({
     color,
-    progress,
+    progress = 0,
     style,
 }) => (
     <View style={styles.progressBarContainer}>

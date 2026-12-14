@@ -6,25 +6,25 @@ import {Separator, Text} from 'src/modules/core/ui-library';
 import Icon from 'src/modules/core/components/icon';
 import {theme} from 'src/config/theme';
 import {SCREEN_WIDTH} from 'src/consts/constants';
-import useCompass from '../home/useCompass';
-import { NavigationPropsType } from 'src/utils/types';
 import moment from 'moment';
 
-const CompassScore = ( props : NavigationPropsType & {
+const CompassScore = ( props : {
   // Props declaration
   segments?: number[],
   colors?: string[],
   virtue?: string[],
+  // Day shown, 'YYYY-MM-DD'; defaults to today.
+  selectedDate?: string | null,
 }) => {
 
   const {
     segments = [0,0,0],
     colors = [theme.colors.virtueColor1, theme.colors.virtueColor2, theme.colors.virtueColor3],
     virtue = ["", "", ""],
+    selectedDate = moment().format('YYYY-MM-DD'),
   } = props;
 
   const [showWidget, setShowWidget] = useState(false);
-  const {selectedDate, handledateFilter} = useCompass(props);
   const isToday = moment(selectedDate, 'YYYY-MM-DD').isSame(moment(), 'day');
   const selectedDayName = moment(selectedDate, 'YYYY-MM-DD').format('dddd');
 
@@ -58,7 +58,7 @@ const CompassScore = ( props : NavigationPropsType & {
             <View style={styles.chartBox}>
               {[0, 1, 2].map((value, index) => (
                 <ProgressCircle
-                  key={value.id}
+                  key={value}
                   style={[
                     styles.progressCircle,
                     {

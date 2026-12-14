@@ -125,6 +125,7 @@ const DayPicker: React.FC<DayPickerProps> = ({
 };
 
 const styles = StyleSheet.create({
+  scrollContainer: {},
   dateContainer: {
     width: 60,
     height: 67,

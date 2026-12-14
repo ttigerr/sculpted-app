@@ -45,13 +45,13 @@ type CounterButtonProps = {
                 ) : (
                     <>
                         <Pressable onPress={handleDecrement} style={styles.iconWrapper} disabled={disable}>
-                            <Icon name="minus" size="normal" color="#B0B0B0" />
+                            <Icon name="minus" size="normal" />
                         </Pressable>
                         <Text variant="body" style={styles.text}>
                             {`${value ?? 0}/${maxValue}`}
                         </Text>
                         <Pressable onPress={handleIncrement} style={styles.iconWrapper} disabled={disable}>
-                            <Icon name="plus" size="small" color="#F58541" />
+                            <Icon name="plus" size="small" />
                         </Pressable>
                     </>
                 )}

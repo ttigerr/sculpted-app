@@ -3,10 +3,9 @@ import {View, TextInput, StyleSheet, Keyboard} from 'react-native';
 import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {Controller, Control, FieldValues} from 'react-hook-form';
-import {OtpValue} from 'src/utils/types';
 
 type OtpInputProps = {
-  control: Control;
+  control: Control<any>;
   name: string;
   rules: FieldValues;
 };
@@ -41,15 +40,16 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
   };
    
 
+  // 0 means "empty": the box shows nothing for it.
   const handleBackspace = (
     e: any,
     index: number,
-    otp: OtpValue,
-    onChange: (value: OtpValue) => void,
+    otp: number[],
+    onChange: (value: number[]) => void,
   ) => {
     if (e.nativeEvent.key === 'Backspace' && index > 0) {
-      const newOtp: OtpValue = [...otp] as OtpValue;
-      newOtp[index] = '';
+      const newOtp = [...otp];
+      newOtp[index] = 0;
       onChange(newOtp);
       inputs.current[index - 1]?.focus();
     }
@@ -62,7 +62,7 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
       defaultValue={[0, 0, 0, 0]}
       rules={rules}
       render={({field: {onChange, value}}) => {
-        const otp = Array.isArray(value) && value.length === 4 ? value as OtpValue : [0, 0, 0, 0];
+        const otp: number[] = Array.isArray(value) && value.length === 4 ? value : [0, 0, 0, 0];
         return (
           <View style={styles.container}>
             {otp.map((digit, index) => (

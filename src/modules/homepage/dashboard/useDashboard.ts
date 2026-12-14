@@ -18,7 +18,8 @@ const useDashboard = (props: NavigationPropsType) => {
 
     // Calculate total score and progress
     const totalScore = compassData.map(item => item.virtue1Score + item.virtue2Score + item.virtue3Score);
-    const progress = totalScore.map(total => Math.floor((total / 30) * 100));
+    // compassData holds today's entry only; 0 when there's none yet.
+    const progress = totalScore.length ? Math.floor((totalScore[0] / 30) * 100) : 0;
 
     // Placeholder if no data
     const placeholderData = Array.from({ length: 3 }, (_, index) => ({

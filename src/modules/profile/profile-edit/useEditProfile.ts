@@ -28,9 +28,9 @@ const useEditProfile = (navigationProps: NavigationPropsType) => {
   }, [setOpen]);
 
   const onConfirmDate = React.useCallback(
-    date => {
+    (date: Date) => {
       setOpen(false);
-      setDate(date);
+      setDate(moment(date));
     },
     [setOpen, setDate],
   );

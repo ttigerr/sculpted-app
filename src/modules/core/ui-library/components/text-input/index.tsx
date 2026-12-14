@@ -13,9 +13,15 @@ import Text from '../text';
 import Icon from 'src/modules/core/components/icon';
 import { RFValue } from 'react-native-responsive-fontsize';
 
-type MtxInputPropsType = React.ComponentPropsWithRef<typeof TextInputBase> & {
+// Extra props are passed through to react-native-paper's TextInput.
+type PaperInputProps = Omit<
+  React.ComponentPropsWithoutRef<typeof PaperTextInput>,
+  'label' | 'left' | 'right' | 'disabled' | 'style' | 'mode' | 'theme'
+>;
+
+type MtxInputPropsType = PaperInputProps & {
   placeholder?: string;
-  label: string;
+  label?: string;
   name: string;
   type?: 'password' | 'phone' | 'text';
   style?: TextStyle;
@@ -38,7 +44,7 @@ type MtxInputPropsType = React.ComponentPropsWithRef<typeof TextInputBase> & {
     | 'web-search'
     | 'visible-password';
   customFunction?: Function;
-  control?: Control<FieldValues> | undefined;
+  control?: Control<any>;
   rules?: Object;
   maxLength?: number;
   autoCapitalize?: 'sentences' | 'none' | 'words' | 'characters';
@@ -149,6 +155,7 @@ const TextInput = forwardRef<TextInputBase, MtxInputPropsType>(
 export default TextInput;
 
 const styles = StyleSheet.create({
+  container: {},
   label: {
     flex: 1,
     color: theme.colors.textInputColor,

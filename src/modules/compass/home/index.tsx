@@ -32,6 +32,7 @@ const CompassHome = (props: NavigationPropsType) => {
         handledateFilter,
         isDisable,
         updateVirtueNotes,
+        selectedDate,
     } = useCompass(props)
 
     return (
@@ -61,7 +62,8 @@ const CompassHome = (props: NavigationPropsType) => {
                 {compassData.length !== 0? (
                     <ScrollView style={styles.container} ref={scrollViewRef}>
                         {/* CompassScore with updated scores */}
-                        <CompassScore 
+                        <CompassScore
+                            selectedDate={selectedDate}
                             segments={[
                                 compassData[0]?.virtue1Score || 0,
                                 compassData[0]?.virtue2Score || 0,

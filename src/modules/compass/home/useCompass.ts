@@ -83,7 +83,8 @@ const useCompass = (props: NavigationPropsType) => {
     );
 
     const handledateFilter = useCallback(
-        (day: { dateString: string }) => applyDateFilter(allEntries, day.dateString),
+        (day: { dateString: string | null }) =>
+            applyDateFilter(allEntries, day.dateString ?? moment().format('YYYY-MM-DD')),
         [allEntries, applyDateFilter],
     );
 

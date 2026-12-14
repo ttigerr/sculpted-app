@@ -6,6 +6,8 @@ import {
   TouchableWithoutFeedback,
   TextInput,
   Pressable,
+  NativeSyntheticEvent,
+  TextLayoutEventData,
 } from 'react-native';
 import {theme} from 'src/config/theme';
 import {Separator, Text} from 'src/modules/core/ui-library';
@@ -16,7 +18,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import {PanGestureHandler} from 'react-native-gesture-handler';
+import {PanGestureHandler, PanGestureHandlerGestureEvent} from 'react-native-gesture-handler';
 import {SCREEN_WIDTH} from 'src/consts/constants';
 import {RFValue} from 'react-native-responsive-fontsize';
 import Icon from 'src/modules/core/components/icon';
@@ -85,7 +87,7 @@ const TaskItem: React.FC<
     transform: [{translateX: backgroundTranslateX.value}],
   }));
 
-  const handleGestureEvent = ({nativeEvent}) => {
+  const handleGestureEvent = ({nativeEvent}: PanGestureHandlerGestureEvent) => {
     if (
       nativeEvent.translationX < 0 &&
       nativeEvent.translationX >= MAX_SWIPE_DISTANCE
@@ -105,7 +107,7 @@ const TaskItem: React.FC<
   };
 
   // to handle number of lines in text's scescription
-  const onTextLayout = useCallback(event => {
+  const onTextLayout = useCallback((event: NativeSyntheticEvent<TextLayoutEventData>) => {
     setNumberOfLines(event.nativeEvent.lines.length);
   }, []);
 

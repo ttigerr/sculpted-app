@@ -6,7 +6,7 @@ import {theme} from 'src/config/theme';
 import { RFValue } from "react-native-responsive-fontsize";
 
 type CardPropItems = {
-    width: number,
+    width?: number,
 }
 const Card : React.FC<CardProps & CardPropItems> = ({
     width,

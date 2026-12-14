@@ -1,17 +1,16 @@
 // ListGroup.tsx
 import * as React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { theme } from 'src/config/theme';
+import { theme, fontConfig } from 'src/config/theme';
 import { RFValue } from 'react-native-responsive-fontsize';
 import ListItem from '../list-item';
 
 export type ListItemProps = {
   title: string;
-  variant?: string;
+  variant?: keyof typeof fontConfig;
   left?: React.ReactNode;
   right?: React.ReactNode;
   onPress?: () => void;
-  children: any,
 };
 
 type ListGroupProps = {

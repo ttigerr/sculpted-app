@@ -10,11 +10,13 @@ import {Text} from '../../';
 import styles from './styles';
 import {RFValue} from 'react-native-responsive-fontsize';
 
-type UIButtonProps = PaperButtonProps & {
+type UIButtonProps = Omit<PaperButtonProps, 'children' | 'mode'> & {
   label?: string;
   loading?: boolean;
   height?: number;
+  buttonFontSize?: number;
   mode?: 'outlined' | 'contained';
+  children?: React.ReactNode;
 };
 
 const Button: React.FC<UIButtonProps> = ({
@@ -26,9 +28,11 @@ const Button: React.FC<UIButtonProps> = ({
   loading = false,
   children,
   height,
+  buttonFontSize,
   ...rest
 }) => {
   const buttonOpacity = disabled ? 0.8 : 1;
+  const labelStyle = [styles.buttonText, buttonFontSize ? {fontSize: buttonFontSize} : null];
   return mode == 'outlined' ? (
     <PaperButton
       mode="outlined"
@@ -37,7 +41,7 @@ const Button: React.FC<UIButtonProps> = ({
       style={[styles.outlinedContainer, { height: height, opacity: buttonOpacity }, style]}
       {...rest}>
       {label ? (
-        <Text style={styles.buttonText} variant="button">
+        <Text style={labelStyle} variant="button">
           {label}
         </Text>
       ) : (
@@ -56,7 +60,7 @@ const Button: React.FC<UIButtonProps> = ({
         onPress={onPress}
         style={[styles.containedContainer, {height: height}]}
         {...rest}>
-        {label ? <Text variant="button" style={styles.buttonText}>{label}</Text> : children}
+        {label ? <Text variant="button" style={labelStyle}>{label}</Text> : children}
       </PaperButton>
     </LinearGradient>
   );

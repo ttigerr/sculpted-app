@@ -210,7 +210,7 @@ const Journal = (props : NavigationPropsType) => {
                         <Divider style={styles.divider}/>
                     </View>
                     <Separator height={RFValue(15)}/>
-                    <AddNotesButton color={"#42DBF0"} note={note} setNote={setNote}/>
+                    <AddNotesButton note={note} setNote={setNote}/>
                     <Separator height={RFValue(15)}/>
 
                     {/* To-Do list's add task content */}

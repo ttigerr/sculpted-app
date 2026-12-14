@@ -8,12 +8,18 @@ import {
   Modal,
   Pressable,
 } from 'react-native';
-import {Button} from 'react-native-paper';
-import moment from 'moment';
+import {IconButton} from 'react-native-paper';
+import moment, {Moment} from 'moment';
 import {SCREEN_HEIGHT} from 'src/consts/constants';
 import {theme} from 'src/config/theme';
 
-const CalendarPicker = ({selectedDate, onDateSelect, isVisible}) => {
+type CalendarPickerProps = {
+  selectedDate?: Date | Moment | string | null;
+  onDateSelect: (date: Moment) => void;
+  isVisible: boolean;
+};
+
+const CalendarPicker = ({selectedDate, onDateSelect, isVisible}: CalendarPickerProps) => {
   const [currentDate, setCurrentDate] = useState(
     moment(selectedDate || moment()),
   );
@@ -47,14 +53,14 @@ const CalendarPicker = ({selectedDate, onDateSelect, isVisible}) => {
   };
 
   // Change month handler
-  const changeMonth = direction => {
+  const changeMonth = (direction: 'prev' | 'next') => {
     setCurrentDate(prevDate =>
       prevDate.clone().add(direction === 'next' ? 1 : -1, 'month'),
     );
   };
 
   // Change year handler
-  const changeYear = year => {
+  const changeYear = (year: number) => {
     setCurrentDate(prevDate => prevDate.clone().year(year));
     setIsYearPickerVisible(false);
   };
@@ -96,13 +102,13 @@ const CalendarPicker = ({selectedDate, onDateSelect, isVisible}) => {
         <View style={styles.container}>
           {/* Header */}
           <View style={styles.header}>
-            <Button onPress={() => changeMonth('prev')} icon="chevron-left" />
+            <IconButton onPress={() => changeMonth('prev')} icon="chevron-left" />
             <TouchableOpacity onPress={() => setIsYearPickerVisible(true)}>
               <Text style={styles.headerText}>
                 {currentDate.format('MMMM YYYY')}
               </Text>
             </TouchableOpacity>
-            <Button onPress={() => changeMonth('next')} icon="chevron-right" />
+            <IconButton onPress={() => changeMonth('next')} icon="chevron-right" />
           </View>
 
           {/* Days of the Week */}

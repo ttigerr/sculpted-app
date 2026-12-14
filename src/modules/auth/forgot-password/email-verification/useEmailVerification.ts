@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import { NavigationPropsType } from 'src/utils/types';
 import { useForm, FieldValues } from 'react-hook-form';
 import { navigationScreenNames } from 'src/utils/navigation-screen-names';
-import { Keyboard } from 'react-native';
+import { Keyboard, ScrollView } from 'react-native';
 import Toast from 'react-native-toast-message';
 import { TOAST_EMAIL_CONFIG } from 'src/consts/constants';
 import { resendOtpMockApiCall } from 'src/utils/api/mock-api-call';
@@ -15,7 +15,7 @@ type EmailVerificationFormData = FieldValues & {
 
 const useEmailVerification = (navigationProps: NavigationPropsType) => {
   const { navigation } = navigationProps;
-  const scrollViewRef = useRef(null);
+  const scrollViewRef = useRef<ScrollView>(null);
   const [source, setSource] = useState(''); // default fallback
   const OTP_EXAMPLE_EMAIL = "shiai@asdd.com";
   const [isLoading, setIsLoading] = useState(false);

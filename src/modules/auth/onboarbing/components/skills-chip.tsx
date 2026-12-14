@@ -4,7 +4,7 @@ import {Chip, Text} from 'src/modules/core/ui-library';
 import {ChipProps} from 'react-native-paper';
 import { RFValue } from 'react-native-responsive-fontsize';
 
-type ItemProps = ChipProps & {
+type ItemProps = Omit<ChipProps, 'children'> & {
   label: string;
   selected: boolean;
   onPress: () => void;

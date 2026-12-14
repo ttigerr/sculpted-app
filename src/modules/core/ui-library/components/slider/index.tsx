@@ -1,9 +1,8 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, Dimensions } from 'react-native';
 import { Slider } from '@rneui/themed';
 import { Text } from 'src/modules/core/ui-library';
 import { RFValue } from 'react-native-responsive-fontsize';
-import { ScaleContext } from 'src/utils/context';
 
 const Sliders = () => {
     const [value, setValue] = useState(0);
