@@ -1,4 +1,4 @@
-import { Platform } from "react-native";
+import { Platform, TextStyle } from "react-native";
 import { configureFonts, MD3LightTheme as DefaultTheme } from "react-native-paper";
 import { RFValue } from "react-native-responsive-fontsize";
 
@@ -7,7 +7,7 @@ export const fonts = {
   helveticaNeueRoman: 'HelveticaNeueRoman',
 };
 
-const getFont = (fontFamily : string, fontSize : number, lineHeight : number, fontWeight : string, letterSpacing = 0.2, color = '#F4F4F4') => ({
+const getFont = (fontFamily : string, fontSize : number, lineHeight : number, fontWeight : TextStyle['fontWeight'], letterSpacing = 0.2, color = '#F4F4F4') => ({
   fontFamily,
   fontSize: fontSize,
   lineHeight: lineHeight,
