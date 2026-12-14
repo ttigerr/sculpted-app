@@ -24,7 +24,7 @@ export const authConfig = {
     response_mode: 'query',
     include_granted_scopes: 'true',
   },
-  dangerouslyAllowInsecureHttpRequests: true,
+  dangerouslyAllowInsecureHttpRequests: false,
 };
 
 export const signUpConfig = {
@@ -44,5 +44,5 @@ export const signUpConfig = {
     response_mode: 'query',
     include_granted_scopes: 'true',
   },
-  dangerouslyAllowInsecureHttpRequests: true,
+  dangerouslyAllowInsecureHttpRequests: false,
 };

@@ -52,11 +52,21 @@ const CompassHome = (props: NavigationPropsType) => {
         postData
     } = usePost(() => compassService.postCompass({...currentCompass, date: moment(currentCompass.date).format('YYYY-MM-DD'), overallScore: currentCompass.virtue1Score + currentCompass.virtue2Score + currentCompass.virtue3Score}));
     const {navigation} = props;
+    // Tracks unsaved edits so the compass is only posted after the user changes it.
+    const hasUnsavedChangesRef = useRef(false);
 
-    const handleChange = (value: string | number, key: keyof Compass) => setCurrentCompass({...currentCompass, [key]: value});
+    const handleChange = (value: string | number, key: keyof Compass) => {
+        hasUnsavedChangesRef.current = true;
+        setCurrentCompass({...currentCompass, [key]: value});
+    };
+    const saveUnsavedChanges = () => {
+        if (!hasUnsavedChangesRef.current) return;
+        hasUnsavedChangesRef.current = false;
+        postData();
+    };
     const handleExit = () => {
         navigation.goBack();
-        postData();
+        saveUnsavedChanges();
     };
 
     useEffect(() => {
@@ -77,8 +87,8 @@ const CompassHome = (props: NavigationPropsType) => {
     }, [data])
 
     useEffect(() => {
-        //post data to backend and update state
-        postData();
+        //save edits made to the previously selected date, then update state
+        saveUnsavedChanges();
 
         setCompassData(prev => {
             const index = prev.findIndex(d => d.date === currentCompass.date);
