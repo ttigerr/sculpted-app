@@ -6,7 +6,7 @@
  * failing every run on that debt, this script counts the current errors and
  * fails only when a count rises above the committed baseline in
  * `ci-baseline.json`. When a count drops, lower the baseline in the same
- * change (or run `node scripts/check-baseline.js --update`) so it cannot
+ * change (or run `node scripts/check-baseline.js all --update`) so it cannot
  * creep back up.
  *
  * Usage: node scripts/check-baseline.js <lint|typecheck|all> [--update]
