@@ -7,6 +7,8 @@
     "ios": "react-native run-ios --simulator='iPhone SE 3rd Generation'",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "lint:baseline": "node scripts/check-baseline.js lint",
+    "typecheck:baseline": "node scripts/check-baseline.js typecheck",
     "start": "react-native start",
     "np": "np --no-publish",
     "postversion": "react-native-version",

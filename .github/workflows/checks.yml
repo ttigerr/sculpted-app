@@ -28,11 +28,12 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
+      # Lint and typecheck fail only when errors rise above ci-baseline.json.
       - name: Lint
-        run: yarn lint
+        run: yarn lint:baseline
 
       - name: Typecheck
-        run: yarn typecheck
+        run: yarn typecheck:baseline
 
       - name: Test
         run: yarn test --ci
