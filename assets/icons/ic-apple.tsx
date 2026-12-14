@@ -6,7 +6,6 @@ import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 function SvgComponent({width = RFValue(20), height = RFValue(23) }: IconProps) {
   return (
     <Svg
-      xmlns="http://www.w3.org/2000/svg"
       width={width}
       height={height}
       viewBox="0 0 21 24"

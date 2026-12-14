@@ -8,8 +8,7 @@ function OvalBg({width = 104, height = 16}: IconProps) {
       width={width}
       height={height}
       viewBox="0 0 104 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg">
+      fill="none">
       <Path
         d="M102 8c0 4-22.386 6-50 6S2 12 2 8s22.386-6 50-6 50 2 50 6z"
         stroke="url(#paint0_linear_970_987)"

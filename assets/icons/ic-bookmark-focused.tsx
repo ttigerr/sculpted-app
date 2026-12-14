@@ -9,7 +9,6 @@ function SvgComponent({width, height, fill, strokeColor}: IconProps) {
       height={height}
       viewBox="0 0 36 36"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <Path
         clipRule="evenodd"

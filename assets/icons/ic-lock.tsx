@@ -8,8 +8,7 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
       width={width}
       height={height}
       viewBox="0 0 18 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg">
+      fill="none">
       <Path
         d="M13.231 6.714c2.358 0 4.269 1.87 4.269 4.175v4.936c0 2.306-1.911 4.175-4.269 4.175H4.77C2.41 20 .5 18.13.5 15.825V10.89c0-2.306 1.911-4.175 4.269-4.175h8.462zm-4.236 4.67a.875.875 0 00-.884.865v2.206c0 .487.396.874.884.874a.88.88 0 00.894-.874v-2.206a.878.878 0 00-.894-.865z"
         fill="#F4F4F4"

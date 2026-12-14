@@ -10,7 +10,6 @@ function SvgComponent({width, height, fill, strokeColor}: IconProps) {
       height={RFValue(10)}
       viewBox="0 0 15 15"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <Path
         fillRule="evenodd"

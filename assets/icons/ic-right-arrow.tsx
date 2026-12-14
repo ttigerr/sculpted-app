@@ -10,7 +10,6 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
       height={height}
       viewBox="0 0 11 18"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <Path
         d="M2 2l7 7-7 7"

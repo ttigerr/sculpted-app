@@ -26,7 +26,6 @@ export const authConfig: AuthConfiguration = {
   },
   useNonce: false,
   usePKCE: true,
-  response_mode: 'query',
   additionalParameters: {
     prompt: 'login' as const,
     include_granted_scopes: 'true',
@@ -51,7 +50,6 @@ export const signUpConfig: AuthConfiguration = {
   },
   useNonce: false,
   usePKCE: true,
-  response_mode: 'query',
   additionalParameters: {
     prompt: 'login' as const,
     include_granted_scopes: 'true',

@@ -8,8 +8,7 @@ function SvgComponent({width = 52, height = 44, strokeColor}: IconProps) {
       width={width}
       height={height}
       viewBox="0 0 52 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg">
+      fill="none">
       <Rect
         x={2.16667}
         y={2.16667}
