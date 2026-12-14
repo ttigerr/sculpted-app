@@ -78,7 +78,7 @@ const Login = (props: NavigationPropsType) => {
               />
               <Separator height={RFValue(20)} />
               <TextInput
-                ref={ref => (inputRefs.current[0] = ref)}
+                ref={ref => (inputRefs.current[1] = ref)}
                 control={control}
                 name="password"
                 label="Password"

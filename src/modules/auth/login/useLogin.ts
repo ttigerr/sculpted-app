@@ -27,8 +27,8 @@ const useLogin = (navigationProps: NavigationPropsType) => {
   
   const { control, handleSubmit, formState: { errors, isValid }, getValues } = useForm<FieldValues | LoginFormData>({
     defaultValues: {
-      email: 'email@email.com',
-      password: 'Matrix123',
+      email: '',
+      password: '',
       rememberMe: false
     }
   })

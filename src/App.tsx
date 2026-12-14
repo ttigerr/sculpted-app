@@ -14,9 +14,10 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
-    setTimeout(() => {
+    const splashTimer = setTimeout(() => {
       setShowSplash(false);
     }, SPLASH_SCREEN_DURATION);
+    return () => clearTimeout(splashTimer);
   }, []);
 
   if (showSplash) {

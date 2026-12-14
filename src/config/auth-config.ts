@@ -31,7 +31,7 @@ export const authConfig: AuthConfiguration = {
     prompt: 'login' as const,
     include_granted_scopes: 'true',
   },
-  dangerouslyAllowInsecureHttpRequests: true,
+  dangerouslyAllowInsecureHttpRequests: false,
 };
 
 export const signUpConfig: AuthConfiguration = {
@@ -57,5 +57,5 @@ export const signUpConfig: AuthConfiguration = {
     prompt: 'login' as const,
     include_granted_scopes: 'true',
   },
-  dangerouslyAllowInsecureHttpRequests: true,
+  dangerouslyAllowInsecureHttpRequests: false,
 };
