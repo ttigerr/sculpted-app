@@ -3,6 +3,7 @@ import { AuthState } from 'src/utils/types';
 import { AnyAction } from 'redux';
 
 const userData = {
+  id: '',
   name: '',
   email: '',
   gender: null,
