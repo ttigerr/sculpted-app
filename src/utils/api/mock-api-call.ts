@@ -1,6 +1,11 @@
 import { userMockData, jwtMockData} from "src/consts/mock-data";
 
-export const loginMockApiCall = async (): Promise<object> => {
+type MockAuthResponse = {
+  token: typeof jwtMockData;
+  user: typeof userMockData;
+};
+
+export const loginMockApiCall = async (): Promise<MockAuthResponse> => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve({
@@ -11,7 +16,7 @@ export const loginMockApiCall = async (): Promise<object> => {
   });
 };
 
-export const resendOtpMockApiCall = async (): Promise<object> => {
+export const resendOtpMockApiCall = async (): Promise<MockAuthResponse> => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve({
