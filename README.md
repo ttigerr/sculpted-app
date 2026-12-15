@@ -115,4 +115,14 @@ Let's use a simple pattern like this.
 
 ## Testing
 
-TBD
+Run the unit tests with `yarn test`.
+
+## Automatic checks
+
+The `Checks` GitHub Actions workflow (`.github/workflows/checks.yml`) runs on every pull request and on pushes to `main`:
+
+- `yarn lint:baseline` - ESLint
+- `yarn typecheck:baseline` - TypeScript (`tsc --noEmit`)
+- `yarn test --ci` - Jest
+
+The codebase still has existing lint and type errors, so the lint and typecheck steps fail only when the error count rises above the numbers in `ci-baseline.json`. When you fix errors, lower the baseline in the same change (`node scripts/check-baseline.js all --update`). `yarn lint` and `yarn typecheck` still show every error.

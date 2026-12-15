@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {PaperProvider} from 'react-native-paper';
 import {theme} from '@theme';
 import MainNavigation from './navigation/main-navigation';
@@ -7,9 +7,17 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {Provider as ReduxProvider} from 'react-redux';
 import {store, persistor} from './store/store';
 import {PersistGate} from 'redux-persist/integration/react';
+import { SPLASH_SCREEN_DURATION } from './consts/constants';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const splashTimer = setTimeout(() => {
+      setShowSplash(false);
+    }, SPLASH_SCREEN_DURATION);
+    return () => clearTimeout(splashTimer);
+  }, []);
 
   if (showSplash) {
     return <Splash onAnimationFinished={() => setShowSplash(false)} />;
