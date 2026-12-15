@@ -11,7 +11,7 @@ const baseUrl = `https://${AZURE_TENANT_NAME}.b2clogin.com/${AZURE_TENANT_NAME}.
 export const authConfig: AuthConfiguration = {
   issuer: `${baseUrl}/${AZURE_USER_SIGNIN_FLOW}/v2.0`,
   clientId: AZURE_CLIENT_ID,
-  redirectUrl: 'com.sculptedapp.test://oauth/auth/',
+  redirectUrl: 'com.sculptedapp.test://oauth/auth',
   scopes: [
     'openid',
     'profile',
@@ -26,9 +26,9 @@ export const authConfig: AuthConfiguration = {
   },
   useNonce: false,
   usePKCE: true,
-  response_mode: 'query',
   additionalParameters: {
-    prompt: 'login' as const,
+    prompt: 'login',
+    response_mode: 'query',
     include_granted_scopes: 'true',
   },
   dangerouslyAllowInsecureHttpRequests: false,
@@ -37,7 +37,7 @@ export const authConfig: AuthConfiguration = {
 export const signUpConfig: AuthConfiguration = {
   issuer: `${baseUrl}/${AZURE_USER_SIGNUP_FLOW}/v2.0`,
   clientId: AZURE_CLIENT_ID,
-  redirectUrl: 'com.sculptedapp.test://oauth/auth/',
+  redirectUrl: 'com.sculptedapp.test://oauth/auth',
   scopes: [
     'openid',
     'profile',
@@ -52,9 +52,9 @@ export const signUpConfig: AuthConfiguration = {
   },
   useNonce: false,
   usePKCE: true,
-  response_mode: 'query',
   additionalParameters: {
-    prompt: 'login' as const,
+    prompt: 'login',
+    response_mode: 'query',
     include_granted_scopes: 'true',
   },
   dangerouslyAllowInsecureHttpRequests: false,

@@ -1,29 +1,24 @@
-import { StyleSheet } from "react-native";
-import { theme } from "src/config/theme";
-import { RFValue } from "react-native-responsive-fontsize";
-
+import {StyleSheet} from 'react-native';
+import {theme} from 'src/config/theme';
 
 const styles = StyleSheet.create({
   containedContainer: {
     backgroundColor: '#FFFFFF00',
-    justifyContent: 'center',
-    alignItems: 'center',
+    paddingVertical: 6,
   },
   outlinedContainer: {
     borderWidth: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
     borderColor: theme.colors.outlinedButtonBorderColor,
-    paddingVertical: RFValue(6),
-    borderRadius: 25,
+    paddingVertical: 6,
+    borderRadius: 200,
   },
   gradientContainer: {
-    borderRadius: 25,
+    borderRadius: 200,
   },
   buttonText: {
-    justifyContent: 'center',
-    color: theme.colors.buttonText,
+    fontSize: 18,
+    fontWeight: '600',
   },
 });
 
-export default styles
+export default styles;

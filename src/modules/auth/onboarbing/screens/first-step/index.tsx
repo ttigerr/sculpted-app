@@ -11,7 +11,6 @@ import {
   ProgressBar,
   Separator,
   Text,
-  Chip,
   Button,
 } from 'src/modules/core/ui-library';
 import {RFValue} from 'react-native-responsive-fontsize';
@@ -19,7 +18,6 @@ import BackButton from 'src/modules/core/components/back-button';
 import {NavigationPropsType} from 'src/utils/types';
 import {theme} from 'src/config/theme';
 import {onboardingTenses} from 'src/consts/arrays';
-import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import useOnboardingFirstStep from './useOnboardingFirst';
 import SkillsChip from '../../components/skills-chip';
 import Toast from 'react-native-toast-message';

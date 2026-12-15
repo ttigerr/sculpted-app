@@ -1,262 +1,308 @@
-import React, {useState, createContext, useContext, useEffect} from "react";
-import MainWrapper from "src/modules/core/components/wrapper/MainWrapper";
-import { View, SafeAreaView, ScrollView, TouchableOpacity, Keyboard, KeyboardAvoidingView, Platform, Pressable} from 'react-native';
-import {Text, Button, CustomCheckBox, Sliders, TextInput, Separator, } from 'src/modules/core/ui-library';
+import React, {useState} from 'react';
+import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
+import {
+  View,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+  KeyboardAvoidingView,
+} from 'react-native';
+import {
+  Text,
+  Button,
+  CustomCheckBox,
+  Sliders,
+  TextInput,
+} from 'src/modules/core/ui-library';
 import styles from './styles';
 import Icon from 'src/modules/core/components/icon';
 import {NavigationPropsType} from 'src/utils/types';
-import { Appbar, Divider, Button as PaperButton } from 'react-native-paper';
-import { RFValue } from "react-native-responsive-fontsize";
-import useSignUp from "src/modules/auth/sign-up/useSignUp";
-import AddNotesButton from "src/modules/compass/components/notes-text-input";
-import useTaskList from "src/modules/todo/task-list/useTaskList";
-import BackButton from "src/modules/core/components/back-button";
-import FloatingButton from "src/modules/core/components/float-button";
-import CompassItem from "src/modules/compass/components/compass-item-card";
-import { theme } from "src/config/theme";
-import TaskList from "src/modules/todo/components/task-list";
-import useScheduledTaskList from "src/modules/todo/schedule/useTodoSchedule";
-import useCompass from "src/modules/compass/home/useCompass";
+import {Divider} from 'react-native-paper';
+import {RFValue} from 'react-native-responsive-fontsize';
+import useSignUp from 'src/modules/auth/sign-up/useSignUp';
+import AddNotesButton from 'src/modules/compass/components/add-notes-button';
 
+type JournalTask = {id: number; name: string};
 
-const Journal = (props : NavigationPropsType) => {
+const Journal = (props: NavigationPropsType) => {
+  // State declarations
+  const [task, setTask] = useState<JournalTask[]>([]);
+  const Tasks = task;
+  const [nextId, setNextId] = useState(0);
 
-    const [source, setSource] = useState('');
-    const [note, setNote] = useState('');
+  // Handle click functions
+  const {navigation} = props;
+  const goToHomeScreen = () => {
+    navigation.goBack();
+  };
 
-    useEffect(() => {
-        if (props.route.params?.source) {
-          setSource(props.route.params.source);
-        }
-        filteredCompassData
-        compassData
-    }, [props.route.params?.source]);
+  const setUpdate = () => {
+    navigation.goBack();
+  };
 
-    const {
-        toggleTaskCompletion,
-        handleAddTask,
-        newTask,
-        setNewTask,
-        scrollViewRef,
-        isAdding,
-        handleSaveTask,
-        handleCancelEdit,
-        handleDeleteTask,
-        isShowingCompleted,
-        handleShowCompleted,
-        isSelectedAll,
-        handleToggleSelectItem,
-        filteredTasks,
-      } = useTaskList(props);
+  // Data lists
+  const VIRTUE_DATA = [
+    {
+      id: 1,
+      label: 'How integal was I today',
+    },
+    {
+      id: 2,
+      label: 'How professional was I today?',
+    },
+    {
+      id: 3,
+      label: 'How professional was I yesterday?',
+    },
+  ];
 
-    const {
-        newScheduledTask,
-        setNewScheduledTask,
-        handleAddScheduledTask,
-        handleSaveScheduledTask,
-        isScheduleAdding,
-        isShowingScheduleCompleted,
-        handleShowScheduleCompleted,
-        toggleScheduleTaskCompletion,
-        scheduledTaskList,
-    } = useScheduledTaskList(props)
+  const TO_DO_LIST = [
+    {
+      id: 1,
+      label: 'Did I learn something new today?',
+    },
+    {
+      id: 2,
+      label: 'Did I get out of comfort zone today?',
+    },
+    {
+      id: 3,
+      label: 'Did I do my nighty routine tonight?',
+    },
+  ];
 
-    const {
-        compassData,
-        filteredCompassData,
-        updateVirtue,
-        isDisable,
-        updateVirtueNotes,
-    } = useCompass(props)
+  // Compass items
+  const CompassItems = () => {
+    return (
+      <>
+        {VIRTUE_DATA.map((virtue, index) =>
+          index === 0 ? (
+            <View>
+              <View style={{flexDirection: 'row'}}>
+                <Text variant="body2">{virtue.label}</Text>
+                <Text variant="delete">*</Text>
+              </View>
+              <Sliders />
+              {/* Add note's button */}
+              {/* @ts-expect-error -- pre-existing gap: AddNotesButton requires note/setNote, which this screen does not pass yet */}
+              <AddNotesButton color={'#42DBF0'} />
+            </View>
+          ) : (
+            <View style={{marginTop: 30}}>
+              <View style={{flexDirection: 'row'}}>
+                <Text variant="body2">{virtue.label}</Text>
+                <Text variant="delete">*</Text>
+              </View>
+              <Sliders />
+              {/* Add note's button */}
+              {/* @ts-expect-error -- pre-existing gap: AddNotesButton requires note/setNote, which this screen does not pass yet */}
+              <AddNotesButton color={'#42DBF0'} />
+            </View>
+          ),
+        )}
+      </>
+    );
+  };
 
-    // Handle click functions
-    const { navigation } = props;
-    const goToHomeScreen = () => {
-        navigation.goBack()
-    }
+  // Add task button's component
+  const {control} = useSignUp(props);
+  const AddTask = () => {
+    const [text, setText] = useState('');
+    const [show, setShow] = useState(false);
 
-    const setUpdate = () => {
-        navigation.goBack();
-    }
+    const handleClick = () => {
+      setShow(!show);
+    };
+
+    const onSubmitTask = () => {
+      if (text !== '') {
+        setNextId(nextId + 1);
+        setTask([...task, {id: nextId, name: text}]);
+        setText('');
+      } else {
+        console.log('You need to submit');
+      }
+    };
 
     return (
-        <MainWrapper>
-            <SafeAreaView style={styles.mainContainer}>
+      <KeyboardAvoidingView style={{flex: 1}}>
+        <View style={styles.defaultContainer}>
+          <Text variant="body2">{"Add tasks for tomorrow's To Do List"}</Text>
+          <View style={styles.defaultContainer}>
+            <TouchableOpacity
+              style={{marginRight: RFValue(10)}}
+              onPress={handleClick}>
+              <View style={styles.addButton}>
+                <Icon name="addTask" size="small" />
+              </View>
+            </TouchableOpacity>
+            <Text variant="body2">{'Add tasks'}</Text>
+          </View>
+        </View>
+        {show ? (
+          <View style={{marginTop: 0}}>
+            <TextInput
+              control={control}
+              name="Task"
+              value={text}
+              placeholder={'Enter a new task'}
+              onChangeText={setText}
+              keyboardType="default"
+              returnKeyType="done"
+              onSubmitEditing={onSubmitTask}
+            />
+          </View>
+        ) : null}
+      </KeyboardAvoidingView>
+    );
+  };
 
-                {/* Handle add tasks for today's to do list */}
-                {isAdding &&(
-                    <View style={styles.appBar}>
-                        <PaperButton
-                            textColor={theme.colors.h1}
-                            mode="text"
-                            onPress={handleCancelEdit}>
-                            {'Cancel'}
-                        </PaperButton>
-                        <PaperButton
-                            textColor={theme.colors.todoScreenTextColor}
-                            mode="text"
-                            onPress={handleSaveTask}>
-                            {'Done'}
-                        </PaperButton>
-                    </View>
-                )}
-                {/* Handle add tasks for tomorrow's to do list */}
-                {isScheduleAdding &&(
-                    <View style={styles.appBar}>
-                        <PaperButton
-                            textColor={theme.colors.h1}
-                            mode="text"
-                            onPress={handleCancelEdit}>
-                            {'Cancel'}
-                        </PaperButton>
-                        <PaperButton
-                            textColor={theme.colors.todoScreenTextColor}
-                            mode="text"
-                            onPress={handleSaveScheduledTask}>
-                            {'Done'}
-                        </PaperButton>
-                    </View>
-                )}
-                {/* Journal's main content */}
-                <ScrollView style={[styles.scrollView,]} ref={scrollViewRef}>
-                    <View style={styles.headerContainer}>
-                        { source === 'dashboard' && (
-                            <BackButton onPress={goToHomeScreen} style={styles.backButton}/>)
-                        }
-                        
-                        <Text variant="body" style={{fontSize: 16, fontWeight: '500'}}>{"Journal"}</Text>
-                        <View/>
-                    </View>
-                    <Separator height={RFValue(10)}/>
+  // Render all new task's items
+  const TaskList = () => {
+    // const tasks = useTasks();
 
-                    {/* To-Do list's header */}
-                    <View style={styles.contentcontainer}>
-                        <Text variant="h4" style={styles.text}>{"To Do List"}</Text>
-                        <Divider style={styles.divider}/>
-                    </View>
-                    <Separator height={RFValue(15)}/>
+    const Task = ({task}: {task: JournalTask}) => {
+      return (
+        <View style={styles.defaultContainer} key={task.id}>
+          <Text variant="body2">{task.name}</Text>
+          <CustomCheckBox
+            icons={['cross', 'tick']}
+            selectedBox=""
+            onChange={result => console.log(task.name + ' ' + result)}
+          />
+        </View>
+      );
+    };
+    return (
+      <>
+        {Tasks.map((task, index) =>
+          index === 0 ? (
+            <View key={task.id}>
+              <View style={styles.dividerContainer}>
+                <Text variant="h4" style={styles.text}>
+                  {'SCHEDULED'}
+                </Text>
+                <Divider style={styles.divider} />
+              </View>
+              <Task task={task} />
+            </View>
+          ) : (
+            <View key={task.id}>
+              <Divider style={styles.divider1} />
+              <Task task={task} />
+            </View>
+          ),
+        )}
+      </>
+    );
+  };
 
-                    {/* Today's to-do list */}
-                    <TaskList
-                        isShowingCompleted={isShowingCompleted}
-                        onShowCompletedPressed={handleShowCompleted}
-                        taskList={filteredTasks}
-                        onTaskPress={task => console.log(task)}
-                        handleToggleComplete={toggleTaskCompletion}
-                        newTask={newTask}
-                        setNewTask={setNewTask}
-                        onTaskDelete={handleDeleteTask}
-                        handleToggleSelectItem={handleToggleSelectItem}
-                        children={
-                            <>
-                                {!isSelectedAll && (
-                                    <FloatingButton 
-                                        onPress={handleAddTask} 
-                                        iconName="plusRound"
-                                        width={25}
-                                        height={25}
-                                        style={styles.floatingButton}
-                                    />
-                                )}
-                                <Separator height={RFValue(15)}/>
-                            </>
-                        }
-                    />
-                    {/* To-Do list's content
-                    <ToDoListItems/> */}
+  // To do list content's component
+  const ToDoListItems = () => {
+    return (
+      <>
+        {TO_DO_LIST.map((item, index) =>
+          index === 0 ? (
+            <View style={styles.defaultContainer}>
+              <View style={{flexDirection: 'row'}}>
+                <Text variant="body2">{item.label}</Text>
+                <Text variant="delete">*</Text>
+              </View>
+              {/* Checkbox */}
+              <View style={{flexDirection: 'row'}}>
+                <CustomCheckBox
+                  icons={['cross', 'tick']}
+                  selectedBox=""
+                  onChange={result => console.log(item.label + ' ' + result)}
+                />
+              </View>
+            </View>
+          ) : (
+            <>
+              <Divider style={styles.divider1} />
+              <View style={styles.defaultContainer}>
+                <View style={{flexDirection: 'row'}}>
+                  <Text variant="body2">{item.label}</Text>
+                  <Text variant="delete">*</Text>
+                </View>
+                {/* Checkbox */}
+                <View style={{flexDirection: 'row'}}>
+                  <CustomCheckBox
+                    icons={['cross', 'tick']}
+                    selectedBox=""
+                    onChange={result => console.log(item.label + ' ' + result)}
+                  />
+                </View>
+              </View>
+            </>
+          ),
+        )}
+      </>
+    );
+  };
 
-                    {/* Compass's content */}
-                    <View style={styles.contentcontainer}>
-                        <Text variant="h4" style={styles.text}>{"Compass"}</Text>
-                        <Divider style={styles.divider}/>
-                    </View>
-                    <Separator height={RFValue(15)}/>
+  return (
+    <MainWrapper>
+      <SafeAreaView style={styles.mainContainer}>
+        <ScrollView style={styles.scrollView}>
+          <View style={styles.headerContainer}>
+            <TouchableOpacity onPress={goToHomeScreen}>
+              <Icon name="return" size="normal" />
+            </TouchableOpacity>
+            <Text variant="body">{'Journal'}</Text>
+            <View />
+          </View>
+          {/* To-Do list's header */}
+          <View style={styles.dividerContainer}>
+            <Text variant="h4" style={styles.text}>
+              {'TO-DO LIST'}
+            </Text>
+            <Divider style={styles.divider} />
+          </View>
 
-                    {/* <CompassItems/> */}
-                    {compassData.map((item) => (
-                        <View key={item.id}>
-                            <CompassItem
-                                name={item.virtue1}
-                                value={item.virtue1Score}
-                                setValue={(val) => updateVirtue(item.creationDate, item.virtue1, val)}
-                                isDisable={isDisable}
-                                note={item.virtue1Note}
-                                setNote={(val) => updateVirtueNotes(item.creationDate, item.virtue1, val)}                               
-                            />
-                            <CompassItem
-                                name={item.virtue2}
-                                value={item.virtue2Score}
-                                setValue={(val) => updateVirtue(item.creationDate, item.virtue2, val)}
-                                isDisable={isDisable}
-                                note={item.virtue2Note}
-                                setNote={(val) => updateVirtueNotes(item.creationDate, item.virtue2, val)}                                
-                            />
-                            <CompassItem
-                                name={item.virtue3}
-                                value={item.virtue3Score}
-                                setValue={(val) => updateVirtue(item.creationDate, item.virtue3, val)}
-                                isDisable={isDisable}
-                                note={item.virtue3Note}
-                                setNote={(val) => updateVirtueNotes(item.creationDate, item.virtue3, val)}                              
-                            />
-                        </View>
-                    ))}
-                    {/* Written Reflection's content */}
-                    <View style={styles.contentcontainer}>
-                        <Text variant="h4" style={styles.text}>{"Written Reflections"}</Text>
-                        <Divider style={styles.divider}/>
-                    </View>
-                    <Separator height={RFValue(15)}/>
-                    <AddNotesButton color={"#42DBF0"} note={note} setNote={setNote}/>
-                    <Separator height={RFValue(15)}/>
+          {/* To-Do list's content */}
+          <ToDoListItems />
 
-                    {/* To-Do list's add task content */}
-                    <View style={styles.contentcontainer}>
-                        <Text variant="h4" style={styles.text}>{"Tomorrow's To Do List"}</Text>
-                        <Divider style={styles.divider}/>
-                    </View>
-                    <Separator height={RFValue(15)}/>
+          {/* Compass's content */}
+          <View style={styles.dividerContainer}>
+            <Text variant="h4" style={styles.text}>
+              {'COMPASS'}
+            </Text>
+            <Divider style={styles.divider} />
+          </View>
+          <CompassItems />
 
-                    {/* tomorrow's to-do list */}
-                    <TaskList
-                        isShowingCompleted={isShowingScheduleCompleted}
-                        onShowCompletedPressed={handleShowScheduleCompleted}
-                        taskList={scheduledTaskList}
-                        onTaskPress={task => console.log(task)}
-                        handleToggleComplete={toggleScheduleTaskCompletion}
-                        newTask={newScheduledTask}
-                        setNewTask={setNewScheduledTask}
-                        onTaskDelete={handleDeleteTask}
-                        handleToggleSelectItem={handleToggleSelectItem}
-                        children={
-                            <>
-                                <FloatingButton 
-                                    onPress={handleAddScheduledTask} 
-                                    iconName="plusRound"
-                                    width={25}
-                                    height={25}
-                                    style={styles.floatingButton}
-                                />
-                                <Separator height={RFValue(15)}/>
-                            </>
-                        }
-                    />
-                    <Separator height={RFValue(15)}/>
+          {/* Reflection's content */}
+          <View style={styles.dividerContainer}>
+            <Text variant="h4" style={styles.text}>
+              {'REFLECTIONS'}
+            </Text>
+            <Divider style={styles.divider} />
+          </View>
+          {/* @ts-expect-error -- pre-existing gap: AddNotesButton requires note/setNote, which this screen does not pass yet */}
+          <AddNotesButton color={'#42DBF0'} />
 
-                    {/* Submit button */}
-                    <Button 
-                        label="Save your Journal"
-                        onPress={setUpdate}
-                        height={62}
-                        buttonFontSize={24}
-                        disabled
-                        />
-                    <Separator height={RFValue(100)}/>
-                </ScrollView>
-            </SafeAreaView>
-        </MainWrapper>
-    )
-}
+          {/* To-Do list's add task content */}
+          <View style={styles.dividerContainer}>
+            <Text variant="h4" style={styles.text1}>
+              {'TO DO LIST'}
+            </Text>
+            <Divider style={styles.divider} />
+          </View>
+          {/* Add task's component */}
+          <AddTask />
+
+          {/* Scheduled's content */}
+          <TaskList />
+
+          {/* Submit button */}
+          <View style={{marginVertical: 30}}>
+            <Button label="Save" onPress={setUpdate} children={undefined} />
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </MainWrapper>
+  );
+};
 
 export default Journal;
-

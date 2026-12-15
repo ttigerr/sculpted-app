@@ -1,36 +1,44 @@
-import { theme } from "src/config/theme";
-import moment from "moment";
+import {theme} from 'src/config/theme';
+import moment from 'moment';
 export const onboardingTenses = [
-' Honesty',
-'Integrity',
-'Courage',
-'Compassion',
-'Respect',
-'Responsibility',
-'Perseverance',
-'Humility',
-'Kindness',
-'Grateful',
-'Patience',
-'Discipline',
-'Generosity',
-'Forgivness', 
-'Joyfulness',
-'Loyalty',
-'Wisdom',
-'Empathy',
-'Diligence',
-'Dedication',
+  ' Honesty',
+  'Integrity',
+  'Courage',
+  'Compassion',
+  'Respect',
+  'Responsibility',
+  'Perseverance',
+  'Humility',
+  'Kindness',
+  'Grateful',
+  'Patience',
+  'Discipline',
+  'Generosity',
+  'Forgivness',
+  'Joyfulness',
+  'Loyalty',
+  'Wisdom',
+  'Empathy',
+  'Diligence',
+  'Dedication',
 ];
 
 export const secondaryGradientColorList = [
-  {offset: '0%', color: theme.colors.gradientBackgroundTopSecondary, opacity: '1'},
+  {
+    offset: '0%',
+    color: theme.colors.gradientBackgroundTopSecondary,
+    opacity: '1',
+  },
   {offset: '87%', color: theme.colors.background, opacity: '1'},
   {offset: '100%', color: theme.colors.background, opacity: '1'},
 ];
 
 export const tertiaryGradientColorList = [
-  {offset: '0%', color: theme.colors.gradientBackgroundTopTertiary, opacity: '1'},
+  {
+    offset: '0%',
+    color: theme.colors.gradientBackgroundTopTertiary,
+    opacity: '1',
+  },
   {offset: '80%', color: theme.colors.background, opacity: '1'},
   {offset: '100%', color: theme.colors.background, opacity: '1'},
 ];
@@ -55,7 +63,7 @@ export const tasksListMock = [
     id: '3',
     title: 'Send message back to Andrew',
     description: 'Send the invoice for next week',
-    isCompleted: true,
+    isCompleted: false,
     creationDate: +moment().subtract(5, 'days'), // Hace 5 días
     scheduledDate: +moment().subtract(5, 'days'), // Hace 5 días
   },
@@ -71,25 +79,25 @@ export const tasksListMock = [
     id: '5',
     title: 'Finish off work from yesterday',
     description: 'Get complete by Sunday',
-    isCompleted: true,
-    creationDate: +moment(), // Hace 7 días
-    scheduledDate: +moment(), // Hace 7 días
+    isCompleted: false,
+    creationDate: +moment().subtract(7, 'days'), // Hace 7 días
+    scheduledDate: +moment().subtract(7, 'days'), // Hace 7 días
   },
   {
     id: '6',
     title: 'Project Brainstorm',
     description: 'Discuss new ideas with the team',
     isCompleted: true,
-    creationDate: +moment().subtract(7, 'days'), // Hace 10 días
-    scheduledDate: +moment().subtract(7, 'days'), // Hace 10 días
+    creationDate: +moment().subtract(10, 'days'), // Hace 10 días
+    scheduledDate: +moment().subtract(10, 'days'), // Hace 10 días
   },
   {
     id: '7',
     title: 'Doctor Appointment',
     description: 'Routine check-up',
-    isCompleted: true,
-    creationDate: +moment().subtract(3, 'days'), // Hace 20 días
-    scheduledDate: +moment().subtract(5, 'days'), // Hace 20 días
+    isCompleted: false,
+    creationDate: +moment().subtract(20, 'days'), // Hace 20 días
+    scheduledDate: +moment().subtract(20, 'days'), // Hace 20 días
   },
   {
     id: '8',

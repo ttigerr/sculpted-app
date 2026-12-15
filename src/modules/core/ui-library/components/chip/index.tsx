@@ -1,4 +1,4 @@
-import {StyleSheet, View} from 'react-native';
+import {StyleSheet} from 'react-native';
 import {
   Chip as PaperChip,
   ChipProps as PaperChipProps,
@@ -14,7 +14,6 @@ const Chip: React.FC<PaperChipProps> = ({
   selected,
   onPress,
   style,
-  ...rest
 }) => {
   return selected ? (
     <LinearGradient

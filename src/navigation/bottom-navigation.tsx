@@ -1,120 +1,86 @@
-import { useEffect, useState } from 'react';
 import {StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import HomeNavigation from './home-navigation';
 import ProfileNavigation from './profile-navigation';
 import Icon from 'src/modules/core/components/icon';
-import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import ProfileMain from 'src/modules/profile/profile-main';
-import Dashboard from 'src/modules/homepage/dashboard';
-import Journal from 'src/modules/homepage/journal';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { NavigationPropsType } from 'src/utils/types';
+import {theme} from 'src/config/theme';
+import LinearGradient from 'react-native-linear-gradient';
 
+const Tab = createBottomTabNavigator();
 
-const BottomNavigation = (navigationProps: NavigationPropsType) => {
-  const Tab = createBottomTabNavigator();
-  const [source, setSource] = useState<string | null>(null); // use null to indicate loading
-
-  useEffect(() => {
-    const incomingSource = navigationProps.route.params?.source || 'tab'; // fallback default
-    setSource(incomingSource);
-  }, [navigationProps.route.params?.source]);
-
-  if (source === null) return null;
+const BottomNavigation = () => {
   return (
     <Tab.Navigator
-      initialRouteName={
-        source === 'auth'
-          ? navigationScreenNames.homeNavigation
-          : navigationScreenNames.profileNavigation
-      }
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused }) => {
+      screenOptions={({route}) => ({
+        tabBarIcon: ({focused}) => {
           let iconName;
           switch (route.name) {
-            case navigationScreenNames.journal:
-              iconName = focused ? 'bookmarkFocused' : 'bookmark';
+            case 'Stat':
+              iconName = focused ? 'statFocused' : 'stat';
               break;
-            case navigationScreenNames.homeNavigation:
+            case 'Home':
               iconName = focused ? 'homeFocused' : 'home';
               break;
-            case navigationScreenNames.profileNavigation:
+            case 'Profile':
               iconName = focused ? 'profileFocused' : 'profile';
               break;
           }
-          return (
-            <Icon
-              name={iconName}
-              width={32}
-              height={32}
-              strokeColor="#FFFFFF"
-              fill="#FFFFFF"
-            />
-          );
+          return <Icon name={iconName} size={focused ? 'medium' : 'normal'} />;
         },
         tabBarShowLabel: false,
+        tabBarBackground: () => (
+          <LinearGradient
+            colors={theme.gradientColors.gradientBottomNav}
+            start={{x: 0.5, y: 0}}
+            end={{x: 0.5, y: 1}}
+            style={styles.linearGradient}
+          />
+        ),
         tabBarActiveTintColor: 'white',
         tabBarStyle: styles.tabBarStyle,
-        tabBarIconStyle: {
-          justifyContent: 'center',
-          alignItems: 'center',
-        },
-        tabBarItemStyle: {
-          justifyContent: 'center',
-          alignItems: 'center',
-        },
       })}
-    >
+      initialRouteName="HomeNavigation">
       <Tab.Screen
-        name={navigationScreenNames.journal}
-        component={Journal}
-        options={{
-          headerShown: false,
-          tabBarLabel: 'Journal',
-        }}
-        initialParams={{ source: 'tab' }}
-      />
-      <Tab.Screen
-        name={navigationScreenNames.homeNavigation}
+        name="Stat"
         component={HomeNavigation}
         options={{
-          title: 'Dashboard',
+          headerShown: false,
+          tabBarLabel: 'Stat',
+        }}
+      />
+      <Tab.Screen
+        name="Home"
+        component={HomeNavigation}
+        options={{
           headerShown: false,
           tabBarLabel: 'Home',
         }}
       />
       <Tab.Screen
-        name={navigationScreenNames.profileNavigation}
+        name="Profile"
         component={ProfileNavigation}
         options={{
           headerShown: false,
           tabBarLabel: 'Profile',
         }}
-        initialParams={{ source: 'tab' }}
       />
     </Tab.Navigator>
   );
 };
- export default BottomNavigation
+
+export default BottomNavigation;
 
 const styles = StyleSheet.create({
   tabBarStyle: {
-    height: RFValue(80),
-    position: 'absolute',
-    borderTopLeftRadius: 25,
+    height: 80,
     borderTopRightRadius: 25,
-    alignSelf: 'center',
-    backgroundColor: '#242526',
-    bottom: 0,
-    borderTopWidth: 0,          
-    elevation: 0,           
-    
+    borderTopLeftRadius: 25,
+    position: 'absolute',
   },
-  // linearGradient: {
-  //   flex: 1,
-  //   marginTop: -10,
-  //   borderRadius: 25,
-  //   // opacity: 0.65,
-  // },
+  linearGradient: {
+    flex: 1,
+    marginTop: -10,
+    borderRadius: 25,
+    // opacity: 0.65,
+  },
 });

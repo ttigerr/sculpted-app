@@ -1,12 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
-import {
-  View,
-  ScrollView,
-  SafeAreaView,
-  TouchableOpacity,
-  Pressable,
-} from 'react-native';
+import {View, ScrollView, SafeAreaView, Pressable} from 'react-native';
 import {
   Text,
   Avartar,
@@ -16,186 +10,110 @@ import {
 } from 'src/modules/core/ui-library';
 import {NavigationPropsType} from 'src/utils/types';
 import Icon from 'src/modules/core/components/icon';
-import {theme} from 'src/config/theme';
+import {List} from 'react-native-paper';
 import styles from './styles';
 import {RFValue} from 'react-native-responsive-fontsize';
 import useProfileMain from './useProfileMain';
-import ConfirmationModal from 'src/modules/core/components/confirmation-modal';
-import { useRoute } from '@react-navigation/native';
-import BackButton from 'src/modules/core/components/back-button';
-import LoadingModal from 'src/modules/core/components/loading-modal';
 
-const ProfileMain = (props : NavigationPropsType) => {
-  const {userData, fromDashboard} = useProfileMain(props);
+const ProfileMain = (navigationProps: NavigationPropsType) => {
+  const {userData} = useProfileMain(navigationProps);
 
-  const {
-    onBackButtonPressed, 
-    goToEditScreen, 
-    resetPassword, 
-    journalReminder,
-    isConfirmationModalVisible,
-    isDeleteModalVisible,
-    signout,
-    onConfirmationModalClose,
-    deleteAccount,
-    handleSignOut,
-    loading
-  } = useProfileMain(props);
+  const showDialog = () => {
+    <AlertDialog title={'Title'} visible={true} children={undefined} />;
+  };
 
-  const route = useRoute();
+  const {onBackButtonPressed, goToEditScreen, resetPassword, journalReminder} =
+    useProfileMain(navigationProps);
 
-  const [source, setSource] = useState('tab'); // default fallback
-
-    useEffect(() => {
-      if (props.route.params?.source) {
-        setSource(props.route.params.source);
-      }
-    }, [props.route.params?.source]);
-  
   return (
-
     <MainWrapper>
       <SafeAreaView style={styles.container}>
         <ScrollView style={styles.scrollView}>
-          {/* Header container */}
+          {/* Header container included return, avartar and edit buttion */}
           <View style={styles.headerContainer}>
-            { source === 'dashboard' && (
-                <BackButton onPress={onBackButtonPressed} style={styles.backButton}/>
-              )
-            }
+            <Pressable onPress={onBackButtonPressed} style={styles.flexBasis}>
+              <Icon name="return" size="normal" />
+            </Pressable>
             <View style={styles.profileIconWrapper}>
-              <View style={styles.avatarIconWrapper}>
-                <Avartar size={76} source={require('assets/img/profile.jpeg')} />
-              </View>
-              <Pressable style={styles.icon} onPress={goToEditScreen}>
-                <Icon name="edit" size="small"/>
-              </Pressable>
+              <Avartar size={76} source={require('assets/img/profile.jpeg')} />
+              {/* <View style={styles.icon} /> */}
             </View>
-            <Pressable onPress={goToEditScreen} style={{right: 0, position: 'absolute'}}>
+            {/* <IconButton name="edit" size="normal"/> */}
+            <Pressable onPress={goToEditScreen} style={styles.flexBasis}>
               <View style={styles.editContainer}>
-                <Text variant="body3">{'Edit'}</Text>
-                <Icon name="edit" size="small" />
+                <Text variant="body2">{'Edit'}</Text>
+                <Icon name="edit" size="xsmall" />
               </View>
             </Pressable>
           </View>
 
-          {/* Username and email sections */}
           <View style={styles.userNameContainer}>
-            {userData && <Text variant="h1" style={styles.title}>{userData.name}</Text>}
-            {userData && <Text variant="body1">{userData.email}</Text>}
+            {userData && <Text variant="h1">{userData.name}</Text>}
+            {userData && <Text variant="body">{userData.email}</Text>}
           </View>
-          
           {/* Detail's section */}
+          <Text variant="body">{'About me'}</Text>
           <View style={styles.detailContainer}>
-            <View style={styles.detailInnerContainer}>
-              <Text variant="body" style={styles.detailText}>
+            <View style={styles.innerContainer1}>
+              <Text variant="paragraph" style={styles.detailText}>
                 {'Gender'}
               </Text>
-              <Text variant="body" style={{fontSize: 20}}>{'Male'}</Text>
+              <Text variant="h3">{'Male'}</Text>
             </View>
-            <View style={styles.horizontalDivider}/>
-            <View style={styles.detailInnerContainer}>
-              <Text variant="body" style={styles.detailText}>
+            <View style={styles.innerContainer2}>
+              <Text variant="paragraph" style={styles.detailText}>
                 {'Birthday'}
               </Text>
-              <Text variant="body" style={{fontSize: 20}}>{'15/09/2004'}</Text>
+              <Text variant="h3">{'02/06/2001'}</Text>
             </View>
           </View>
-          <Separator height={RFValue(20)}/>
           {/* List items */}
-          <ListItem
-            title="Reset Password"
-            variant="body1"
-            left={<Icon name="lockFocused" size="normal" />}
-            right={<Icon name="right-arrow" size="small" />}
-            onPress={resetPassword}
-          />
-          <Separator height={RFValue(20)}/>
-          <ListItem
-            title="Journal Reminder"
-            variant="body1"
-            left={<Icon name="notification-outlined" size="normal" />}
-            right={<Icon name="right-arrow" size="small" />}
-            onPress={journalReminder}
-          />
-          <Separator height={RFValue(20)}/>
-          <View style={styles.groupContainer}>
+          <List.Section style={styles.listContainer}>
             <ListItem
-              title="Help & Support"
-              variant="body1"
-              left={<Icon name="question-mark" size="normal" />}
+              title="Reset Password"
+              variant="body"
+              left={<Icon name="lockFocused" size="normal" />}
+              right={<Icon name="right-arrow" size="small" />}
+              onPress={resetPassword}
+            />
+          </List.Section>
+          <List.Section style={styles.listContainer}>
+            <ListItem
+              title="Journal Reminder"
+              variant="body"
+              left={<Icon name="notification-outlined" size="normal" />}
               right={<Icon name="right-arrow" size="small" />}
               onPress={journalReminder}
             />
-            <View style={styles.divider} />
+          </List.Section>
+          <List.Section style={styles.listContainer}>
             <ListItem
-              title="Sign out"
-              variant="body1"
-              left={<Icon name="signout" size="normal" />}
+              title="Help & Support"
+              variant="body"
+              left={<Icon name="question-mark" size="normal" />}
               right={<Icon name="right-arrow" size="small" />}
-              onPress={signout}
             />
-            <View style={styles.divider} />
             <ListItem
-              title="Delete account"
+              title="Sign Out"
+              variant="body"
+              left={<Icon name="signout" size="normal" />}
+              right={
+                <Text variant="body1" style={styles.userText}>
+                  {'#Username'}
+                </Text>
+              }
+              style={styles.listItems}
+            />
+            <ListItem
+              title="Delete"
               variant="delete"
               left={<Icon name="delete" size="normal" />}
-              right={<Text variant="body1" style={styles.userText}>{'@' + "Username"}</Text>}
-              onPress={deleteAccount}
+              onPress={showDialog}
             />
-          </View>
+          </List.Section>
           <Separator height={RFValue(220)} />
         </ScrollView>
       </SafeAreaView>
-
-      {/* Signout alert */}
-      <ConfirmationModal
-        visible={isConfirmationModalVisible}
-        title="Are you sure you want to sign out of your account?"
-        description='By signing out of your account, you will be taken to the log in page again & your data will still be saved'
-        onClose={onConfirmationModalClose}
-        children={
-          <>
-            <Pressable style={styles.buttonContainer} onPress={handleSignOut}>
-              <Text variant="paragraph" style={styles.primaryButtonText}>
-                  {"Sign out"}
-              </Text>
-            </Pressable>
-            <Pressable style={styles.buttonContainer} onPress={onConfirmationModalClose}>
-              <Text variant="paragraph" style={styles.cancelButtonText}>
-                  {"Cancel"}
-              </Text>
-            </Pressable>
-          </>
-        }
-      />
-      {/* Delete account alert */}
-      <ConfirmationModal
-        visible={isDeleteModalVisible}
-        title="Are you sure you want to delete your  account? "
-        description='By deleting your account you will lose your data. Alternatively you can deactivate your account.'
-        onClose={onConfirmationModalClose}
-        children={
-          <>
-            <Pressable style={styles.buttonContainer} onPress={handleSignOut}>
-              <Text variant="delete" style={styles.primaryButtonText}>
-                  {"Delete Account"}
-              </Text>
-            </Pressable>
-            <Pressable style={styles.buttonContainer} >
-              <Text variant="body1" style={styles.primaryButtonText}>
-                  {"Deactivate Account"}
-              </Text>
-            </Pressable>
-            <Pressable style={styles.buttonContainer} onPress={onConfirmationModalClose}>
-              <Text variant="paragraph" style={styles.cancelButtonText}>
-                  {"Cancel"}
-              </Text>
-            </Pressable>
-          </>
-        }
-      />
-      <LoadingModal visible={loading} />
     </MainWrapper>
   );
 };

@@ -19,7 +19,7 @@
 
 // }) => {
 //     return (
-//         <IconBttn 
+//         <IconBttn
 //             icon={() => <Icon name={name} size={size}/>}
 //             onPress={onPress}
 //             style={style}
@@ -28,4 +28,3 @@
 // }
 
 // export default IconButton;
-

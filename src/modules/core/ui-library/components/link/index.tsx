@@ -1,4 +1,10 @@
-import {StyleSheet, TouchableWithoutFeedback, ViewProps} from 'react-native';
+import {
+  StyleProp,
+  StyleSheet,
+  TextStyle,
+  TouchableWithoutFeedback,
+  ViewProps,
+} from 'react-native';
 import React from 'react';
 import {theme} from 'src/config/theme';
 import Text from '../text';
@@ -6,8 +12,10 @@ import Text from '../text';
 type LinkProps = {
   label: string;
   onPress?: () => void;
+  // Applied to the label text.
+  style?: StyleProp<TextStyle>;
 };
-const Link: React.FC<LinkProps & ViewProps> = ({
+const Link: React.FC<LinkProps & Omit<ViewProps, 'style'>> = ({
   label,
   onPress,
   style,

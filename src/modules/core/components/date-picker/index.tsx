@@ -9,11 +9,21 @@ import {
   Pressable,
 } from 'react-native';
 import {Button} from 'react-native-paper';
-import moment from 'moment';
+import moment, {Moment} from 'moment';
 import {SCREEN_HEIGHT} from 'src/consts/constants';
 import {theme} from 'src/config/theme';
 
-const CalendarPicker = ({selectedDate, onDateSelect, isVisible}) => {
+type CalendarPickerProps = {
+  selectedDate?: Moment | Date | null;
+  onDateSelect: (date: Moment) => void;
+  isVisible: boolean;
+};
+
+const CalendarPicker = ({
+  selectedDate,
+  onDateSelect,
+  isVisible,
+}: CalendarPickerProps) => {
   const [currentDate, setCurrentDate] = useState(
     moment(selectedDate || moment()),
   );
@@ -47,14 +57,14 @@ const CalendarPicker = ({selectedDate, onDateSelect, isVisible}) => {
   };
 
   // Change month handler
-  const changeMonth = direction => {
+  const changeMonth = (direction: 'prev' | 'next') => {
     setCurrentDate(prevDate =>
       prevDate.clone().add(direction === 'next' ? 1 : -1, 'month'),
     );
   };
 
   // Change year handler
-  const changeYear = year => {
+  const changeYear = (year: number) => {
     setCurrentDate(prevDate => prevDate.clone().year(year));
     setIsYearPickerVisible(false);
   };
@@ -88,7 +98,9 @@ const CalendarPicker = ({selectedDate, onDateSelect, isVisible}) => {
     );
   };
 
-  if (!isVisible) return null;
+  if (!isVisible) {
+    return null;
+  }
 
   return (
     <Modal visible={isVisible} transparent>
@@ -96,13 +108,17 @@ const CalendarPicker = ({selectedDate, onDateSelect, isVisible}) => {
         <View style={styles.container}>
           {/* Header */}
           <View style={styles.header}>
-            <Button onPress={() => changeMonth('prev')} icon="chevron-left" />
+            <Button onPress={() => changeMonth('prev')} icon="chevron-left">
+              {null}
+            </Button>
             <TouchableOpacity onPress={() => setIsYearPickerVisible(true)}>
               <Text style={styles.headerText}>
                 {currentDate.format('MMMM YYYY')}
               </Text>
             </TouchableOpacity>
-            <Button onPress={() => changeMonth('next')} icon="chevron-right" />
+            <Button onPress={() => changeMonth('next')} icon="chevron-right">
+              {null}
+            </Button>
           </View>
 
           {/* Days of the Week */}

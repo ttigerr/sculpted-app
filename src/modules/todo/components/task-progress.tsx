@@ -1,64 +1,52 @@
 import React from 'react';
-import {View, StyleSheet, Pressable} from 'react-native';
+import {View, Text, StyleSheet} from 'react-native';
 import {ProgressCircle} from 'react-native-svg-charts';
 import moment from 'moment';
-import {RFValue} from 'react-native-responsive-fontsize';
 import {TouchableRipple} from 'react-native-paper';
-import {Separator, Text} from 'src/modules/core/ui-library';
 import {CARD_BORDER_RADIUS} from 'src/consts/constants';
 import {theme} from 'src/config/theme';
-import Icon from 'src/modules/core/components/icon';
 interface TaskProgressProps {
   date: Date;
   completedTasks: number;
   totalTasks: number;
-  completedPercent : number;
   onPress?: () => void;
 }
 
-const PROGRESS_CIRCLE_SIZE = 114;
+const PROGRESS_CIRCLE_SIZE = 100;
 
 const TaskProgress: React.FC<TaskProgressProps> = ({
   date,
   completedTasks,
   totalTasks,
-  completedPercent,
   onPress,
 }) => {
-  const progress = completedPercent / 100;
+  const progress = completedTasks / totalTasks;
 
   return (
     <TouchableRipple onPress={onPress} style={styles.touchable}>
       <View style={styles.container}>
         <View style={styles.leftContainer}>
           <View style={styles.dateContainer}>
-            <Text variant="body4">{moment(date).format('MMM DD')}</Text>
+            <Text style={styles.dateText}>{moment(date).format('MMM DD')}</Text>
           </View>
-          <Text variant="h6" style={styles.taskProgressText}>Task Progress</Text>
+          <Text style={styles.taskProgressText}>Task Progress</Text>
           <View style={styles.doneTextContainer}>
-            <Text variant="h1" style={styles.taskProportionText}>
-              {completedTasks+ "/" + totalTasks}
+            <Text style={styles.taskProportionText}>
+              {completedTasks}/{totalTasks}
             </Text>
-            <Text style={styles.plusSign}>{totalTasks >= 99? "+" : null}</Text>
-            <Text variant="body2">{" Done"}</Text>
+            <Text style={styles.taskDoneText}>Done</Text>
           </View>
         </View>
 
         <View style={styles.rigthContainer}>
-          { completedTasks == 100? (
-            <Icon name="toDoWidget" size="normal"/>
-          ) : (
-            <>
-              <ProgressCircle
-                style={styles.progressCircle}
-                progress={progress}
-                progressColor={'#FFD700'}
-                backgroundColor={'#333'}
-                strokeWidth={16}
-              />
-              <Text variant="body" style={styles.progressText}>{Math.round(progress * 100)}%</Text>
-            </>
-          )}
+          <ProgressCircle
+            style={styles.progressCircle}
+            progress={progress}
+            progressColor={'#FFD700'}
+            backgroundColor={'#333'}
+            strokeWidth={16}
+          />
+          <Text style={styles.progressText}>{Math.round(progress * 100)}%</Text>
         </View>
       </View>
     </TouchableRipple>
@@ -67,13 +55,15 @@ const TaskProgress: React.FC<TaskProgressProps> = ({
 
 const styles = StyleSheet.create({
   touchable: {
+    borderRadius: CARD_BORDER_RADIUS,
     overflow: 'hidden',
   },
   container: {
     flexDirection: 'row',
     backgroundColor: theme.colors.dashboardCardBackground,
-    borderRadius: 25,
-    padding: RFValue(16),
+    borderRadius: CARD_BORDER_RADIUS,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
     alignItems: 'center',
     justifyContent: 'space-between',
   },
@@ -81,56 +71,54 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   dateContainer: {
-    backgroundColor: '#3d3e3f',
+    backgroundColor: '#444',
     borderRadius: 100,
-    height: 18,
-    width: 56,
+    height: 24,
+    width: 62,
     alignItems: 'center',
     justifyContent: 'center',
+    marginBottom: 15,
   },
   dateText: {
     color: theme.colors.primaryTextColor,
-    fontSize: 12,
+    fontSize: 14,
   },
   taskProgressText: {
     color: theme.colors.primaryTextColor,
+    fontSize: 18,
+    fontWeight: '600',
     maxWidth: 100,
-    paddingVertical: 15
+    marginBottom: 22,
   },
   doneTextContainer: {
     flexDirection: 'row',
-    alignItems: 'flex-end'
+    alignItems: 'baseline',
   },
   taskDoneText: {
     color: theme.colors.primaryTextColor,
-    fontSize: 16,
+    fontSize: 14,
+    marginLeft: 8,
   },
   progressCircle: {
-    width: PROGRESS_CIRCLE_SIZE + 7,
-    height: PROGRESS_CIRCLE_SIZE + 7,
-    overflow: 'visible', // To prevent clipping
+    width: PROGRESS_CIRCLE_SIZE,
+    height: PROGRESS_CIRCLE_SIZE + 5,
   },
   rigthContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'visible',
   },
   progressText: {
+    fontSize: 16,
     color: theme.colors.primaryTextColor,
-    fontWeight: '700',
+    fontWeight: 'bold',
     textAlign: 'center',
     position: 'absolute',
     textAlignVertical: 'center',
   },
   taskProportionText: {
-    top: 5,
-    lineHeight: 33,
-    fontWeight: '700',
-  },
-  plusSign: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#FFFFFF',
+    color: '#fff',
+    fontSize: 32,
+    fontWeight: 'bold',
   },
 });
 
