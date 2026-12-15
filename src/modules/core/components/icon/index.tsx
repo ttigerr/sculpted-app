@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import {View} from 'react-native';
 import Email from 'assets/icons/ic-email.tsx';
@@ -48,7 +47,6 @@ import PlusRound from 'assets/icons/ic-plus-round.tsx';
 const Icon = ({
   name,
   size,
-  disabled = false,
   width,
   height,
   x,

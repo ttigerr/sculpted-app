@@ -58,8 +58,10 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
       defaultValue={['', '', '', '']}
       rules={rules}
       render={({field: {onChange, value}}) => {
-        const otp =
-          Array.isArray(value) && value.length === 4 ? value : ['', '', '', ''];
+        const otp: OtpValue =
+          Array.isArray(value) && value.length === 4
+            ? (value as OtpValue)
+            : ['', '', '', ''];
         return (
           <View style={styles.container}>
             {otp.map((digit, index) => (

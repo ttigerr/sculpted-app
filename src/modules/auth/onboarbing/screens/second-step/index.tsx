@@ -1,38 +1,22 @@
-import {
-  StyleSheet,
-  View,
-  FlatList,
-  ScrollView,
-  SafeAreaView,
-} from 'react-native';
+import {StyleSheet, View, ScrollView, SafeAreaView} from 'react-native';
 import React, {useState} from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {
   ProgressBar,
   Separator,
   Text,
-  Chip,
   Button,
 } from 'src/modules/core/ui-library';
 import {RFValue} from 'react-native-responsive-fontsize';
 import BackButton from 'src/modules/core/components/back-button';
 import {NavigationPropsType} from 'src/utils/types';
 import {theme} from 'src/config/theme';
-import {onboardingTenses} from 'src/consts/arrays';
 import DatePicker from 'react-native-date-picker';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 
-type ItemProps = {label: string; selected: boolean};
 const FirstStep = (props: NavigationPropsType) => {
   const [date, setDate] = useState(new Date());
   const goBack = () => props.navigation.goBack();
-  const ChipComponent: React.FC<ItemProps> = ({label, selected}) => {
-    return (
-      <Chip selected={selected} style={styles.chip}>
-        {label}
-      </Chip>
-    );
-  };
   const onSubmit = () => {
     props.navigation.navigate(navigationScreenNames.bottomNavigation);
   };

@@ -1,17 +1,22 @@
-import React from "react";
-import { View, StyleSheet, Pressable } from "react-native";
-import { Text } from "src/modules/core/ui-library";
-import { RFValue } from "react-native-responsive-fontsize";
-import Icon from "src/modules/core/components/icon";
+import React from 'react';
+import {View, StyleSheet, Pressable} from 'react-native';
+import {Text} from 'src/modules/core/ui-library';
+import {RFValue} from 'react-native-responsive-fontsize';
+import Icon from 'src/modules/core/components/icon';
 
 type CounterButtonProps = {
   value: number;
   setValue: (value: number) => void;
-  minValue : number;
-  maxValue : number;
+  minValue: number;
+  maxValue: number;
 };
 
-const CounterButton : React.FC<CounterButtonProps> = ({ value, setValue, minValue, maxValue }) => {
+const CounterButton: React.FC<CounterButtonProps> = ({
+  value,
+  setValue,
+  minValue,
+  maxValue,
+}) => {
   const handleIncrement = () => {
     if (value < maxValue) {
       setValue(value + 1);
@@ -26,15 +31,21 @@ const CounterButton : React.FC<CounterButtonProps> = ({ value, setValue, minValu
 
   return (
     <View style={styles.container}>
-      <View style={{flexDirection: 'row', alignItems: 'center', maxWidth: 125, justifyContent: 'center'}}>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          maxWidth: 125,
+          justifyContent: 'center',
+        }}>
         <Pressable onPress={handleDecrement} style={styles.iconWrapper}>
-            <Icon name="minus" size="normal" color="#B0B0B0" />
+          <Icon name="minus" size="normal" />
         </Pressable>
         <Text variant="body" style={styles.text}>
-            {`${value}/${maxValue}`}
+          {`${value}/${maxValue}`}
         </Text>
         <Pressable onPress={handleIncrement} style={styles.iconWrapper}>
-            <Icon name="plus" size="small" color="#F58541" />
+          <Icon name="plus" size="small" />
         </Pressable>
       </View>
     </View>
@@ -45,22 +56,21 @@ export default CounterButton;
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: "#1F2021",
+    backgroundColor: '#1F2021',
     borderRadius: 25,
     paddingVertical: RFValue(5),
-    width: 132
+    width: 132,
   },
   iconWrapper: {
     padding: RFValue(4),
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   text: {
     marginHorizontal: RFValue(13),
-    color: "#FFFFFF",
-    
+    color: '#FFFFFF',
   },
 });

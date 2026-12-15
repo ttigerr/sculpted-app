@@ -5,20 +5,14 @@ import ProfileNavigation from './profile-navigation';
 import Icon from 'src/modules/core/components/icon';
 import {theme} from 'src/config/theme';
 import LinearGradient from 'react-native-linear-gradient';
-import {RFValue} from 'react-native-responsive-fontsize';
 
 const Tab = createBottomTabNavigator();
-
-const colorList = [
-  {offset: '0%', color: '#535456', opacity: '0.65'},
-  {offset: '65%', color: '#696E75', opacity: '0.65'},
-];
 
 const BottomNavigation = () => {
   return (
     <Tab.Navigator
       screenOptions={({route}) => ({
-        tabBarIcon: ({color, focused}) => {
+        tabBarIcon: ({focused}) => {
           let iconName;
           switch (route.name) {
             case 'Stat':

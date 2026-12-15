@@ -15,7 +15,10 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import {PanGestureHandler} from 'react-native-gesture-handler';
+import {
+  PanGestureHandler,
+  PanGestureHandlerGestureEvent,
+} from 'react-native-gesture-handler';
 import {SCREEN_WIDTH} from 'src/consts/constants';
 import {RFValue} from 'react-native-responsive-fontsize';
 import Icon from 'src/modules/core/components/icon';
@@ -33,7 +36,7 @@ interface TaskListProps {
   onShowCompletedPressed: (isShowingCompleted: boolean) => void;
   isSelectedAll: boolean;
   onSelectAllPressed: (isSelectedAll: boolean) => void;
-  handleToggleSelectItem: (id: string, isSelected: boolean) => void;
+  handleToggleSelectItem: (id: string, isSelected?: boolean) => void;
 }
 
 const TaskItem: React.FC<
@@ -41,17 +44,15 @@ const TaskItem: React.FC<
     onToggleComplete?: () => void;
     handleToggleSelectItem?: () => void;
     onPress?: () => void;
-    onTaskDelete: () => void;
+    onTaskDelete?: () => void;
     setNewTask?: any;
     isSelectedAll?: boolean;
   }
 > = ({
-  id,
   title,
   description,
   isCompleted,
   onToggleComplete,
-  onPress,
   isTemporary,
   setNewTask,
   onTaskDelete,
@@ -77,7 +78,7 @@ const TaskItem: React.FC<
     transform: [{translateX: backgroundTranslateX.value}],
   }));
 
-  const handleGestureEvent = ({nativeEvent}) => {
+  const handleGestureEvent = ({nativeEvent}: PanGestureHandlerGestureEvent) => {
     if (
       nativeEvent.translationX < 0 &&
       nativeEvent.translationX >= MAX_SWIPE_DISTANCE
@@ -90,7 +91,7 @@ const TaskItem: React.FC<
     if (translateX.value < -SWIPE_THRESHOLD) {
       translateX.value = withTiming(-SCREEN_WIDTH);
       backgroundTranslateX.value = withTiming(-SCREEN_WIDTH);
-      setTimeout(onTaskDelete, 300); // Delay to complete the swipe-out animation before deletion
+      setTimeout(onTaskDelete!, 300); // Delay to complete the swipe-out animation before deletion
     } else {
       translateX.value = withTiming(0);
     }
@@ -156,7 +157,9 @@ const TaskItem: React.FC<
                   event.stopPropagation();
                   if (isSelectedAll) {
                     handleToggleSelectItem && handleToggleSelectItem();
-                  } else onToggleComplete && onToggleComplete();
+                  } else {
+                    onToggleComplete && onToggleComplete();
+                  }
                 }}>
                 <View style={[styles.itemOuterCircle]}>
                   <View

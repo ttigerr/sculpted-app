@@ -1,13 +1,6 @@
-import React, {useState, useEffect, useRef, Dispatch, SetStateAction} from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-} from 'react-native';
+import React, {useEffect, useRef, Dispatch, SetStateAction} from 'react';
+import {Text, TouchableOpacity, StyleSheet, ScrollView} from 'react-native';
 import moment from 'moment';
-import {RFValue} from 'react-native-responsive-fontsize';
 import {DayListItem} from 'src/utils/types';
 
 interface DayPickerProps {
@@ -25,7 +18,7 @@ const DayPicker: React.FC<DayPickerProps> = ({
   behindDays = false,
   isAllButtonVisible = false,
   selectedDate,
-  setSelectedDate
+  setSelectedDate,
 }) => {
   const scrollViewRef = useRef<ScrollView>(null);
 
@@ -41,6 +34,7 @@ const DayPicker: React.FC<DayPickerProps> = ({
         500,
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the listed trigger by design
   }, []);
 
   const generateDaysList = (num: number) => {

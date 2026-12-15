@@ -1,7 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {theme} from 'src/config/theme';
-import Toast, {BaseToast, BaseToastProps} from 'react-native-toast-message';
-import {RFValue} from 'react-native-responsive-fontsize';
+import {BaseToast, BaseToastProps} from 'react-native-toast-message';
 
 export const toastConfig = {
   success: (props: BaseToastProps) => (

@@ -2,9 +2,7 @@ import {StyleSheet, TextInput, View} from 'react-native';
 import React from 'react';
 import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
-import {TextInput as PaperTextInput} from 'react-native-paper';
 import Icon from 'src/modules/core/components/icon';
-import {Separator} from 'src/modules/core/ui-library';
 import {IOS} from 'src/consts/constants';
 
 type SearchBarProps = {

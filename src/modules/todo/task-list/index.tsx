@@ -5,7 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import React, {useRef} from 'react';
+import React from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {Separator, Text} from 'src/modules/core/ui-library';

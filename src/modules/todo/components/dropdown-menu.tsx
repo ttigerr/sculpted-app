@@ -1,14 +1,7 @@
 import React, {useState} from 'react';
 import {View, StyleSheet} from 'react-native';
-import {
-  Menu,
-  IconButton,
-  Divider,
-  Text,
-  MD3DarkTheme,
-} from 'react-native-paper';
+import {Menu, IconButton} from 'react-native-paper';
 import {theme} from 'src/config/theme';
-import {PaperProvider} from 'react-native-paper';
 import {RFValue} from 'react-native-responsive-fontsize';
 import Icon from 'src/modules/core/components/icon';
 

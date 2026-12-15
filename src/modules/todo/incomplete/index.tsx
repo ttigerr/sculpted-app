@@ -1,9 +1,4 @@
-import {
-  StyleSheet,
-  ScrollView,
-  View,
-  TouchableWithoutFeedback,
-} from 'react-native';
+import {StyleSheet, ScrollView, View} from 'react-native';
 import React from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {secondaryGradientColorList} from 'src/consts/arrays';

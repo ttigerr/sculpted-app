@@ -4,8 +4,8 @@ import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {ScrollView, TextInput, Alert} from 'react-native';
 import {useDispatch} from 'react-redux';
-import {setUserData, setToken} from 'src/store/slices/auth/authSlice';
-import {authorize, refresh} from 'react-native-app-auth';
+import {setUserData} from 'src/store/slices/auth/authSlice';
+import {authorize} from 'react-native-app-auth';
 import {authConfig, signUpConfig} from 'src/config/auth-config';
 import {Buffer} from 'buffer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -21,33 +21,44 @@ const useLogin = (navigationProps: NavigationPropsType) => {
   const dispatch = useDispatch();
   const inputRefs = useRef<Array<TextInput | null>>([]);
   const scrollViewRef = useRef<ScrollView>(null);
-  const [inputPositions, setInputPositions] = useState<{ [key: string]: number }>({});
+  const [inputPositions, setInputPositions] = useState<{[key: string]: number}>(
+    {},
+  );
   const [loading, setIsLoading] = useState<boolean>(false);
-  
-  const { control, handleSubmit, formState: { errors, isValid }, getValues } = useForm<FieldValues | LoginFormData>({
+
+  const {
+    control,
+    handleSubmit,
+    formState: {errors, isValid},
+  } = useForm<FieldValues | LoginFormData>({
     defaultValues: {
       email: '',
       password: '',
-      rememberMe: false
-    }
-  })
-  const emailPattern = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/i;
+      rememberMe: false,
+    },
+  });
+  const emailPattern =
+    /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/i;
   const passwordPattern = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,32}$/;
-  const emailRules = {required: 'Required field', pattern: {
-    value: emailPattern, message: 'Invalid email'
-  }}
+  const emailRules = {
+    required: 'Required field',
+    pattern: {
+      value: emailPattern,
+      message: 'Invalid email',
+    },
+  };
   const passwordRules = {
     required: 'Required field',
     pattern: {value: passwordPattern, message: 'Invalid password'},
     minLength: {value: 8, message: 'Invalid password'},
-  }
+  };
 
   // const goToSignUp = () => navigation.navigate(navigationScreenNames.signUp)
 
+  const goToForgotPassword = () =>
+    navigation.navigate(navigationScreenNames.emailVerification);
 
-  const goToForgotPassword = () => navigation.navigate(navigationScreenNames.emailVerification)
-  
-  const onSubmit = handleSubmit(async data => {
+  const onSubmit = handleSubmit(async () => {
     setIsLoading(true);
     try {
       const authState = await authorize(authConfig);
@@ -55,7 +66,9 @@ const useLogin = (navigationProps: NavigationPropsType) => {
       if (authState.idToken) {
         try {
           const base64Url = authState.idToken.split('.')[1];
-          const decodedToken = Buffer.from(base64Url, 'base64').toString('utf8');
+          const decodedToken = Buffer.from(base64Url, 'base64').toString(
+            'utf8',
+          );
           const userInfo = JSON.parse(decodedToken);
 
           const userData = {
@@ -78,12 +91,14 @@ const useLogin = (navigationProps: NavigationPropsType) => {
       console.error('Authentication error:', error);
       Alert.alert(
         'Authentication Failed',
-        `Error: ${error.message}\nPlease check your credentials and try again.`
+        `Error: ${
+          (error as Error).message
+        }\nPlease check your credentials and try again.`,
       );
     } finally {
       setIsLoading(false);
     }
-  })
+  });
 
   const handleInputFocus = (inputKey: string) => {
     const inputOffsetY = inputPositions[inputKey];
@@ -96,7 +111,7 @@ const useLogin = (navigationProps: NavigationPropsType) => {
   };
 
   const storeInputPosition = (key: string, yPosition: number) => {
-    setInputPositions((prevPositions) => ({
+    setInputPositions(prevPositions => ({
       ...prevPositions,
       [key]: yPosition,
     }));
@@ -105,12 +120,14 @@ const useLogin = (navigationProps: NavigationPropsType) => {
   const handleDirectSignUp = async () => {
     setIsLoading(true);
     try {
-      const authState = await authorize(signUpConfig as AuthConfiguration);
+      const authState = await authorize(signUpConfig);
 
       if (authState.idToken) {
         try {
           const base64Url = authState.idToken.split('.')[1];
-          const decodedToken = Buffer.from(base64Url, 'base64').toString('utf8');
+          const decodedToken = Buffer.from(base64Url, 'base64').toString(
+            'utf8',
+          );
           const userInfo = JSON.parse(decodedToken);
 
           const firstName =
@@ -157,8 +174,8 @@ const useLogin = (navigationProps: NavigationPropsType) => {
     inputRefs,
     scrollViewRef,
     storeInputPosition,
-    loading
-  }
-}
+    loading,
+  };
+};
 
 export default useLogin;

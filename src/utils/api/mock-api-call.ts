@@ -1,11 +1,11 @@
-import { userMockData, jwtMockData} from "src/consts/mock-data";
+import {userMockData, jwtMockData} from 'src/consts/mock-data';
 
 export const loginMockApiCall = async (): Promise<object> => {
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     setTimeout(() => {
       resolve({
         token: jwtMockData,
-        user: userMockData
+        user: userMockData,
       });
     }, 2000);
   });

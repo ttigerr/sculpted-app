@@ -1,5 +1,4 @@
 import React from 'react';
-import {StyleSheet} from 'react-native';
 import {
   Button as PaperButton,
   ButtonProps as PaperButtonProps,
@@ -8,9 +7,9 @@ import LinearGradient from 'react-native-linear-gradient';
 import {theme} from 'src/config/theme';
 import {Text} from '../../';
 import styles from './styles';
-import {RFValue} from 'react-native-responsive-fontsize';
 
-type UIButtonProps = PaperButtonProps & {
+type UIButtonProps = Omit<PaperButtonProps, 'children' | 'mode'> & {
+  children?: React.ReactNode;
   label?: string;
   loading?: boolean;
   mode?: 'outlined' | 'contained';
@@ -19,10 +18,10 @@ type UIButtonProps = PaperButtonProps & {
 const Button: React.FC<UIButtonProps> = ({
   onPress,
   label,
-  disabled,
-  style,
+  disabled: _disabled,
+  style: _style,
   mode = 'contained',
-  loading = false,
+  loading: _loading = false,
   children,
   ...rest
 }) => {

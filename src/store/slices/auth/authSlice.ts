@@ -1,5 +1,5 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { AuthState } from 'src/utils/types';
+import {createSlice} from '@reduxjs/toolkit';
+import {AuthState} from 'src/utils/types';
 
 const userData = {
   id: '',
@@ -8,7 +8,7 @@ const userData = {
   gender: null,
   birthday: null,
   profilePictureUrl: '',
-}
+};
 
 const initialState: AuthState = {
   token: null,
@@ -35,5 +35,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setUserData, setToken } = authSlice.actions;
+export const {setUserData, setToken} = authSlice.actions;
 export default authSlice.reducer;

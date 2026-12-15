@@ -7,12 +7,9 @@ import BackButton from 'src/modules/core/components/back-button';
 import {NavigationPropsType} from 'src/utils/types';
 import useTodoHome from './useTodoHome';
 import {secondaryGradientColorList} from 'src/consts/arrays';
-import SearchBar from '../components/search-bar';
-import DayPicker from '../components/day-picker';
 import TaskProgress from '../components/task-progress';
 import TodayTask from '../components/today-task';
 import InfoCard from '../components/info-card';
-import CompassScore from 'src/modules/compass/components/compass-info-card';
 
 const TodoHome = (props: NavigationPropsType) => {
   const {goBack, onTaskProgressPress, onIncompletePress, onScheduledPress} =
@@ -22,9 +19,7 @@ const TodoHome = (props: NavigationPropsType) => {
       <ScrollView style={styles.container}>
         <View style={styles.navigationBarContainer}>
           <BackButton style={styles.backButton} onPress={goBack} />
-          <Text variant="paragraph" style={styles.navigationTitle}>
-            {'To-do List'}
-          </Text>
+          <Text variant="paragraph">{'To-do List'}</Text>
         </View>
         <Separator height={RFValue(24)} />
         <TaskProgress date={new Date()} completedTasks={30} totalTasks={40} />

@@ -1,4 +1,4 @@
-import React, {useCallback, useState} from 'react';
+import React, {useState} from 'react';
 import {
   View,
   SafeAreaView,
@@ -16,12 +16,10 @@ import {
 import useDashboard from './useDashboard';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {NavigationPropsType} from 'src/utils/types';
-import {theme} from 'src/config/theme';
 import Icon from 'src/modules/core/components/icon';
 import styles from './styles';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import {SCREEN_WIDTH} from 'src/consts/constants';
 import SpiralBg from '@assets/img/ic-spiral-bg';
 import OvalBg from '@assets/img/ic-oval-bg';
 
@@ -48,7 +46,7 @@ const COMPPASS_DATA = [
 ];
 
 type compassProps = {title: string; score: string; status: boolean};
-const CompassItem = ({title, score, status}: compassProps) => (
+const CompassItem = ({title, score}: compassProps) => (
   <View style={styles.cardTitleContainer}>
     <View style={styles.innerCardTitleContainer}>
       <Text variant="body2">{title}</Text>
@@ -87,13 +85,6 @@ const ToDoProps = ({title, status}: toDoProps) => (
     <Text variant="body2">{title}</Text>
   </View>
 );
-const colorList = [
-  {offset: '0%', color: '#FFFFFF', opacity: '0.16'},
-  {offset: '100%', color: '#14191F', opacity: '0'},
-];
-
-const CARD_WIDTH = SCREEN_WIDTH / 2 - 20;
-
 const Dashboard = (navigationProps: NavigationPropsType) => {
   const {userData} = useDashboard(navigationProps);
   const [focused, setFocused] = useState(false);

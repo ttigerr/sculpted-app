@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Svg, {G, Path, Defs, ClipPath} from 'react-native-svg';
+import Svg, {Path} from 'react-native-svg';
 import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
 function SvgComponent({
@@ -8,12 +8,7 @@ function SvgComponent({
   strokeColor = '#fff',
 }: IconProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg">
+    <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">
       <Path
         fillRule="evenodd"
         clipRule="evenodd"

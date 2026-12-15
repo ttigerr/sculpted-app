@@ -1,6 +1,8 @@
-import { Platform } from "react-native";
-import { configureFonts, MD3LightTheme as DefaultTheme } from "react-native-paper";
-import { RFValue } from "react-native-responsive-fontsize";
+import {Platform} from 'react-native';
+import {
+  configureFonts,
+  MD3LightTheme as DefaultTheme,
+} from 'react-native-paper';
 
 export const fonts = {
   helveticaNeueMedium: 'HelveticaNeueMedium',
@@ -19,7 +21,7 @@ const fontConfig = {
     lineHeight: 43.33,
     fontSize: 32,
     letterSpacing: 0.5,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   h2: {
     fontFamily: Platform.select({
@@ -32,7 +34,7 @@ const fontConfig = {
     lineHeight: 32.33,
     fontSize: 28,
     letterSpacing: 0.5,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   h3: {
     fontFamily: Platform.select({
@@ -45,7 +47,7 @@ const fontConfig = {
     lineHeight: 24.24,
     fontSize: 20,
     letterSpacing: 0.5,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   h4: {
     fontFamily: Platform.select({
@@ -58,7 +60,7 @@ const fontConfig = {
     lineHeight: 24.24,
     fontSize: 14,
     letterSpacing: 0.5,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   body: {
     fontFamily: Platform.select({
@@ -71,7 +73,7 @@ const fontConfig = {
     lineHeight: 19.09,
     fontSize: 16,
     letterSpacing: 0.2,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   body1: {
     fontFamily: Platform.select({
@@ -84,7 +86,7 @@ const fontConfig = {
     lineHeight: 19.09,
     fontSize: 14,
     letterSpacing: 0.2,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   body2: {
     fontFamily: Platform.select({
@@ -97,7 +99,7 @@ const fontConfig = {
     lineHeight: 19.09,
     fontSize: 12,
     letterSpacing: 0.2,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   body3: {
     fontFamily: Platform.select({
@@ -110,7 +112,7 @@ const fontConfig = {
     lineHeight: 19.09,
     fontSize: 10,
     letterSpacing: 0.2,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   paragraph: {
     fontFamily: Platform.select({
@@ -123,7 +125,7 @@ const fontConfig = {
     lineHeight: 19.09,
     fontSize: 15,
     letterSpacing: 0.2,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
   caption: {
     fontFamily: Platform.select({
@@ -136,7 +138,7 @@ const fontConfig = {
     lineHeight: 14.65,
     fontSize: 12,
     letterSpacing: 0.2,
-    color: '#F4F4F494'
+    color: '#F4F4F494',
   },
   delete: {
     fontFamily: Platform.select({
@@ -149,7 +151,7 @@ const fontConfig = {
     lineHeight: 19.09,
     fontSize: 16,
     letterSpacing: 0.2,
-    color: '#FF505A'
+    color: '#FF505A',
   },
   greeting: {
     fontFamily: Platform.select({
@@ -162,10 +164,9 @@ const fontConfig = {
     lineHeight: 42.48,
     fontSize: 32,
     letterSpacing: 0.5,
-    color: '#F4F4F4'
+    color: '#F4F4F4',
   },
-};
-
+} as const;
 
 export const theme = {
   ...DefaultTheme,
@@ -217,8 +218,8 @@ export const theme = {
     button: ['#3BD0D6', '#428EC5'],
     cardBorder: ['#71727E', '#161618'],
     journalBorder: ['#14191F', '#FFFFFF'],
-    gradientBackgroundTop: ['#428EC5D6','#428EC500', '#428EC500'],
+    gradientBackgroundTop: ['#428EC5D6', '#428EC500', '#428EC500'],
     gradientBottomNav: ['#535456', '#696E75'],
   },
   fonts: configureFonts({config: fontConfig}),
-}
+};
