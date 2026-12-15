@@ -11,7 +11,7 @@ type DialogProps = {
   title: string;
 };
 
-const AlertDialog: React.FC<DialogProps & DialogPropTypes> = title => {
+const AlertDialog: React.FC<DialogProps & DialogPropTypes> = ({title}) => {
   const [visible, setVisible] = React.useState(false);
   const hideDialog = () => setVisible(false);
 

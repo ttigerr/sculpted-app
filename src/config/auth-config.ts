@@ -4,10 +4,11 @@ import {
   AZURE_USER_SIGNIN_FLOW,
   AZURE_USER_SIGNUP_FLOW,
 } from '@env';
+import {AuthConfiguration} from 'react-native-app-auth';
 
 const baseUrl = `https://${AZURE_TENANT_NAME}.b2clogin.com/${AZURE_TENANT_NAME}.onmicrosoft.com`;
 
-export const authConfig = {
+export const authConfig: AuthConfiguration = {
   issuer: `${baseUrl}/${AZURE_USER_SIGNIN_FLOW}/v2.0`,
   clientId: AZURE_CLIENT_ID,
   redirectUrl: 'com.sculptedapp.test://oauth/auth',
@@ -33,7 +34,7 @@ export const authConfig = {
   dangerouslyAllowInsecureHttpRequests: false,
 };
 
-export const signUpConfig = {
+export const signUpConfig: AuthConfiguration = {
   issuer: `${baseUrl}/${AZURE_USER_SIGNUP_FLOW}/v2.0`,
   clientId: AZURE_CLIENT_ID,
   redirectUrl: 'com.sculptedapp.test://oauth/auth',

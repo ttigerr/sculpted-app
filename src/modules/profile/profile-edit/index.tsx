@@ -37,7 +37,7 @@ const ProfileEdit = (props: NavigationPropsType) => {
           <View style={styles.headerContainer}>
             <Text variant="h3">{'General Details'}</Text>
             <Pressable onPress={onCancelButtonPressed}>
-              <Icon name="cancel" size="small" style={styles.iconButton} />
+              <Icon name="cancel" size="small" />
             </Pressable>
           </View>
           <TextInput

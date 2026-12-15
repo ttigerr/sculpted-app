@@ -7,8 +7,8 @@ type AnswerProps = 'Yes' | 'No';
 
 type CheckBoxProps = ViewProps & {
   icons: IconProps[];
-  selectedBox?: IconProps;
-  status: 'checked' | 'unchecked' | 'indeterminate';
+  // '' renders with no option selected.
+  selectedBox?: IconProps | '';
   onChange: (answer: AnswerProps) => void;
 };
 
@@ -17,7 +17,7 @@ const CustomCheckBox: React.FC<CheckBoxProps> = ({
   selectedBox = icons[0],
   onChange,
 }) => {
-  const [selected, setSelected] = useState<IconProps>(selectedBox);
+  const [selected, setSelected] = useState<IconProps | ''>(selectedBox);
 
   const handleSelection = (item: IconProps) => {
     switch (item) {

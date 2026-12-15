@@ -8,7 +8,7 @@ import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {Text} from 'src/modules/core/ui-library';
 
-const CustomProgressBar: React.FC<ProgressBarProps> = ({
+const CustomProgressBar: React.FC<ProgressBarProps & {progress: number}> = ({
   color,
   progress,
   style,

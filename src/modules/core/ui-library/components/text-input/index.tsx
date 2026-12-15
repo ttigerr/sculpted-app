@@ -6,14 +6,18 @@ import {
   TextInput as TextInputBase,
 } from 'react-native';
 import {TextInput as PaperTextInput} from 'react-native-paper';
-import {Controller, FieldValues, Control} from 'react-hook-form';
+import {Controller, Control} from 'react-hook-form';
 import {theme} from 'src/config/theme';
 import Text from '../text';
 import Icon from 'src/modules/core/components/icon';
 
-type MtxInputPropsType = React.ComponentPropsWithRef<typeof TextInputBase> & {
+// Remaining props are spread onto Paper's TextInput.
+type MtxInputPropsType = Omit<
+  React.ComponentPropsWithoutRef<typeof PaperTextInput>,
+  'label' | 'left' | 'right'
+> & {
   placeholder?: string;
-  label: string;
+  label?: string;
   name: string;
   type?: 'password' | 'phone' | 'text';
   style?: TextStyle;
@@ -36,7 +40,7 @@ type MtxInputPropsType = React.ComponentPropsWithRef<typeof TextInputBase> & {
     | 'web-search'
     | 'visible-password';
   customFunction?: Function;
-  control?: Control<FieldValues> | undefined;
+  control?: Control<any> | undefined;
   rules?: Object;
   maxLength?: number;
   autoCapitalize?: 'sentences' | 'none' | 'words' | 'characters';

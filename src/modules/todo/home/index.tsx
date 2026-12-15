@@ -19,9 +19,7 @@ const TodoHome = (props: NavigationPropsType) => {
       <ScrollView style={styles.container}>
         <View style={styles.navigationBarContainer}>
           <BackButton style={styles.backButton} onPress={goBack} />
-          <Text variant="paragraph" style={styles.navigationTitle}>
-            {'To-do List'}
-          </Text>
+          <Text variant="paragraph">{'To-do List'}</Text>
         </View>
         <Separator height={RFValue(24)} />
         <TaskProgress date={new Date()} completedTasks={30} totalTasks={40} />

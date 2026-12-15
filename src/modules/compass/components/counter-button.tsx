@@ -39,13 +39,13 @@ const CounterButton: React.FC<CounterButtonProps> = ({
           justifyContent: 'center',
         }}>
         <Pressable onPress={handleDecrement} style={styles.iconWrapper}>
-          <Icon name="minus" size="normal" color="#B0B0B0" />
+          <Icon name="minus" size="normal" />
         </Pressable>
         <Text variant="body" style={styles.text}>
           {`${value}/${maxValue}`}
         </Text>
         <Pressable onPress={handleIncrement} style={styles.iconWrapper}>
-          <Icon name="plus" size="small" color="#F58541" />
+          <Icon name="plus" size="small" />
         </Pressable>
       </View>
     </View>

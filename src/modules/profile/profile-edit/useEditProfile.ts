@@ -1,7 +1,7 @@
 import React from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import moment from 'moment';
+import moment, {Moment} from 'moment';
 
 const useEditProfile = (navigationProps: NavigationPropsType) => {
   const {navigation} = navigationProps;
@@ -17,7 +17,7 @@ const useEditProfile = (navigationProps: NavigationPropsType) => {
   }, [setOpen]);
 
   const onConfirmDate = React.useCallback(
-    date => {
+    (date: Moment) => {
       setOpen(false);
       setDate(date);
     },

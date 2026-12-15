@@ -2,7 +2,7 @@ import {useEffect, useRef} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import {Keyboard} from 'react-native';
+import {Keyboard, ScrollView} from 'react-native';
 
 type EmailVerificationFormData = FieldValues & {
   email: string;
@@ -10,7 +10,7 @@ type EmailVerificationFormData = FieldValues & {
 
 const useEmailVerification = (navigationProps: NavigationPropsType) => {
   const {navigation} = navigationProps;
-  const scrollViewRef = useRef(null);
+  const scrollViewRef = useRef<ScrollView>(null);
   const {
     control,
     handleSubmit,

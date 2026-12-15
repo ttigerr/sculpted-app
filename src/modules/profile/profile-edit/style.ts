@@ -34,8 +34,5 @@ const styles = StyleSheet.create({
     paddingVertical: RFValue(3),
     paddingHorizontal: RFValue(7),
   },
-  iconButton: {
-    margin: -10,
-  },
 });
 export default styles;

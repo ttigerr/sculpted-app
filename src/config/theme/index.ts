@@ -166,7 +166,7 @@ const fontConfig = {
     letterSpacing: 0.5,
     color: '#F4F4F4',
   },
-};
+} as const;
 
 export const theme = {
   ...DefaultTheme,

@@ -3,7 +3,7 @@ import {StyleSheet} from 'react-native';
 import {Card as CardItem, CardProps} from 'react-native-paper';
 
 type CardPropItems = {
-  width: number;
+  width?: number;
 };
 const Card: React.FC<CardProps & CardPropItems> = ({
   style,

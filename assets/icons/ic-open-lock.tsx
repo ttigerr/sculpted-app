@@ -4,12 +4,7 @@ import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
 function SvgComponent({width, height, strokeColor = '#F4F4F4'}: IconProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 120 119"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg">
+    <Svg width={width} height={height} viewBox="0 0 120 119" fill="none">
       <G clipPath="url(#clip0_756_2409)">
         <Rect
           x={29}

@@ -9,7 +9,7 @@ export type NavigationType = {
 export type NavigationPropsType = {
   navigation: NavigationType;
   route: {
-    params: any;
+    params?: any;
     key: string;
     name: string;
   };
@@ -26,7 +26,7 @@ export type Color = {
 export type Task = {
   id: string;
   creationDate: Date | number;
-  scheduledDate: Date | number;
+  scheduledDate?: Date | number;
   title: string;
   description: string;
   isCompleted: boolean;

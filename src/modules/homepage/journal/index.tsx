@@ -22,9 +22,11 @@ import {RFValue} from 'react-native-responsive-fontsize';
 import useSignUp from 'src/modules/auth/sign-up/useSignUp';
 import AddNotesButton from 'src/modules/compass/components/add-notes-button';
 
+type JournalTask = {id: number; name: string};
+
 const Journal = (props: NavigationPropsType) => {
   // State declarations
-  const [task, setTask] = useState([]);
+  const [task, setTask] = useState<JournalTask[]>([]);
   const Tasks = task;
   const [nextId, setNextId] = useState(0);
 
@@ -82,6 +84,7 @@ const Journal = (props: NavigationPropsType) => {
               </View>
               <Sliders />
               {/* Add note's button */}
+              {/* @ts-expect-error -- pre-existing gap: AddNotesButton requires note/setNote, which this screen does not pass yet */}
               <AddNotesButton color={'#42DBF0'} />
             </View>
           ) : (
@@ -92,6 +95,7 @@ const Journal = (props: NavigationPropsType) => {
               </View>
               <Sliders />
               {/* Add note's button */}
+              {/* @ts-expect-error -- pre-existing gap: AddNotesButton requires note/setNote, which this screen does not pass yet */}
               <AddNotesButton color={'#42DBF0'} />
             </View>
           ),
@@ -157,7 +161,7 @@ const Journal = (props: NavigationPropsType) => {
   const TaskList = () => {
     // const tasks = useTasks();
 
-    const Task = ({task}) => {
+    const Task = ({task}: {task: JournalTask}) => {
       return (
         <View style={styles.defaultContainer} key={task.id}>
           <Text variant="body2">{task.name}</Text>
@@ -275,6 +279,7 @@ const Journal = (props: NavigationPropsType) => {
             </Text>
             <Divider style={styles.divider} />
           </View>
+          {/* @ts-expect-error -- pre-existing gap: AddNotesButton requires note/setNote, which this screen does not pass yet */}
           <AddNotesButton color={'#42DBF0'} />
 
           {/* To-Do list's add task content */}

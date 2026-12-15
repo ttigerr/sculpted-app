@@ -48,6 +48,7 @@ const TodoSchedule = (props: NavigationPropsType) => {
               onChangeText={handleSearch}
             />
             <Separator height={RFValue(32)} />
+            {/* @ts-expect-error -- pre-existing gap: DayPicker requires selectedDate/setSelectedDate, which this screen does not provide yet */}
             <DayPicker onItemPressed={handleDayPress} isAllButtonVisible />
           </View>
           <Separator height={RFValue(32)} />

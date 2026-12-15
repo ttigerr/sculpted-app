@@ -9,8 +9,7 @@ function SvgComponent(_props: IconProps) {
       width={RFValue(10)}
       height={RFValue(10)}
       viewBox="0 0 15 15"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg">
+      fill="none">
       <Path
         fillRule="evenodd"
         clipRule="evenodd"

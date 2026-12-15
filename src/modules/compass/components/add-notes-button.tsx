@@ -17,7 +17,7 @@ interface AddNotesButtonProps {
 
 const AddNotesButton = ({note, setNote}: AddNotesButtonProps) => {
   const [showTextInput, setShowTextInput] = useState(true);
-  const inputRef = useRef(null); // Reference for TextInput
+  const inputRef = useRef<AddNoteTextInput>(null); // Reference for TextInput
 
   const handleSave = () => {
     if (note.trim()) {

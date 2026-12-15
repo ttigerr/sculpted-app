@@ -8,7 +8,8 @@ import {theme} from 'src/config/theme';
 import {Text} from '../../';
 import styles from './styles';
 
-type UIButtonProps = PaperButtonProps & {
+type UIButtonProps = Omit<PaperButtonProps, 'children' | 'mode'> & {
+  children?: React.ReactNode;
   label?: string;
   loading?: boolean;
   mode?: 'outlined' | 'contained';

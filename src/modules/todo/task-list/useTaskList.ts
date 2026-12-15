@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {NavigationPropsType, Task} from 'src/utils/types';
 import {tasksListMock} from 'src/consts/arrays';
 import moment from 'moment';
-import {Alert, Keyboard} from 'react-native';
+import {Alert, Keyboard, ScrollView} from 'react-native';
 
 export type TaskListProps = {
   tasks: Task[];
@@ -17,7 +17,7 @@ const useTaskList = (props: NavigationPropsType) => {
   const [isSelectedAll, setIsSelectedAll] = useState<boolean>(false);
   const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
     useState<boolean>(false);
-  const scrollViewRef = useRef(null);
+  const scrollViewRef = useRef<ScrollView>(null);
 
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
@@ -103,7 +103,7 @@ const useTaskList = (props: NavigationPropsType) => {
     setTaskList(taskList.map(task => ({...task, isSelected: false})));
   };
 
-  const handleToggleSelectItem = (taskId: String, isSelected: boolean) => {
+  const handleToggleSelectItem = (taskId: String, isSelected?: boolean) => {
     setTaskList(
       taskList.map(item =>
         item.id === taskId ? {...item, isSelected: !isSelected} : item,

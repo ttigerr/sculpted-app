@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View, TextStyle} from 'react-native';
 import {TextInput} from 'react-native-paper';
-import {Controller, FieldValues, Control} from 'react-hook-form';
+import {Controller, Control} from 'react-hook-form';
 import {theme} from 'src/config/theme';
 import Text from '../text';
 
@@ -29,7 +29,7 @@ type EditTextInputProps = {
     | 'web-search'
     | 'visible-password';
   customFunction?: Function;
-  control?: Control<FieldValues> | undefined;
+  control?: Control<any> | undefined;
   rules?: Object;
   maxLength?: number;
   autoCapitalize?: 'sentences' | 'none' | 'words' | 'characters';

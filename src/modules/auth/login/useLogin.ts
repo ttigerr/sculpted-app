@@ -91,7 +91,9 @@ const useLogin = (navigationProps: NavigationPropsType) => {
       console.error('Authentication error:', error);
       Alert.alert(
         'Authentication Failed',
-        `Error: ${error.message}\nPlease check your credentials and try again.`,
+        `Error: ${
+          (error as Error).message
+        }\nPlease check your credentials and try again.`,
       );
     } finally {
       setIsLoading(false);
@@ -118,7 +120,7 @@ const useLogin = (navigationProps: NavigationPropsType) => {
   const handleDirectSignUp = async () => {
     setIsLoading(true);
     try {
-      const authState = await authorize(signUpConfig as AuthConfiguration);
+      const authState = await authorize(signUpConfig);
 
       if (authState.idToken) {
         try {

@@ -23,7 +23,7 @@ import {compassService} from 'src/config/api/services/compass-service';
 import usePost from 'src/config/api/hooks/usePost';
 
 const CompassHome = (props: NavigationPropsType) => {
-  const scrollViewRef = useRef(null);
+  const scrollViewRef = useRef<ScrollView>(null);
   const fromDate = moment().subtract(7, 'days').format('YYYY-MM-DD'); //one week ago
   const toDate = moment().format('YYYY-MM-DD'); //set to today's date
   const [selectedDate, setSelectedDate] = useState<DayListItem>({

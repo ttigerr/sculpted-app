@@ -6,19 +6,14 @@ import {theme} from 'src/config/theme';
 
 type ListItemProps = {
   title: string;
-  variant: string;
+  variant: React.ComponentProps<typeof Text>['variant'];
   right?: React.ReactNode;
   left?: React.ReactNode;
 };
 
-const ListItem: React.FC<ListItemProps & ListProps> = ({
-  title,
-  variant,
-  left,
-  right,
-  style,
-  onPress,
-}) => {
+const ListItem: React.FC<
+  ListItemProps & Omit<ListProps, 'title' | 'left' | 'right'>
+> = ({title, variant, left, right, style, onPress}) => {
   return (
     <List.Item
       title={<Text variant={variant}>{title}</Text>}

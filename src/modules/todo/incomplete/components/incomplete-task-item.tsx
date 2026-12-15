@@ -13,20 +13,26 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import {PanGestureHandler} from 'react-native-gesture-handler';
+import {
+  PanGestureHandler,
+  PanGestureHandlerGestureEvent,
+} from 'react-native-gesture-handler';
 import {SCREEN_WIDTH} from 'src/consts/constants';
 import {RFValue} from 'react-native-responsive-fontsize';
 const SWIPE_THRESHOLD = SCREEN_WIDTH * 0.3;
 const MAX_SWIPE_DISTANCE = -SCREEN_WIDTH * 0.5;
 
-const TaskItem: React.FC<
-  Task & {
-    toggleTaskCompletion?: () => void;
-    onPress?: () => void;
-    onTaskDelete: () => void;
-    setNewTask?: any;
-  }
-> = ({task, toggleTaskCompletion, onTaskDelete}) => {
+type TaskItemProps = {
+  task: Task;
+  toggleTaskCompletion?: (taskId: string) => void;
+  onTaskDelete: (taskId: string) => void;
+};
+
+const TaskItem: React.FC<TaskItemProps> = ({
+  task,
+  toggleTaskCompletion,
+  onTaskDelete,
+}) => {
   const inputs = useRef<Array<TextInput | null>>([]);
   const translateX = useSharedValue(0);
   const backgroundTranslateX = useSharedValue(0);
@@ -45,7 +51,7 @@ const TaskItem: React.FC<
     transform: [{translateX: backgroundTranslateX.value}],
   }));
 
-  const handleGestureEvent = ({nativeEvent}) => {
+  const handleGestureEvent = ({nativeEvent}: PanGestureHandlerGestureEvent) => {
     if (
       nativeEvent.translationX < 0 &&
       nativeEvent.translationX >= MAX_SWIPE_DISTANCE
