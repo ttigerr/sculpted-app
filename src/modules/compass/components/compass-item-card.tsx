@@ -1,5 +1,5 @@
-import React, {useState} from 'react';
-import {View, StyleSheet, TouchableOpacity} from 'react-native';
+import React from 'react';
+import {View, StyleSheet} from 'react-native';
 import {Separator, Text} from 'src/modules/core/ui-library';
 import {RFValue} from 'react-native-responsive-fontsize';
 import CounterButton from './counter-button';

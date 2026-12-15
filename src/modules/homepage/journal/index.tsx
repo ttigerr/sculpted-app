@@ -1,11 +1,10 @@
-import React, {useState, createContext, useContext} from 'react';
+import React, {useState} from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {
   View,
   SafeAreaView,
   ScrollView,
   TouchableOpacity,
-  Keyboard,
   KeyboardAvoidingView,
 } from 'react-native';
 import {
@@ -22,7 +21,6 @@ import {Divider} from 'react-native-paper';
 import {RFValue} from 'react-native-responsive-fontsize';
 import useSignUp from 'src/modules/auth/sign-up/useSignUp';
 import AddNotesButton from 'src/modules/compass/components/add-notes-button';
-import TaskList from 'src/modules/todo/components/task-list';
 
 const Journal = (props: NavigationPropsType) => {
   // State declarations

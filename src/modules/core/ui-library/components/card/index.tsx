@@ -1,14 +1,11 @@
 import React from 'react';
-import {StyleSheet, View} from 'react-native';
+import {StyleSheet} from 'react-native';
 import {Card as CardItem, CardProps} from 'react-native-paper';
-import LinearGradient from 'react-native-linear-gradient';
-import {theme} from 'src/config/theme';
 
 type CardPropItems = {
   width: number;
 };
 const Card: React.FC<CardProps & CardPropItems> = ({
-  width,
   style,
   children,
   onPress,

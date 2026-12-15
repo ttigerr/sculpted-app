@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View, TextStyle} from 'react-native';
-import {TextInput, Icon, MD3Colors} from 'react-native-paper';
-import {Controller, FieldValues, Control, FieldError} from 'react-hook-form';
+import {TextInput} from 'react-native-paper';
+import {Controller, FieldValues, Control} from 'react-hook-form';
 import {theme} from 'src/config/theme';
 import Text from '../text';
 
@@ -48,20 +48,8 @@ const EditTextInput: React.FC<EditTextInputProps> = ({
   placeholder,
   label,
   name,
-  success,
-  disabled,
-  keyboardType,
-  customFunction,
   control,
   rules,
-  maxLength,
-  autoCapitalize,
-  testID,
-  autoFocus,
-  validate,
-  defaultValue,
-  hasBorderError,
-  bottomLabel,
   right,
 }) => {
   return (

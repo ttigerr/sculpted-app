@@ -7,13 +7,7 @@ import {
 } from 'react-native';
 import React from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
-import {
-  Text,
-  TextInput,
-  Button,
-  Link,
-  Separator,
-} from 'src/modules/core/ui-library';
+import {Text, TextInput, Button, Separator} from 'src/modules/core/ui-library';
 import Icon from 'src/modules/core/components/icon';
 import {RFValue} from 'react-native-responsive-fontsize';
 import useEmailVerification from './useEmailVerification';
@@ -22,15 +16,8 @@ import {theme} from 'src/config/theme';
 import BackButton from 'src/modules/core/components/back-button';
 
 const EmailVerification = (props: NavigationPropsType) => {
-  const {
-    onSubmit,
-    control,
-    errors,
-    isValid,
-    emailRules,
-    goBack,
-    scrollViewRef,
-  } = useEmailVerification(props);
+  const {onSubmit, control, emailRules, goBack, scrollViewRef} =
+    useEmailVerification(props);
   return (
     <MainWrapper>
       <KeyboardAvoidingView

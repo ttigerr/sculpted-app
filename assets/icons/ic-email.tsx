@@ -2,7 +2,7 @@ import * as React from 'react';
 import Svg, {Rect, Path} from 'react-native-svg';
 import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
-function SvgComponent({width = 52, height = 44, strokeColor}: IconProps) {
+function SvgComponent({width = 52, height = 44}: IconProps) {
   return (
     <Svg
       width={width}

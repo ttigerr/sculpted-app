@@ -1,13 +1,6 @@
 import React from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
-import {
-  StyleSheet,
-  View,
-  ScrollView,
-  SafeAreaView,
-  TouchableOpacity,
-  Pressable,
-} from 'react-native';
+import {View, ScrollView, SafeAreaView, Pressable} from 'react-native';
 import {
   Text,
   Avartar,
@@ -18,15 +11,12 @@ import {
 import {NavigationPropsType} from 'src/utils/types';
 import Icon from 'src/modules/core/components/icon';
 import {List} from 'react-native-paper';
-import {theme} from 'src/config/theme';
 import styles from './styles';
-import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {RFValue} from 'react-native-responsive-fontsize';
 import useProfileMain from './useProfileMain';
 
 const ProfileMain = (navigationProps: NavigationPropsType) => {
   const {userData} = useProfileMain(navigationProps);
-  const [visible, setVisible] = React.useState(false);
 
   const showDialog = () => {
     <AlertDialog title={'Title'} visible={true} children={undefined} />;

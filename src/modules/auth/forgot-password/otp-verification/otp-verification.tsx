@@ -1,13 +1,7 @@
 import {StyleSheet, ScrollView, View} from 'react-native';
 import React from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
-import {
-  Text,
-  TextInput,
-  Button,
-  Link,
-  Separator,
-} from 'src/modules/core/ui-library';
+import {Text, Button, Link, Separator} from 'src/modules/core/ui-library';
 import Icon from 'src/modules/core/components/icon';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {NavigationPropsType} from 'src/utils/types';

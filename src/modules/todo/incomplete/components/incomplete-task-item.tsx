@@ -2,7 +2,6 @@ import React, {useEffect, useRef} from 'react';
 import {
   View,
   StyleSheet,
-  ScrollView,
   TouchableWithoutFeedback,
   TextInput,
 } from 'react-native';
@@ -27,14 +26,7 @@ const TaskItem: React.FC<
     onTaskDelete: () => void;
     setNewTask?: any;
   }
-> = ({
-  task,
-  toggleTaskCompletion,
-  onPress,
-  isTemporary,
-  setNewTask,
-  onTaskDelete,
-}) => {
+> = ({task, toggleTaskCompletion, onTaskDelete}) => {
   const inputs = useRef<Array<TextInput | null>>([]);
   const translateX = useSharedValue(0);
   const backgroundTranslateX = useSharedValue(0);

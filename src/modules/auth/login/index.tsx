@@ -5,7 +5,7 @@ import {
   Image,
   KeyboardAvoidingView,
 } from 'react-native';
-import React, {useState, useRef} from 'react';
+import React, {useState} from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {
   TextInput,
@@ -30,8 +30,6 @@ const Login = (props: NavigationPropsType) => {
   const {
     onSubmit,
     control,
-    errors,
-    isValid,
     handleDirectSignUp,
     emailRules,
     passwordRules,

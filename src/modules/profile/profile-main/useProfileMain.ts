@@ -1,7 +1,6 @@
-import React, {useState} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import {useSelector, UseSelector} from 'react-redux';
+import {useSelector} from 'react-redux';
 
 const userDataSelector = (state: any) => state.auth.user;
 

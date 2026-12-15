@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import {useEffect, useRef} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
@@ -15,7 +15,6 @@ const useEmailVerification = (navigationProps: NavigationPropsType) => {
     control,
     handleSubmit,
     formState: {errors, isValid},
-    getValues,
   } = useForm<EmailVerificationFormData>({
     defaultValues: {
       email: 'shiai@asdd.com',

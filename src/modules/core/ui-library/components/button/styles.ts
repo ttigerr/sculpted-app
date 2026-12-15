@@ -1,6 +1,5 @@
 import {StyleSheet} from 'react-native';
 import {theme} from 'src/config/theme';
-import {RFValue} from 'react-native-responsive-fontsize';
 
 const styles = StyleSheet.create({
   containedContainer: {

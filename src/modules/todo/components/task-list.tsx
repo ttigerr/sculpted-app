@@ -46,12 +46,10 @@ const TaskItem: React.FC<
     isSelectedAll?: boolean;
   }
 > = ({
-  id,
   title,
   description,
   isCompleted,
   onToggleComplete,
-  onPress,
   isTemporary,
   setNewTask,
   onTaskDelete,

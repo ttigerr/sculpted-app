@@ -3,7 +3,6 @@ import {
   configureFonts,
   MD3LightTheme as DefaultTheme,
 } from 'react-native-paper';
-import {RFValue} from 'react-native-responsive-fontsize';
 
 export const fonts = {
   helveticaNeueMedium: 'HelveticaNeueMedium',

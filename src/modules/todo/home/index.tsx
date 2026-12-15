@@ -7,12 +7,9 @@ import BackButton from 'src/modules/core/components/back-button';
 import {NavigationPropsType} from 'src/utils/types';
 import useTodoHome from './useTodoHome';
 import {secondaryGradientColorList} from 'src/consts/arrays';
-import SearchBar from '../components/search-bar';
-import DayPicker from '../components/day-picker';
 import TaskProgress from '../components/task-progress';
 import TodayTask from '../components/today-task';
 import InfoCard from '../components/info-card';
-import CompassScore from 'src/modules/compass/components/compass-info-card';
 
 const TodoHome = (props: NavigationPropsType) => {
   const {goBack, onTaskProgressPress, onIncompletePress, onScheduledPress} =

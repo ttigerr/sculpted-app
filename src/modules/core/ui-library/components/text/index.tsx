@@ -1,5 +1,4 @@
-import React from 'react';
-import {customText, TextProps} from 'react-native-paper';
+import {customText} from 'react-native-paper';
 
 const Text = customText<
   'h1' &

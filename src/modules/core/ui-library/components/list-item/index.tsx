@@ -2,7 +2,6 @@ import * as React from 'react';
 import {List, ListItemProps as ListProps} from 'react-native-paper';
 import {StyleSheet} from 'react-native';
 import {Text} from '@ui-library';
-import Icon from 'src/modules/core/components/icon';
 import {theme} from 'src/config/theme';
 
 type ListItemProps = {

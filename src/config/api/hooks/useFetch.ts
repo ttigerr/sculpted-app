@@ -34,6 +34,7 @@ const useFetch = <T>(
     if (autoFetch) {
       fetchData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the listed trigger by design
   }, []);
 
   return {data, isLoading, error, reset, refetch: fetchData};

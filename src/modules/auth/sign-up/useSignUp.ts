@@ -1,4 +1,3 @@
-import React, {useState} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
@@ -58,7 +57,7 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
     },
   };
 
-  const onSubmit = handleSubmit(data =>
+  const onSubmit = handleSubmit(() =>
     navigation.navigate(navigationScreenNames.onboardingFirstStep),
   );
 

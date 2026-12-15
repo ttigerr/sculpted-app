@@ -116,6 +116,7 @@ const CompassHome = (props: NavigationPropsType) => {
         return [...prev, currentCompass];
       }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the listed trigger by design
   }, [selectedDate]);
 
   useEffect(() => {
@@ -133,6 +134,7 @@ const CompassHome = (props: NavigationPropsType) => {
 
       setCurrentCompass(currentCompass);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the listed trigger by design
   }, [compassData]);
 
   return (

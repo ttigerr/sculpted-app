@@ -1,7 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import {useState, useEffect} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
-import {VIRTUES_MAX_SELECTION} from 'src/consts/constants';
-import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {Task} from 'src/utils/types';
 import moment from 'moment';
 
@@ -13,7 +11,6 @@ const useTodoIncomplete = (props: NavigationPropsType) => {
   const {navigation, route} = props;
   const taskListParams = route.params.taskList;
   const [taskList, setTaskList] = useState<Task[]>(taskListParams);
-  const [groupedTasks, setGroupedTasks] = useState();
 
   useEffect(() => {
     console.log('State is changed: ', taskList);

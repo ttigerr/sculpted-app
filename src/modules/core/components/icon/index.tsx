@@ -47,7 +47,6 @@ import PlusRound from 'assets/icons/ic-plus-round.tsx';
 const Icon = ({
   name,
   size,
-  disabled = false,
   width,
   height,
   x,

@@ -1,8 +1,5 @@
-import React from 'react';
 import {StyleSheet} from 'react-native';
 import {RFValue} from 'react-native-responsive-fontsize';
-import {theme} from 'src/config/theme';
-import {SCREEN_WIDTH} from 'src/consts/constants';
 
 const styles = StyleSheet.create({
   mainContainer: {

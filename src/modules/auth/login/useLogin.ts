@@ -4,8 +4,8 @@ import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {ScrollView, TextInput, Alert} from 'react-native';
 import {useDispatch} from 'react-redux';
-import {setUserData, setToken} from 'src/store/slices/auth/authSlice';
-import {authorize, refresh} from 'react-native-app-auth';
+import {setUserData} from 'src/store/slices/auth/authSlice';
+import {authorize} from 'react-native-app-auth';
 import {authConfig, signUpConfig} from 'src/config/auth-config';
 import {Buffer} from 'buffer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -30,7 +30,6 @@ const useLogin = (navigationProps: NavigationPropsType) => {
     control,
     handleSubmit,
     formState: {errors, isValid},
-    getValues,
   } = useForm<FieldValues | LoginFormData>({
     defaultValues: {
       email: '',
@@ -59,7 +58,7 @@ const useLogin = (navigationProps: NavigationPropsType) => {
   const goToForgotPassword = () =>
     navigation.navigate(navigationScreenNames.emailVerification);
 
-  const onSubmit = handleSubmit(async data => {
+  const onSubmit = handleSubmit(async () => {
     setIsLoading(true);
     try {
       const authState = await authorize(authConfig);

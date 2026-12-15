@@ -1,7 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import {useState, useEffect} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
-import {VIRTUES_MAX_SELECTION} from 'src/consts/constants';
-import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {Task, DayListItem} from 'src/utils/types';
 import moment from 'moment';
 
@@ -13,10 +11,11 @@ const useTodoSchedule = (props: NavigationPropsType) => {
   const {navigation, route} = props;
   const taskListParams = route.params.taskList;
   const [taskList, setTaskList] = useState<Task[]>(taskListParams);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
     console.log(taskListParams.length);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the listed trigger by design
   }, []);
 
   const goBack = () => navigation.goBack();

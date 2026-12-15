@@ -1,14 +1,7 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {NavigationPropsType} from 'src/utils/types';
-import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import moment from 'moment';
-
-type EditProfileFormData = {
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
 
 const useEditProfile = (navigationProps: NavigationPropsType) => {
   const {navigation} = navigationProps;

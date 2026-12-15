@@ -3,7 +3,6 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import AuthNavigation from './auth-navigation';
 import ProfileNavigation from './profile-navigation';
-import HomeNavigation from './home-navigation';
 import BottomNavigation from './bottom-navigation';
 import ProfileEdit from 'src/modules/profile/profile-edit';
 import Journal from 'src/modules/homepage/journal';

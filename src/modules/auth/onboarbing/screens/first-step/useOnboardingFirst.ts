@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {VIRTUES_MAX_SELECTION, TOAST_BASE_CONFIG} from 'src/consts/constants';
 import Toast from 'react-native-toast-message';

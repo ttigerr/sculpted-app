@@ -1,12 +1,5 @@
-import React, {useState, useContext} from 'react';
-import {
-  GestureResponderEvent,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  ViewProps,
-  TextInputProps,
-} from 'react-native';
+import React, {useState} from 'react';
+import {StyleSheet, TouchableOpacity, View, ViewProps} from 'react-native';
 import Icon from 'src/modules/core/components/icon';
 
 type IconProps = 'tick' | 'cross';
@@ -22,7 +15,6 @@ type CheckBoxProps = ViewProps & {
 const CustomCheckBox: React.FC<CheckBoxProps> = ({
   icons,
   selectedBox = icons[0],
-  status,
   onChange,
 }) => {
   const [selected, setSelected] = useState<IconProps>(selectedBox);

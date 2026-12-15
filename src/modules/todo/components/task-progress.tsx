@@ -1,10 +1,8 @@
 import React from 'react';
-import {View, Text, StyleSheet, Pressable} from 'react-native';
+import {View, Text, StyleSheet} from 'react-native';
 import {ProgressCircle} from 'react-native-svg-charts';
 import moment from 'moment';
-import {RFValue} from 'react-native-responsive-fontsize';
 import {TouchableRipple} from 'react-native-paper';
-import {Separator} from 'src/modules/core/ui-library';
 import {CARD_BORDER_RADIUS} from 'src/consts/constants';
 import {theme} from 'src/config/theme';
 interface TaskProgressProps {

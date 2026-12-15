@@ -1,7 +1,5 @@
-import React, {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {NavigationPropsType, Task} from 'src/utils/types';
-import {VIRTUES_MAX_SELECTION} from 'src/consts/constants';
-import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {tasksListMock} from 'src/consts/arrays';
 import moment from 'moment';
 import {Alert, Keyboard} from 'react-native';
@@ -11,10 +9,8 @@ export type TaskListProps = {
 };
 
 const useTaskList = (props: NavigationPropsType) => {
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [, setSearchQuery] = useState<string>('');
   const [taskList, setTaskList] = useState<Task[]>(tasksListMock);
-  const [filteredTaskList, setFilteredTaskList] =
-    useState<Task[]>(tasksListMock);
   const [newTask, setNewTask] = useState<Task | null>(null);
   const [isAdding, setIsAdding] = useState<boolean>(false);
   const [isShowingCompleted, setIsShowingCompleted] = useState<boolean>(false);

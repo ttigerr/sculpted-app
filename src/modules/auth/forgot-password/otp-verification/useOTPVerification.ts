@@ -1,4 +1,3 @@
-import React, {useState} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {useForm} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
@@ -9,7 +8,6 @@ const useOTPVerification = (navigationProps: NavigationPropsType) => {
     control,
     handleSubmit,
     formState: {errors, isValid},
-    getValues,
   } = useForm();
 
   const otpRules = {required: 'Required field', minLength: 4, maxLength: 4};
