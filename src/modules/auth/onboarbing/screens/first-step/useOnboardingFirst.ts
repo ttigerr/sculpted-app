@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
-import { NavigationPropsType } from 'src/utils/types';
-import { VIRTUES_MAX_SELECTION, TOAST_BASE_CONFIG } from 'src/consts/constants';
+import {NavigationPropsType} from 'src/utils/types';
+import {VIRTUES_MAX_SELECTION, TOAST_BASE_CONFIG} from 'src/consts/constants';
 import Toast from 'react-native-toast-message';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 
 const useOnboardingFirstStep = (props: NavigationPropsType) => {
   const [selectedChips, setSelectedChips] = useState<String[]>([]);
@@ -20,11 +20,11 @@ const useOnboardingFirstStep = (props: NavigationPropsType) => {
         Toast.show(TOAST_BASE_CONFIG);
       }
     }
-    console.log("Selected chips: ", selectedChips); // Logging las selecciones
+    console.log('Selected chips: ', selectedChips); // Logging las selecciones
   };
 
   const onSubmit = () => {
-    if(selectedChips.length == VIRTUES_MAX_SELECTION) {
+    if (selectedChips.length == VIRTUES_MAX_SELECTION) {
       props.navigation.navigate(navigationScreenNames.onboardingSecondStep);
     } else {
       Toast.show(TOAST_BASE_CONFIG);
@@ -35,8 +35,8 @@ const useOnboardingFirstStep = (props: NavigationPropsType) => {
     goBack,
     toggleChip,
     selectedChips,
-    onSubmit
-  }
-}
+    onSubmit,
+  };
+};
 
-export default useOnboardingFirstStep
+export default useOnboardingFirstStep;

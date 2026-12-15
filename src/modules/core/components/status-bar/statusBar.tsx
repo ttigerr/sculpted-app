@@ -8,8 +8,11 @@ type StatusBarPropTypes = {
 
 const CustomStatusBar = ({theme, backgroundColor}: StatusBarPropTypes) => {
   let barStyle: 'light-content' | 'dark-content';
-  if (theme === 'dark') barStyle = 'dark-content';
-  else barStyle = 'light-content';
+  if (theme === 'dark') {
+    barStyle = 'dark-content';
+  } else {
+    barStyle = 'light-content';
+  }
 
   return <StatusBar translucent {...{barStyle, backgroundColor}} />;
 };

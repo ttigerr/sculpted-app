@@ -1,10 +1,10 @@
 import React, {useEffect, useRef, useState} from 'react';
-import { NavigationPropsType, Task } from 'src/utils/types';
-import { VIRTUES_MAX_SELECTION } from 'src/consts/constants';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
-import { tasksListMock } from 'src/consts/arrays';
+import {NavigationPropsType, Task} from 'src/utils/types';
+import {VIRTUES_MAX_SELECTION} from 'src/consts/constants';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
+import {tasksListMock} from 'src/consts/arrays';
 import moment from 'moment';
-import { Alert, Keyboard } from 'react-native';
+import {Alert, Keyboard} from 'react-native';
 
 export type TaskListProps = {
   tasks: Task[];
@@ -13,19 +13,24 @@ export type TaskListProps = {
 const useTaskList = (props: NavigationPropsType) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [taskList, setTaskList] = useState<Task[]>(tasksListMock);
-  const [filteredTaskList, setFilteredTaskList] = useState<Task[]>(tasksListMock);
+  const [filteredTaskList, setFilteredTaskList] =
+    useState<Task[]>(tasksListMock);
   const [newTask, setNewTask] = useState<Task | null>(null);
   const [isAdding, setIsAdding] = useState<boolean>(false);
   const [isShowingCompleted, setIsShowingCompleted] = useState<boolean>(false);
   const [isSelectedAll, setIsSelectedAll] = useState<boolean>(false);
-  const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState<boolean>(false);
+  const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
+    useState<boolean>(false);
   const scrollViewRef = useRef(null);
 
   useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
-      scrollViewRef.current?.scrollToEnd({ animated: true });
-    });
-    
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        scrollViewRef.current?.scrollToEnd({animated: true});
+      },
+    );
+
     return () => {
       keyboardDidShowListener.remove();
     };
@@ -35,7 +40,7 @@ const useTaskList = (props: NavigationPropsType) => {
     setSearchQuery(query);
     if (query) {
       const filteredTasks = tasksListMock.filter(task =>
-        task.title.toLowerCase().includes(query.toLowerCase())
+        task.title.toLowerCase().includes(query.toLowerCase()),
       );
       setTaskList(filteredTasks);
     } else {
@@ -46,8 +51,8 @@ const useTaskList = (props: NavigationPropsType) => {
   const toggleTaskCompletion = (taskId: string) => {
     setTaskList(prevTasks =>
       prevTasks.map(task =>
-        task.id === taskId ? { ...task, isCompleted: !task.isCompleted } : task
-      )
+        task.id === taskId ? {...task, isCompleted: !task.isCompleted} : task,
+      ),
     );
   };
 
@@ -63,8 +68,8 @@ const useTaskList = (props: NavigationPropsType) => {
 
   const handleCancelEdit = () => {
     setNewTask(null);
-      setIsAdding(false);
-  }
+    setIsAdding(false);
+  };
 
   const handleAddTask = () => {
     const tempTask: Task = {
@@ -80,9 +85,7 @@ const useTaskList = (props: NavigationPropsType) => {
   };
 
   const handleDeleteTask = (taskId: string) => {
-    setTaskList(prevTasks =>
-      prevTasks.filter(task => task.id !== taskId)
-    );
+    setTaskList(prevTasks => prevTasks.filter(task => task.id !== taskId));
   };
 
   const handleShowCompleted = (showCompletedOnly: boolean) => {
@@ -95,38 +98,38 @@ const useTaskList = (props: NavigationPropsType) => {
   };
 
   const onSelectAllPressed = () => {
-    setIsSelectedAll(!isSelectedAll)
+    setIsSelectedAll(!isSelectedAll);
     setTaskList(taskList.map(task => ({...task, isSelected: true})));
-  }
+  };
 
   const handleCancelSelecting = () => {
-    setIsSelectedAll(false)
+    setIsSelectedAll(false);
     setTaskList(taskList.map(task => ({...task, isSelected: false})));
-  }
+  };
 
   const handleToggleSelectItem = (taskId: String, isSelected: boolean) => {
-    setTaskList(taskList.map((item) =>
-      item.id === taskId
-        ? { ...item, isSelected: !isSelected}
-        : item
-    ));
-  }
+    setTaskList(
+      taskList.map(item =>
+        item.id === taskId ? {...item, isSelected: !isSelected} : item,
+      ),
+    );
+  };
 
   const onDeleteSelectedTaskPressed = () => {
-    setIsConfirmationModalVisible(true)
-  }
+    setIsConfirmationModalVisible(true);
+  };
 
   const onConfirmationModalClose = () => {
-    setIsConfirmationModalVisible(false)
-  }
+    setIsConfirmationModalVisible(false);
+  };
 
   const removeSelectedTasks = (): void => {
     onConfirmationModalClose();
     handleCancelSelecting();
-    setTaskList(taskList.filter((task) => !task.isSelected));
+    setTaskList(taskList.filter(task => !task.isSelected));
   };
 
-  const { navigation } = props
+  const {navigation} = props;
 
   const goBack = () => navigation.goBack();
   return {
@@ -151,8 +154,8 @@ const useTaskList = (props: NavigationPropsType) => {
     isConfirmationModalVisible,
     onDeleteSelectedTaskPressed,
     onConfirmationModalClose,
-    removeSelectedTasks
-  }
-}
+    removeSelectedTasks,
+  };
+};
 
-export default useTaskList
+export default useTaskList;

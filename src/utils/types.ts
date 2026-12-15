@@ -1,4 +1,4 @@
-import { Moment } from "moment";
+import {Moment} from 'moment';
 export type NavigationType = {
   navigate: Function;
   goBack: Function;
@@ -21,7 +21,7 @@ export type Color = {
   offset: string;
   color: string;
   opacity: string;
-}
+};
 
 export type Task = {
   id: string;
@@ -49,7 +49,7 @@ export interface AuthState {
     email: string;
     gender?: 'Male' | 'Female' | 'Other' | null;
     birthday: Date | null;
-    profilePictureUrl?: string; 
+    profilePictureUrl?: string;
   };
   error: boolean | object | null;
   accountState: 'ACTIVE' | 'DELETED';

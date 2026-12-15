@@ -1,17 +1,17 @@
 import React, {useState} from 'react';
-import { NavigationPropsType } from 'src/utils/types';
-import { useForm, FieldValues } from 'react-hook-form';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {NavigationPropsType} from 'src/utils/types';
+import {useForm, FieldValues} from 'react-hook-form';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import moment from 'moment';
 
 type EditProfileFormData = {
   email: string;
   password: string;
   confirmPassword: string;
-}
+};
 
 const useEditProfile = (navigationProps: NavigationPropsType) => {
-  const { navigation } = navigationProps;
+  const {navigation} = navigationProps;
   const [date, setDate] = React.useState(moment());
   const [open, setOpen] = React.useState(false);
 
@@ -32,8 +32,10 @@ const useEditProfile = (navigationProps: NavigationPropsType) => {
   );
 
   const onRemindersPress = () => {
-    navigation.navigate(navigationScreenNames.reminderEdit, {from: navigationScreenNames.profileNavigation})
-}
+    navigation.navigate(navigationScreenNames.reminderEdit, {
+      from: navigationScreenNames.profileNavigation,
+    });
+  };
 
   return {
     date,
@@ -43,8 +45,8 @@ const useEditProfile = (navigationProps: NavigationPropsType) => {
     onCancelButtonPressed,
     onDismissSingle,
     onConfirmDate,
-    onRemindersPress
-  }
-}
+    onRemindersPress,
+  };
+};
 
 export default useEditProfile;

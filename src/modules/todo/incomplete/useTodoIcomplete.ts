@@ -1,8 +1,8 @@
 import React, {useState, useEffect} from 'react';
-import { NavigationPropsType } from 'src/utils/types';
-import { VIRTUES_MAX_SELECTION } from 'src/consts/constants';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
-import { Task } from 'src/utils/types';
+import {NavigationPropsType} from 'src/utils/types';
+import {VIRTUES_MAX_SELECTION} from 'src/consts/constants';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
+import {Task} from 'src/utils/types';
 import moment from 'moment';
 
 interface GroupedTasks {
@@ -10,15 +10,14 @@ interface GroupedTasks {
 }
 
 const useTodoIncomplete = (props: NavigationPropsType) => {
-
-  const { navigation, route } = props
-  const taskListParams = route.params.taskList
-  const [taskList, setTaskList] = useState<Task[]>(taskListParams)
-  const [groupedTasks, setGroupedTasks] = useState()
+  const {navigation, route} = props;
+  const taskListParams = route.params.taskList;
+  const [taskList, setTaskList] = useState<Task[]>(taskListParams);
+  const [groupedTasks, setGroupedTasks] = useState();
 
   useEffect(() => {
-    console.log('State is changed: ', taskList)
-  }, [taskList])
+    console.log('State is changed: ', taskList);
+  }, [taskList]);
 
   const goBack = () => navigation.goBack();
 
@@ -31,11 +30,11 @@ const useTodoIncomplete = (props: NavigationPropsType) => {
         lastWeek: 'ddd DD MMM YYYY',
         sameElse: 'ddd DD MMM YYYY',
       });
-  
+
       if (!acc[dateKey]) {
         acc[dateKey] = [];
       }
-      acc[dateKey].push(task);  
+      acc[dateKey].push(task);
       return acc;
     }, {});
   };
@@ -43,24 +42,23 @@ const useTodoIncomplete = (props: NavigationPropsType) => {
   const toggleTaskCompletion = (taskId: string) => {
     setTaskList(prevTasks =>
       prevTasks.map(task =>
-        task.id === taskId ? { ...task, isCompleted: !task.isCompleted } : task
-      )
+        task.id === taskId ? {...task, isCompleted: !task.isCompleted} : task,
+      ),
     );
-    setTimeout(() => removeTaskById(taskId), 500)
+    setTimeout(() => removeTaskById(taskId), 500);
   };
 
   const removeTaskById = (taskId: string) => {
-    setTaskList((prevTasks) => prevTasks.filter(task => task.id !== taskId));
+    setTaskList(prevTasks => prevTasks.filter(task => task.id !== taskId));
   };
-
 
   return {
     goBack,
     taskList,
     groupTasksByDate,
     toggleTaskCompletion,
-    removeTaskById
-  }
-}
+    removeTaskById,
+  };
+};
 
-export default useTodoIncomplete
+export default useTodoIncomplete;

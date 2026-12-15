@@ -1,4 +1,10 @@
-import React, {useState, useEffect, useRef, Dispatch, SetStateAction} from 'react';
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  Dispatch,
+  SetStateAction,
+} from 'react';
 import {
   View,
   Text,
@@ -25,7 +31,7 @@ const DayPicker: React.FC<DayPickerProps> = ({
   behindDays = false,
   isAllButtonVisible = false,
   selectedDate,
-  setSelectedDate
+  setSelectedDate,
 }) => {
   const scrollViewRef = useRef<ScrollView>(null);
 

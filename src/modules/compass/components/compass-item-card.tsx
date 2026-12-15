@@ -13,7 +13,13 @@ type CompassItemProps = {
   setNote: (value: string) => void;
 };
 
-const CompassItem: React.FC<CompassItemProps> = ({name, value, setValue, note, setNote}) => {
+const CompassItem: React.FC<CompassItemProps> = ({
+  name,
+  value,
+  setValue,
+  note,
+  setNote,
+}) => {
   return (
     <>
       <View style={styles.container}>
@@ -21,10 +27,15 @@ const CompassItem: React.FC<CompassItemProps> = ({name, value, setValue, note, s
           <Text variant="h4" style={styles.title}>
             {name}
           </Text>
-          <CounterButton value={value} setValue={setValue} minValue={0} maxValue={10} />
+          <CounterButton
+            value={value}
+            setValue={setValue}
+            minValue={0}
+            maxValue={10}
+          />
         </View>
         <Separator height={RFValue(13)} />
-        <AddNotesButton note={note} setNote={setNote}/>
+        <AddNotesButton note={note} setNote={setNote} />
       </View>
       <Separator height={RFValue(8)} />
     </>

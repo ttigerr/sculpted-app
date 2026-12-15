@@ -156,7 +156,9 @@ const TaskItem: React.FC<
                   event.stopPropagation();
                   if (isSelectedAll) {
                     handleToggleSelectItem && handleToggleSelectItem();
-                  } else onToggleComplete && onToggleComplete();
+                  } else {
+                    onToggleComplete && onToggleComplete();
+                  }
                 }}>
                 <View style={[styles.itemOuterCircle]}>
                   <View

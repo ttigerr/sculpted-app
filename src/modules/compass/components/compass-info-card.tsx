@@ -9,17 +9,17 @@ import {SCREEN_WIDTH} from 'src/consts/constants';
 const CompassScore = ({
   segments = [0.4, 0.7, 0.8],
   colors = ['#FFC3C3', '#FFB080', '#EE4633'],
-  currentCompass = {virtue1: "", virtue2: "", virtue3: ""}
+  currentCompass = {virtue1: '', virtue2: '', virtue3: ''},
 }) => {
   return (
     <View style={styles.container}>
       {/* Content Section */}
-        {/* Title Section */}
-        <View style={styles.titleContainer}>
-          <Text variant="body2" style={styles.title}>
-            Today's compass
-          </Text>
-          {/* <View style={styles.scoreBox}>
+      {/* Title Section */}
+      <View style={styles.titleContainer}>
+        <Text variant="body2" style={styles.title}>
+          Today's compass
+        </Text>
+        {/* <View style={styles.scoreBox}>
             <Text style={styles.score}>{score}</Text>
             <View style={{marginLeft: RFValue(5)}}>
               <Text style={styles.percentText}>%</Text>
@@ -28,47 +28,47 @@ const CompassScore = ({
               <Text style={styles.labelText}>SCORE</Text>
             </View>
           </View> */}
-          <View style={styles.iconContainer}>
-            <Icon name="compass" size="normal" />
-          </View>
+        <View style={styles.iconContainer}>
+          <Icon name="compass" size="normal" />
         </View>
-        {/* <Separator height={60} /> */}
-        <View>
-          <View style={styles.chartBox}>
-            {segments.map((value, index) => (
-              <ProgressCircle
-                key={index}
-                style={[
-                  styles.progressCircle,
-                  {
-                    height: SCREEN_WIDTH * 0.15 + 30 * index,
-                    width: SCREEN_WIDTH * 0.5 + 30 * index,
-                  },
-                ]}
-                progress={value / 10}
-                progressColor={colors[index]}
-                strokeWidth={9}
-                backgroundColor="#333"
-              />
-            ))}
-          </View>
+      </View>
+      {/* <Separator height={60} /> */}
+      <View>
+        <View style={styles.chartBox}>
+          {segments.map((value, index) => (
+            <ProgressCircle
+              key={index}
+              style={[
+                styles.progressCircle,
+                {
+                  height: SCREEN_WIDTH * 0.15 + 30 * index,
+                  width: SCREEN_WIDTH * 0.5 + 30 * index,
+                },
+              ]}
+              progress={value / 10}
+              progressColor={colors[index]}
+              strokeWidth={9}
+              backgroundColor="#333"
+            />
+          ))}
         </View>
-        <Separator height={10} />
-        {/* Labels at the Bottom */}
-        <View style={styles.labelsContainer}>
-            <View style={styles.labelItem}>
-              <View style={[styles.dot, {backgroundColor: colors[0]}]} />
-              <Text style={styles.labelText}>{currentCompass.virtue1}</Text>
-            </View>
-            <View style={styles.labelItem}>
-              <View style={[styles.dot, {backgroundColor: colors[1]}]} />
-              <Text style={styles.labelText}>{currentCompass.virtue2}</Text>
-            </View>
-            <View style={styles.labelItem}>
-              <View style={[styles.dot, {backgroundColor: colors[2]}]} />
-              <Text style={styles.labelText}>{currentCompass.virtue3}</Text>
-            </View>
-          </View>
+      </View>
+      <Separator height={10} />
+      {/* Labels at the Bottom */}
+      <View style={styles.labelsContainer}>
+        <View style={styles.labelItem}>
+          <View style={[styles.dot, {backgroundColor: colors[0]}]} />
+          <Text style={styles.labelText}>{currentCompass.virtue1}</Text>
+        </View>
+        <View style={styles.labelItem}>
+          <View style={[styles.dot, {backgroundColor: colors[1]}]} />
+          <Text style={styles.labelText}>{currentCompass.virtue2}</Text>
+        </View>
+        <View style={styles.labelItem}>
+          <View style={[styles.dot, {backgroundColor: colors[2]}]} />
+          <Text style={styles.labelText}>{currentCompass.virtue3}</Text>
+        </View>
+      </View>
     </View>
   );
 };
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#161718',
     borderRadius: RFValue(25),
-    padding: RFValue(16)
+    padding: RFValue(16),
   },
   title: {
     color: '#FFFFFF',
@@ -124,8 +124,7 @@ const styles = StyleSheet.create({
   chartBox: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: 70
-    
+    marginVertical: 70,
   },
   progressCircle: {
     position: 'absolute',
