@@ -1,5 +1,6 @@
 module.exports = {
   preset: 'react-native',
+  setupFiles: ['<rootDir>/jest.setup.js'],
   moduleNameMapper: {
     // react-native-dotenv resolves @env at build time via babel; in jest we
     // provide empty stubs so modules that import from @env can be loaded.
