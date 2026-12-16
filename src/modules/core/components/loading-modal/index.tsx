@@ -1,8 +1,6 @@
 import React from 'react';
-import {View, StyleSheet} from 'react-native';
+import {StyleSheet} from 'react-native';
 import {Modal, ActivityIndicator} from 'react-native-paper';
-import {Text} from '../../ui-library';
-import Icon from '../icon';
 import {theme} from 'src/config/theme';
 import {BlurView} from '@react-native-community/blur';
 

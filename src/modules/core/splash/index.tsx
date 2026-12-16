@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 import MainWrapper from '../components/wrapper/MainWrapper';
 import Animated, {
   useSharedValue,
@@ -13,7 +13,7 @@ interface SplashProps {
   onAnimationFinished: Function;
 }
 
-const Splash: React.FC<SplashProps> = ({onAnimationFinished}) => {
+const Splash: React.FC<SplashProps> = () => {
   const logoOpacity = useSharedValue(0);
   const vectorOpacity = useSharedValue(0);
 
@@ -26,7 +26,7 @@ const Splash: React.FC<SplashProps> = ({onAnimationFinished}) => {
       duration: SPLASH_SCREEN_DURATION,
       easing: Easing.linear,
     });
-  }, []);
+  }, [logoOpacity, vectorOpacity]);
 
   return (
     <MainWrapper>

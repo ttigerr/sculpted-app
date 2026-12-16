@@ -20,7 +20,6 @@ const SignUp = (props: NavigationPropsType) => {
   const {
     control,
     onSubmit,
-    errors,
     goToLogin,
     emailRules,
     nameRules,

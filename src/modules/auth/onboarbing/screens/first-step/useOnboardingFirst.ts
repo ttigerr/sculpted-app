@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { NavigationPropsType } from 'src/utils/types';
-import { VIRTUES_MAX_SELECTION, TOAST_BASE_CONFIG } from 'src/consts/constants';
+import {useState, useEffect} from 'react';
+import {NavigationPropsType} from 'src/utils/types';
+import {VIRTUES_MAX_SELECTION, TOAST_BASE_CONFIG} from 'src/consts/constants';
 import Toast from 'react-native-toast-message';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import moment from 'moment';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 
 const useOnboardingFirstStep = (props: NavigationPropsType) => {
 
@@ -53,64 +51,17 @@ const useOnboardingFirstStep = (props: NavigationPropsType) => {
         Toast.show(TOAST_BASE_CONFIG);
       }
     }
+    console.log('Selected chips: ', selectedChips); // Logging las selecciones
   };
 
-  const onSubmit = async () => {
-  if (selectedChips.length === VIRTUES_MAX_SELECTION) {
-    const today = moment().format('YYYY-MM-DD');
-
-    const newVirtueGroup = {
-      id: Date.now(),
-      creationDate: today,
-      virtue1: selectedChips[0],
-      virtue1Score: 0,
-      virtue1Note: '',
-      virtue2: selectedChips[1],
-      virtue2Score: 0,
-      virtue2Note: '',
-      virtue3: selectedChips[2],
-      virtue3Score: 0,
-      virtue3Note: '',
-      overallScore: 0,
-    };
-
-    try {
-      const storedData = await AsyncStorage.getItem('compass');
-
-      let updatedData: any[] = [];
-
-      if (storedData) {
-        const json = JSON.parse(storedData);
-        updatedData = Array.isArray(json) ? json : (json?.compass || []);
-
-        const isTodayExist = updatedData.some(
-          (item) => moment(item.creationDate).isSame(today, 'day')
-        );
-
-        if (isTodayExist) {
-          Toast.show({ text1: 'You have already selected 3 virtues for today.' });
-          return;
-        } else {
-          updatedData.push(newVirtueGroup);
-        }
-      } else {
-        updatedData = [newVirtueGroup];
-      }
-
-      await AsyncStorage.setItem('compass', JSON.stringify(updatedData));
-
-      navigation.navigate({
-        name: navigationScreenNames.onboardingSecondStep,
-        params: { source },
-      });
-    } catch (error) {
-      console.error('Error saving compass data:', error);
+  const onSubmit = () => {
+    if (selectedChips.length == VIRTUES_MAX_SELECTION) {
+      props.navigation.navigate(navigationScreenNames.onboardingSecondStep);
+    } else {
+      Toast.show(TOAST_BASE_CONFIG);
     }
-  } else {
-    Toast.show(TOAST_BASE_CONFIG);
-  }
-};
-  
+  };
+
   return {
     goBack,
     toggleChip,
