@@ -3,8 +3,6 @@ import {NavigationPropsType} from 'src/utils/types';
 import {FieldValues, useForm} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {resendOtpMockApiCall} from 'src/utils/api/mock-api-call';
-import {useDispatch} from 'react-redux';
-import {setToken, setUserData} from 'src/store/slices/auth/authSlice';
 import {Alert} from 'react-native';
 
 type NewOtpFormData = FieldValues & {
@@ -35,7 +33,6 @@ const useOTPVerification = (navigationProps: NavigationPropsType) => {
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const otpRules = {required: 'Required field', minLength: 4, maxLength: 4};
   const [source, setSource] = useState('');
-  const dispatch = useDispatch();
 
   const otpCode = watch('otpCode'); // number[]
 
@@ -69,9 +66,7 @@ const useOTPVerification = (navigationProps: NavigationPropsType) => {
     }
     setIsLoading(true);
     try {
-      const response = await resendOtpMockApiCall();
-      dispatch(setUserData(response.user));
-      dispatch(setToken(response.token));
+      await resendOtpMockApiCall();
     } catch (error) {
       console.log('Error ', error);
     } finally {
@@ -98,9 +93,7 @@ const useOTPVerification = (navigationProps: NavigationPropsType) => {
     setIsLoading(true);
     setIsDeleteMordalVisible(false);
     try {
-      const response = await resendOtpMockApiCall();
-      dispatch(setUserData(response.user));
-      dispatch(setToken(response.token));
+      await resendOtpMockApiCall();
     } catch (error) {
       console.log('Error ', error);
     } finally {

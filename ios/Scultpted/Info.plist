@@ -64,10 +64,10 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.sculptedapp.test</string>
+				<string>com.sculpted.app</string>
 			</array>
 			<key>CFBundleURLName</key>
-			<string>com.sculptedapp.test</string>
+			<string>com.sculpted.app</string>
 		</dict>
 	</array>
 </dict>

@@ -3,8 +3,6 @@ import {NavigationPropsType} from 'src/utils/types';
 import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {resendOtpMockApiCall} from 'src/utils/api/mock-api-call';
-import {useDispatch} from 'react-redux';
-import {setToken, setUserData} from 'src/store/slices/auth/authSlice';
 import {Alert} from 'react-native';
 
 type NewPasswordFormData = FieldValues & {
@@ -31,7 +29,6 @@ const useNewPassword = (navigationProps: NavigationPropsType) => {
   const [source, setSource] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isDisable, setIsDisable] = useState(true);
-  const dispatch = useDispatch();
 
   useEffect(() => {
     if (navigationProps.route.params?.source) {
@@ -67,9 +64,7 @@ const useNewPassword = (navigationProps: NavigationPropsType) => {
   const onSubmit = handleSubmit(async () => {
     setIsLoading(true);
     try {
-      const response = await resendOtpMockApiCall();
-      dispatch(setUserData(response.user));
-      dispatch(setToken(response.token));
+      await resendOtpMockApiCall();
     } catch (error) {
       console.log('Error ', error);
     } finally {

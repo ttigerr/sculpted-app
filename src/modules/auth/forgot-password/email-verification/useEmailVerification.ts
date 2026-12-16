@@ -6,8 +6,6 @@ import {Keyboard, ScrollView} from 'react-native';
 import Toast from 'react-native-toast-message';
 import {TOAST_EMAIL_CONFIG} from 'src/consts/constants';
 import {resendOtpMockApiCall} from 'src/utils/api/mock-api-call';
-import {useDispatch} from 'react-redux';
-import {setToken, setUserData} from 'src/store/slices/auth/authSlice';
 
 type EmailVerificationFormData = FieldValues & {
   email: string;
@@ -19,7 +17,6 @@ const useEmailVerification = (navigationProps: NavigationPropsType) => {
   const [source, setSource] = useState(''); // default fallback
   const OTP_EXAMPLE_EMAIL = 'shiai@asdd.com';
   const [isLoading, setIsLoading] = useState(false);
-  const dispatch = useDispatch();
 
   const {
     control,
@@ -65,9 +62,7 @@ const useEmailVerification = (navigationProps: NavigationPropsType) => {
     setIsLoading(true); // Start loading
 
     try {
-      const response = await resendOtpMockApiCall();
-      dispatch(setUserData(response.user));
-      dispatch(setToken(response.token));
+      await resendOtpMockApiCall();
 
       // Check if email in valid or not
       if (email === OTP_EXAMPLE_EMAIL) {

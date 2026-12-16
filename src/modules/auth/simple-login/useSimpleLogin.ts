@@ -1,142 +1,80 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
+import {Alert} from 'react-native';
 import {NavigationPropsType} from 'src/utils/types';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-// Azure B2C auth — temporarily disabled while .env credentials are set up.
-// To re-enable: uncomment these imports and the handler bodies below.
-// import {AuthConfiguration, authorize} from 'react-native-app-auth';
-// import {authConfig, signUpConfig} from 'src/config/auth-config';
-// import {verifyIdToken} from 'src/config/auth/verify-id-token';
-import {setTokens} from 'src/config/storage/token-storage';
 import {useDispatch} from 'react-redux';
-import {setUserData} from 'src/store/slices/auth/authSlice';
+import {setToken, setUserData} from 'src/store/slices/auth/authSlice';
+import {getAccessToken} from 'src/config/storage/token-storage';
 import InAppBrowser from 'react-native-inappbrowser-reborn';
 import {PRIVACY_STATEMENT, TERM_AND_CONDITION} from 'src/consts/constants';
-import {userMockData, devAccessToken} from 'src/consts/mock-data';
+import {
+  SignInCancelledError,
+  signInWithGoogle,
+} from 'src/config/auth/neon-auth';
 
 const useSimpleLogin = ({navigation}: NavigationPropsType) => {
   const [loading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
-  // --- MOCK AUTH (temporary) ---
-  // Short-circuit the OAuth flow so the app can be exercised without a
-  // configured Azure B2C tenant. The real implementations are preserved
-  // below as a block comment — swap them back in once .env has valid
-  // AZURE_* values.
-  // The token is saved to the keychain because http-service reads it from
-  // there for every API request.
-  const mockSignIn = async () => {
-    await setTokens(devAccessToken);
-    dispatch(
-      setUserData({
-        token: devAccessToken,
-        id: 'dev-user',
-        name: userMockData.name,
-        email: userMockData.email,
-      }),
-    );
-  };
+  // Still signed in from an earlier launch: the session tokens are in the
+  // Keychain/Keystore. An expired access token is refreshed on the first
+  // API call (see src/store/api/base-query.ts).
+  useEffect(() => {
+    let active = true;
+    getAccessToken()
+      .then(token => {
+        if (!active || !token) return;
+        dispatch(setToken(token));
+        navigation.navigate(navigationScreenNames.bottomNavigation, {
+          source: 'auth',
+        });
+      })
+      .catch(error => console.log('Could not read the saved session:', error));
+    return () => {
+      active = false;
+    };
+  }, [dispatch, navigation]);
 
-  const handleSignUp = async () => {
+  // Google sign-in through Neon Auth (see src/config/auth/neon-auth.ts).
+  // Sign-up and log-in are the same Google flow; the API says whether this
+  // is a new user, who still has to pick their virtues in onboarding.
+  const continueWithGoogle = async () => {
     setIsLoading(true);
     try {
-      await mockSignIn();
-      navigation.navigate(navigationScreenNames.onboardingFirstStep, {
-        params: {source: 'auth'},
-        key: `auth-${Date.now()}`,
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleLogin = async () => {
-    setIsLoading(true);
-    try {
-      await mockSignIn();
-      navigation.navigate(navigationScreenNames.bottomNavigation, {
-        source: 'auth',
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  /* --- REAL AUTH (restore when AZURE_* env vars are configured) ---
-  const handleSignUp = async () => {
-    setIsLoading(true);
-    try {
-      const authState = await authorize(signUpConfig as AuthConfiguration);
-      if (!authState?.idToken) {
-        Alert.alert('Sign-up incomplete', 'No ID token was returned from the sign-up flow.');
-        return;
-      }
-      let claims;
-      try {
-        claims = verifyIdToken(authState.idToken);
-      } catch (decodeError) {
-        Alert.alert('Error verifying token', (decodeError as Error).message);
-        return;
-      }
-      const firstName =
-        claims.given_name ||
-        (claims.name ? claims.name.split(' ')[0] : '') ||
-        '';
-      const email = claims.emails?.[0] || claims.email || '';
-      await setTokens(authState.accessToken, authState.refreshToken);
+      const {accessToken, user, isNewUser} = await signInWithGoogle();
       dispatch(
         setUserData({
-          token: authState.accessToken,
-          id: claims.sub,
-          name: firstName,
-          email,
+          token: accessToken,
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          profilePictureUrl: user.image ?? '',
         }),
       );
-      navigation.navigate(navigationScreenNames.onboardingFirstStep, {
-        params: { source: 'auth' },
-        key: `auth-${Date.now()}`,
-      });
+      if (isNewUser) {
+        navigation.navigate(navigationScreenNames.onboardingFirstStep, {
+          params: {source: 'auth'},
+          key: `auth-${Date.now()}`,
+        });
+      } else {
+        navigation.navigate(navigationScreenNames.bottomNavigation, {
+          source: 'auth',
+        });
+      }
     } catch (error) {
-      Alert.alert('Sign-up error', (error as Error)?.message ?? String(error));
+      if (!(error instanceof SignInCancelledError)) {
+        Alert.alert(
+          'Sign-in failed',
+          (error as Error)?.message ?? String(error),
+        );
+      }
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleLogin = async () => {
-    setIsLoading(true);
-    try {
-      const authState = await authorize(authConfig);
-      if (!authState?.idToken) {
-        Alert.alert('Login incomplete', 'No ID token was returned from the login flow.');
-        return;
-      }
-      let claims;
-      try {
-        claims = verifyIdToken(authState.idToken);
-      } catch (decodeError) {
-        Alert.alert('Error verifying token', (decodeError as Error).message);
-        return;
-      }
-      const email = claims.emails?.[0] || claims.email || '';
-      await setTokens(authState.accessToken, authState.refreshToken);
-      dispatch(
-        setUserData({
-          token: authState.accessToken,
-          id: claims.sub,
-          name: claims.given_name || claims.name || '',
-          email,
-        }),
-      );
-      navigation.navigate(navigationScreenNames.bottomNavigation, {
-        source: 'auth',
-      });
-    } catch (error) {
-      Alert.alert('Authentication failed', (error as Error)?.message ?? String(error));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-  */
+  const handleSignUp = continueWithGoogle;
+  const handleLogin = continueWithGoogle;
 
   const handleOpenTermUrl = async () => {
     //Linking.openURL(TERM_AND_CONDITION).catch(err => console.error('Failed to open URL:', err));

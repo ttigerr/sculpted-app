@@ -5,8 +5,7 @@ import {useRoute} from '@react-navigation/native';
 import {NavigationPropsType} from 'src/utils/types';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {Compass} from 'src/models/compass/compass';
-import {compassService} from 'src/config/api/services/compass-service';
-import useFetch from 'src/config/api/hooks/useFetch';
+import {useGetCompassQuery, useSaveCompassMutation} from 'src/store/api/api';
 import Toast from 'react-native-toast-message';
 import {TOAST_SAVE_ERROR_CONFIG} from 'src/consts/constants';
 
@@ -43,13 +42,25 @@ const useCompass = (props: NavigationPropsType) => {
     [],
   );
 
-  const {data: fetched, refetch} = useFetch<Compass[]>(
-    () => compassService.getUserCompass(fromDate),
-    {autoFetch: true, deps: [fromDate]},
+  // GET /api/compass, reloaded each time the screen opens.
+  const {data: fetched, refetch} = useGetCompassQuery(
+    {fromDate},
+    {refetchOnMountOrArgChange: true},
   );
+  const [saveCompass] = useSaveCompassMutation();
 
+  // Edits not yet sent to the API, keyed by creationDate. Tapping +/- quickly
+  // keeps replacing the pending entry, so only the final value is sent.
+  const pendingRef = useRef<Map<string, Compass>>(new Map());
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // A save updates the cached entries too; keep edits made since then.
   useEffect(() => {
-    if (fetched) setAllEntries(fetched);
+    if (fetched) {
+      setAllEntries(
+        fetched.map(e => pendingRef.current.get(e.creationDate) ?? e),
+      );
+    }
   }, [fetched]);
 
   const goBack = () => navigation.goBack();
@@ -97,11 +108,6 @@ const useCompass = (props: NavigationPropsType) => {
     applyDateFilter(allEntries, selectedDate ?? moment().format('YYYY-MM-DD'));
   }, [allEntries, applyDateFilter, selectedDate]);
 
-  // Edits not yet sent to the API, keyed by creationDate. Tapping +/- quickly
-  // keeps replacing the pending entry, so only the final value is sent.
-  const pendingRef = useRef<Map<string, Compass>>(new Map());
-  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const flushPending = useCallback(async () => {
     if (saveTimerRef.current) {
       clearTimeout(saveTimerRef.current);
@@ -112,14 +118,14 @@ const useCompass = (props: NavigationPropsType) => {
     if (entries.length === 0) return;
 
     const results = await Promise.allSettled(
-      entries.map(e => compassService.postCompass(e)),
+      entries.map(e => saveCompass(e).unwrap()),
     );
     if (results.some(r => r.status === 'rejected')) {
       Toast.show(TOAST_SAVE_ERROR_CONFIG);
       // Resync with what the server actually has.
       refetch();
     }
-  }, [refetch]);
+  }, [refetch, saveCompass]);
 
   // Send any unsaved edits when leaving the screen.
   useEffect(

@@ -1,9 +1,6 @@
 import {useEffect, useState} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import {useDispatch} from 'react-redux';
-import {loginMockApiCall} from 'src/utils/api/mock-api-call';
-import {setToken, setUserData} from 'src/store/slices/auth/authSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
 import {JournalReminder} from 'src/utils/types';
@@ -15,7 +12,6 @@ const useOnboardingSecond = (props: NavigationPropsType) => {
 
   const [loading, setIsLoading] = useState<boolean>(false);
   const [source, setSource] = useState(''); // default fallback
-  const dispatch = useDispatch();
 
   useEffect(() => {
     if (props.route.params?.source) {
@@ -37,9 +33,7 @@ const useOnboardingSecond = (props: NavigationPropsType) => {
       // Optionally, log to check
       console.log('Journal reminder: ', journal);
 
-      const response = await loginMockApiCall();
-      dispatch(setUserData(response.user));
-      dispatch(setToken(response.token));
+      // Already signed in with Google on the login screen.
       props.navigation.navigate({
         name: navigationScreenNames.bottomNavigation,
         params: {source: source},
