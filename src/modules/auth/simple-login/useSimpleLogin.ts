@@ -9,10 +9,9 @@ import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {setTokens} from 'src/config/storage/token-storage';
 import {useDispatch} from 'react-redux';
 import {setUserData} from 'src/store/slices/auth/authSlice';
-import {Alert} from 'react-native';
 import InAppBrowser from 'react-native-inappbrowser-reborn';
-import { PRIVACY_STATEMENT, TERM_AND_CONDITION } from 'src/consts/constants';
-import { userMockData, devAccessToken } from 'src/consts/mock-data';
+import {PRIVACY_STATEMENT, TERM_AND_CONDITION} from 'src/consts/constants';
+import {userMockData, devAccessToken} from 'src/consts/mock-data';
 
 const useSimpleLogin = ({navigation}: NavigationPropsType) => {
   const [loading, setIsLoading] = useState(false);
@@ -42,7 +41,7 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
     try {
       await mockSignIn();
       navigation.navigate(navigationScreenNames.onboardingFirstStep, {
-        params: { source: 'auth' },
+        params: {source: 'auth'},
         key: `auth-${Date.now()}`,
       });
     } finally {
@@ -139,11 +138,11 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
   };
   */
 
-  const handleOpenTermUrl =  async() => {
+  const handleOpenTermUrl = async () => {
     //Linking.openURL(TERM_AND_CONDITION).catch(err => console.error('Failed to open URL:', err));
     try {
-      await InAppBrowser.isAvailable()
-      InAppBrowser.openAuth(TERM_AND_CONDITION,'',{
+      await InAppBrowser.isAvailable();
+      InAppBrowser.openAuth(TERM_AND_CONDITION, '', {
         dismissButtonStyle: 'cancel',
         ephemeralWebSession: false,
 
@@ -152,17 +151,17 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
         enableUrlBarHiding: true,
         enableDefaultShare: true,
         forceCloseOnRedirection: true,
-      })
+      });
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
-  const handleOpenPrivacyUrl = async() => {
+  const handleOpenPrivacyUrl = async () => {
     //Linking.openURL(PRIVACY_STATEMENT).catch(err => console.error('Failed to open URL:', err));
     try {
-      await InAppBrowser.isAvailable()
-      InAppBrowser.openAuth(PRIVACY_STATEMENT,'',{
+      await InAppBrowser.isAvailable();
+      InAppBrowser.openAuth(PRIVACY_STATEMENT, '', {
         dismissButtonStyle: 'cancel',
         ephemeralWebSession: false,
 
@@ -171,11 +170,11 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
         enableUrlBarHiding: true,
         enableDefaultShare: true,
         forceCloseOnRedirection: true,
-      })
+      });
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   return {
     loading,

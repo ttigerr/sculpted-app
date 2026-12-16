@@ -1,18 +1,18 @@
+import {StyleSheet, View, ScrollView, SafeAreaView} from 'react-native';
 import React from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
-import DatePicker from 'react-native-date-picker';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { theme } from 'src/config/theme';
-import BackButton from 'src/modules/core/components/back-button';
-import LoadingModal from 'src/modules/core/components/loading-modal';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {
-  Button,
   ProgressBar,
   Separator,
   Text,
+  Button,
 } from 'src/modules/core/ui-library';
-import { NavigationPropsType } from 'src/utils/types';
+import {RFValue} from 'react-native-responsive-fontsize';
+import BackButton from 'src/modules/core/components/back-button';
+import {NavigationPropsType} from 'src/utils/types';
+import {theme} from 'src/config/theme';
+import DatePicker from 'react-native-date-picker';
+import LoadingModal from 'src/modules/core/components/loading-modal';
 import useOnboardingSecond from './useOnboradingSecond';
 
 const SecondStep = (props: NavigationPropsType) => {

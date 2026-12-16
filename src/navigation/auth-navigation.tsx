@@ -16,12 +16,14 @@ const defaultConfig = {
 };
 
 const AuthNavigation = () => {
-
   return (
     <Stack.Navigator
       screenOptions={defaultConfig}
       initialRouteName={navigationScreenNames.login}>
-      <Stack.Screen name={navigationScreenNames.login} component={SimpleLogin} />
+      <Stack.Screen
+        name={navigationScreenNames.login}
+        component={SimpleLogin}
+      />
       <Stack.Screen name={navigationScreenNames.signUp} component={SignUp} />
       <Stack.Screen
         name={navigationScreenNames.onboardingFirstStep}

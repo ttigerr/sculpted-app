@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
-import { Alert } from 'react-native';
+import {useMemo, useState} from 'react';
+import {Alert} from 'react-native';
 import moment from 'moment';
-import { DayListItem, Task } from 'src/utils/types';
-import useTasks, { completedFirst, taskDay } from './useTasks';
+import {DayListItem, Task} from 'src/utils/types';
+import useTasks, {completedFirst, taskDay} from './useTasks';
 
 type Options = {
   // Day selected in the day picker when the screen opens; null means "All".
@@ -18,9 +18,11 @@ type Options = {
 // The draft (`newTask`) is either a new task or a copy of an existing one
 // being edited; `editingId` says which existing task it replaces.
 const useTaskListState = (baseTasks: Task[], options: Options) => {
-  const { changeTask, addTask, removeTasks } = useTasks();
+  const {changeTask, addTask, removeTasks} = useTasks();
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedDay, setSelectedDay] = useState<moment.Moment | null>(options.initialDay);
+  const [selectedDay, setSelectedDay] = useState<moment.Moment | null>(
+    options.initialDay,
+  );
   const [isShowingCompleted, setIsShowingCompleted] = useState(false);
   const [isSelectedAll, setIsSelectedAll] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -34,7 +36,7 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
       [...baseTasks]
         .filter(task => !isShowingCompleted || task.isCompleted)
         .sort(completedFirst)
-        .map(task => ({ ...task, isSelected: selectedIds.has(task.id) })),
+        .map(task => ({...task, isSelected: selectedIds.has(task.id)})),
     [baseTasks, isShowingCompleted, selectedIds],
   );
 
@@ -55,7 +57,7 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
 
   const toggleTaskCompletion = (taskId: string) => {
     const task = baseTasks.find(t => t.id === taskId);
-    if (task) changeTask(task, { isCompleted: !task.isCompleted });
+    if (task) changeTask(task, {isCompleted: !task.isCompleted});
   };
 
   const handleShowCompleted = () => setIsShowingCompleted(prev => !prev);
@@ -78,7 +80,7 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
   const handleEditTask = (task: Task) => {
     if (isSelectedAll) return;
     setEditingId(task.id);
-    setNewTask({ ...task, isTemporary: true });
+    setNewTask({...task, isTemporary: true});
   };
 
   const handleSaveTask = async () => {
@@ -88,7 +90,9 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
     }
     if (isSaving) return;
 
-    const original = editingId ? baseTasks.find(t => t.id === editingId) : undefined;
+    const original = editingId
+      ? baseTasks.find(t => t.id === editingId)
+      : undefined;
     if (editingId && !original) {
       // The task was deleted meanwhile (e.g. from another screen).
       handleCancelEdit();
@@ -99,10 +103,14 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
     let saved: boolean;
     if (original) {
       const changes = {
-        ...(newTask.title !== original.title && { title: newTask.title }),
-        ...(newTask.description !== original.description && { description: newTask.description }),
+        ...(newTask.title !== original.title && {title: newTask.title}),
+        ...(newTask.description !== original.description && {
+          description: newTask.description,
+        }),
       };
-      saved = Object.keys(changes).length === 0 || (await changeTask(original, changes));
+      saved =
+        Object.keys(changes).length === 0 ||
+        (await changeTask(original, changes));
     } else {
       saved = await addTask({
         title: newTask.title,
@@ -145,7 +153,9 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
 
   // Deletes the selected tasks that are visible under the current day filter.
   const removeSelectedTasks = () => {
-    const ids = filteredTasks.filter(task => selectedIds.has(task.id)).map(task => task.id);
+    const ids = filteredTasks
+      .filter(task => selectedIds.has(task.id))
+      .map(task => task.id);
     handleCancelSelecting();
     removeTasks(ids);
   };

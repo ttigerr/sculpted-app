@@ -1,7 +1,6 @@
-import { StyleSheet } from "react-native";
-import { theme } from "src/config/theme";
-import { RFValue } from "react-native-responsive-fontsize";
-
+import {StyleSheet} from 'react-native';
+import {theme} from 'src/config/theme';
+import {RFValue} from 'react-native-responsive-fontsize';
 
 const styles = StyleSheet.create({
   containedContainer: {
@@ -26,4 +25,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default styles
+export default styles;

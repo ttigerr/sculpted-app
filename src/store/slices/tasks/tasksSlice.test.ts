@@ -1,11 +1,22 @@
-import { jest, it, expect, beforeEach, describe } from '@jest/globals';
-import { configureStore } from '@reduxjs/toolkit';
-import tasksReducer, { createTask, deleteTasks, fetchTasks, updateTask } from './tasksSlice';
-import authReducer, { logout, setUserData } from 'src/store/slices/auth/authSlice';
-import { get, post, patch, del } from 'src/config/api/services/http-service';
+import {jest, it, expect, beforeEach, describe} from '@jest/globals';
+import {configureStore} from '@reduxjs/toolkit';
+import tasksReducer, {
+  createTask,
+  deleteTasks,
+  fetchTasks,
+  updateTask,
+} from './tasksSlice';
+import authReducer, {
+  logout,
+  setUserData,
+} from 'src/store/slices/auth/authSlice';
+import {get, post, patch, del} from 'src/config/api/services/http-service';
 
 jest.mock('src/config/api/services/http-service', () => ({
-  get: jest.fn(), post: jest.fn(), patch: jest.fn(), del: jest.fn(),
+  get: jest.fn(),
+  post: jest.fn(),
+  patch: jest.fn(),
+  del: jest.fn(),
 }));
 
 type AnyMock = ReturnType<typeof jest.fn<(...args: any[]) => any>>;
@@ -24,7 +35,7 @@ const dto = (id: string, isCompleted = false) => ({
 });
 
 const makeStore = () =>
-  configureStore({ reducer: { auth: authReducer, tasks: tasksReducer } });
+  configureStore({reducer: {auth: authReducer, tasks: tasksReducer}});
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -53,7 +64,10 @@ describe('loading', () => {
   it('fetches only once when several screens ask at the same time', async () => {
     mockGet.mockResolvedValue([]);
     const store = makeStore();
-    await Promise.all([store.dispatch(fetchTasks()), store.dispatch(fetchTasks())]);
+    await Promise.all([
+      store.dispatch(fetchTasks()),
+      store.dispatch(fetchTasks()),
+    ]);
     expect(mockGet).toHaveBeenCalledTimes(1);
   });
 });
@@ -64,7 +78,13 @@ describe('saving', () => {
     const store = makeStore();
     const day = Date.parse('2026-10-30T00:00:00.000Z');
 
-    await store.dispatch(createTask({ title: 'Buy protein', description: '5kg', scheduledDate: day }));
+    await store.dispatch(
+      createTask({
+        title: 'Buy protein',
+        description: '5kg',
+        scheduledDate: day,
+      }),
+    );
 
     expect(mockPost).toHaveBeenCalledWith('tasks', {
       title: 'Buy protein',
@@ -81,10 +101,16 @@ describe('saving', () => {
     const previous = store.getState().tasks.items[0];
 
     let rejectSave!: (e: Error) => void;
-    mockPatch.mockReturnValue(new Promise((_, reject) => { rejectSave = reject; }));
-    const saving = store.dispatch(updateTask({ id: 'a', changes: { isCompleted: true }, previous }));
+    mockPatch.mockReturnValue(
+      new Promise((_, reject) => {
+        rejectSave = reject;
+      }),
+    );
+    const saving = store.dispatch(
+      updateTask({id: 'a', changes: {isCompleted: true}, previous}),
+    );
 
-    expect(mockPatch).toHaveBeenCalledWith('tasks/a', { isCompleted: true });
+    expect(mockPatch).toHaveBeenCalledWith('tasks/a', {isCompleted: true});
     expect(store.getState().tasks.items[0].isCompleted).toBe(true); // instant
 
     rejectSave(new Error('offline'));
@@ -97,7 +123,9 @@ describe('saving', () => {
     const store = makeStore();
     await store.dispatch(fetchTasks());
 
-    mockDel.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('offline'));
+    mockDel
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('offline'));
     mockGet.mockResolvedValue([dto('b')]); // what the server still has
     await store.dispatch(deleteTasks(['a', 'b']));
     await new Promise(resolve => setImmediate(resolve));
@@ -114,9 +142,9 @@ describe('signing in and out', () => {
     await store.dispatch(fetchTasks());
 
     store.dispatch(logout());
-    expect(store.getState().tasks).toEqual({ items: [], status: 'signedOut' });
+    expect(store.getState().tasks).toEqual({items: [], status: 'signedOut'});
 
-    store.dispatch(setUserData({ token: 'dev-token', id: 'dev-user' }));
+    store.dispatch(setUserData({token: 'dev-token', id: 'dev-user'}));
     expect(store.getState().tasks.status).toBe('idle'); // screens will load again
   });
 
@@ -125,7 +153,7 @@ describe('signing in and out', () => {
     const store = makeStore();
     await store.dispatch(fetchTasks());
 
-    store.dispatch(setUserData({ name: 'New name' }));
+    store.dispatch(setUserData({name: 'New name'}));
     expect(store.getState().tasks.items).toHaveLength(1);
   });
 });

@@ -10,13 +10,15 @@ import {Controller, Control} from 'react-hook-form';
 import {theme} from 'src/config/theme';
 import Text from '../text';
 import Icon from 'src/modules/core/components/icon';
-import { RFValue } from 'react-native-responsive-fontsize';
+import {RFValue} from 'react-native-responsive-fontsize';
 
-// Remaining props are spread onto Paper's TextInput.
-type MtxInputPropsType = Omit<
+// Extra props are passed through to react-native-paper's TextInput.
+type PaperInputProps = Omit<
   React.ComponentPropsWithoutRef<typeof PaperTextInput>,
-  'label' | 'left' | 'right'
-> & {
+  'label' | 'left' | 'right' | 'disabled' | 'style' | 'mode' | 'theme'
+>;
+
+type MtxInputPropsType = PaperInputProps & {
   placeholder?: string;
   label?: string;
   name: string;
@@ -41,7 +43,7 @@ type MtxInputPropsType = Omit<
     | 'web-search'
     | 'visible-password';
   customFunction?: Function;
-  control?: Control<any> | undefined;
+  control?: Control<any>;
   rules?: Object;
   maxLength?: number;
   autoCapitalize?: 'sentences' | 'none' | 'words' | 'characters';
@@ -99,15 +101,15 @@ const TextInput = forwardRef<TextInputBase, MtxInputPropsType>(
           rules={rules}
           render={({field: {onChange, onBlur, value}, fieldState: {error}}) => (
             <>
-              <View style={{flexDirection: 'row',}}>
+              <View style={{flexDirection: 'row'}}>
                 <Text style={styles.label} variant="body2">
                   {label}
                 </Text>
                 {error && (
-                    <Text style={styles.errorLabel} variant="body2">
-                      {"*" + error.message}
-                    </Text>
-                  )}
+                  <Text style={styles.errorLabel} variant="body2">
+                    {'*' + error.message}
+                  </Text>
+                )}
               </View>
               <PaperTextInput
                 ref={ref}
@@ -123,7 +125,7 @@ const TextInput = forwardRef<TextInputBase, MtxInputPropsType>(
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
-                textAlignVertical='top'
+                textAlignVertical="top"
                 left={left && <PaperTextInput.Icon icon={() => left} />}
                 right={
                   isPassword && (
@@ -165,9 +167,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#00000000',
   },
   errorLabel: {
-    color: "#FF505A",
+    color: '#FF505A',
     lineHeight: RFValue(0),
     fontSize: RFValue(12),
   },
 });
-

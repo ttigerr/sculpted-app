@@ -4,7 +4,6 @@ import {
   View,
   StyleSheet,
   Pressable,
-  Platform,
   TouchableWithoutFeedback,
 } from 'react-native';
 import {BlurView} from '@react-native-community/blur';
@@ -39,7 +38,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           {/* Blur Background */}
           <BlurView
             style={StyleSheet.absoluteFill}
-            blurType= 'dark'
+            blurType="dark"
             blurAmount={3}
           />
         </View>
@@ -76,13 +75,12 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
 export default ConfirmationModal;
 
-
 const styles = StyleSheet.create({
   modalOverlay: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'transparent'
+    backgroundColor: 'transparent',
   },
   modalContainer: {
     flex: 1,
@@ -116,5 +114,4 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#6f6f6f',
   },
-
 });

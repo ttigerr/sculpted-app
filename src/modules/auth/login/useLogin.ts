@@ -1,15 +1,14 @@
-import React, {useEffect, useRef, useState} from 'react';
-import { NavigationPropsType } from 'src/utils/types';
-import { useForm, FieldValues } from 'react-hook-form';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
-import {ScrollView, TextInput, Alert} from 'react-native';
+import {useEffect, useRef, useState} from 'react';
+import {NavigationPropsType} from 'src/utils/types';
+import {useForm, FieldValues} from 'react-hook-form';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {useDispatch} from 'react-redux';
 import {setUserData} from 'src/store/slices/auth/authSlice';
-import {authorize} from 'react-native-app-auth';
+import {ScrollView, TextInput, Alert} from 'react-native';
+import {AuthConfiguration, authorize} from 'react-native-app-auth';
 import {authConfig, signUpConfig} from 'src/config/auth-config';
-import { setTokens } from 'src/config/storage/token-storage';
-import { verifyIdToken } from 'src/config/auth/verify-id-token';
-import { Buffer } from 'buffer';
+import {setTokens} from 'src/config/storage/token-storage';
+import {verifyIdToken} from 'src/config/auth/verify-id-token';
 
 type LoginFormData = {
   email: string;
@@ -56,8 +55,23 @@ const useLogin = (navigationProps: NavigationPropsType) => {
 
   const [source, setSource] = useState(''); // default fallback
 
-  const goToForgotPassword = () =>
-    navigation.navigate(navigationScreenNames.emailVerification);
+  useEffect(() => {
+    if (navigationProps.route.params?.source) {
+      setSource(navigationProps.route.params.source);
+    }
+  }, [navigationProps.route.params?.source]);
+
+  const goToSignUp = () => navigation.navigate(navigationScreenNames.signUp);
+
+  const onReturn = () => navigation.goBack();
+
+  const goToForgotPassword = () => {
+    navigation.navigate({
+      name: navigationScreenNames.emailVerification,
+      params: {source: 'auth'},
+      key: `auth-${Date.now()}`,
+    });
+  };
 
   const onSubmit = handleSubmit(async () => {
     setIsLoading(true);
@@ -66,11 +80,8 @@ const useLogin = (navigationProps: NavigationPropsType) => {
 
       if (authState.idToken) {
         try {
-          const base64Url = authState.idToken.split('.')[1];
-          const decodedToken = Buffer.from(base64Url, 'base64').toString(
-            'utf8',
-          );
-          const userInfo = JSON.parse(decodedToken);
+          const claims = verifyIdToken(authState.idToken);
+          const email = claims.emails?.[0] || claims.email || '';
 
           await setTokens(authState.accessToken, authState.refreshToken);
           dispatch(
@@ -89,7 +100,7 @@ const useLogin = (navigationProps: NavigationPropsType) => {
 
       navigation.navigate({
         name: navigationScreenNames.bottomNavigation,
-        params: { source: source },
+        params: {source: source},
       });
     } catch (error) {
       Alert.alert(
@@ -123,16 +134,11 @@ const useLogin = (navigationProps: NavigationPropsType) => {
   const handleDirectSignUp = async () => {
     setIsLoading(true);
     try {
-      const authState = await authorize(signUpConfig);
+      const authState = await authorize(signUpConfig as AuthConfiguration);
 
       if (authState.idToken) {
         try {
-          const base64Url = authState.idToken.split('.')[1];
-          const decodedToken = Buffer.from(base64Url, 'base64').toString(
-            'utf8',
-          );
-          const userInfo = JSON.parse(decodedToken);
-
+          const claims = verifyIdToken(authState.idToken);
           const firstName =
             claims.given_name ||
             (claims.name ? claims.name.split(' ')[0] : '') ||
@@ -174,6 +180,8 @@ const useLogin = (navigationProps: NavigationPropsType) => {
     scrollViewRef,
     storeInputPosition,
     loading,
+    onReturn,
+    goToSignUp,
   };
 };
 

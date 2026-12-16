@@ -1,10 +1,6 @@
-import React from "react";
-import { StyleSheet } from "react-native";
-import { theme } from "src/config/theme";
-import { RFValue } from "react-native-responsive-fontsize";
-import { Dimensions } from 'react-native';
-const { height } = Dimensions.get('window');
-
+import {StyleSheet} from 'react-native';
+import {theme} from 'src/config/theme';
+import {RFValue} from 'react-native-responsive-fontsize';
 
 const styles = StyleSheet.create({
   container: {
@@ -47,7 +43,7 @@ const styles = StyleSheet.create({
   },
   detailInnerContainer: {
     flex: 1,
-    paddingHorizontal: 15
+    paddingHorizontal: 15,
   },
   profileIconWrapper: {
     flexDirection: 'row',
@@ -65,23 +61,23 @@ const styles = StyleSheet.create({
   },
   horizontalDivider: {
     borderColor: theme.colors.listItemBorderColor,
-    borderLeftWidth: 1, 
-    alignSelf: 'stretch', 
-    marginVertical: -15
+    borderLeftWidth: 1,
+    alignSelf: 'stretch',
+    marginVertical: -15,
   },
   icon: {
     borderRadius: 50,
     height: 26, // RFValue(26)
     width: 26, // RFValue(26)
-    backgroundColor: theme.colors.avartarBadgeDefaultColor, 
+    backgroundColor: theme.colors.avartarBadgeDefaultColor,
     right: RFValue(5), // RFValue(10)
     position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
-    paddingVertical: RFValue(8), 
-    fontWeight: '700'
+    paddingVertical: RFValue(8),
+    fontWeight: '700',
   },
   groupContainer: {
     backgroundColor: theme.colors.listItemColor,
@@ -101,16 +97,16 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     fontSize: 18,
     fontWeight: '500',
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
   },
   cancelButtonText: {
     color: '#595959',
     fontSize: 18,
     fontWeight: '500',
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
   },
   backButton: {
-    left: 0, 
+    left: 0,
     position: 'absolute',
   },
 });

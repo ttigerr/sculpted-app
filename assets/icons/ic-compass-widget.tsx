@@ -1,4 +1,4 @@
-import * as React from "react"
+import * as React from 'react';
 import Svg, {
   Path,
   Mask,
@@ -6,19 +6,18 @@ import Svg, {
   Rect,
   Defs,
   LinearGradient,
-  Stop
-} from "react-native-svg"
+  Stop,
+} from 'react-native-svg';
 import IconProps from 'src/modules/core/components/icon/types/iconTypes';
-import { RFValue } from "react-native-responsive-fontsize";
+import {RFValue} from 'react-native-responsive-fontsize';
 
-function SvgComponent({width, height, strokeColor}: IconProps) {
+function SvgComponent({}: IconProps) {
   return (
     <Svg
       width={RFValue(130)}
       height={RFValue(130)}
       viewBox="0 0 130 130"
-      fill="none"
-    >
+      fill="none">
       <Path
         d="M66.857 30.872c-2.513 0-4.85.668-7.516 1.876-2.614 1.184-5.661 2.943-9.578 5.203l-.078.046-9.762 5.634-.079.045c-3.916 2.261-6.963 4.02-9.296 5.691-2.379 1.705-4.126 3.394-5.383 5.57-1.257 2.177-1.846 4.534-2.133 7.446-.282 2.856-.282 6.374-.282 10.895v11.45c0 4.521 0 8.039.282 10.895.287 2.912.876 5.269 2.133 7.446 1.257 2.176 3.004 3.865 5.383 5.569 2.333 1.672 5.38 3.431 9.297 5.691l.078.046 9.762 5.634.078.046c3.916 2.26 6.964 4.019 9.578 5.203 2.666 1.208 5.003 1.876 7.516 1.876 2.514 0 4.85-.668 7.517-1.876 2.614-1.184 5.661-2.943 9.578-5.203l.078-.046 9.762-5.634.078-.046c3.916-2.26 6.964-4.019 9.297-5.691 2.379-1.704 4.126-3.393 5.383-5.569 1.256-2.177 1.846-4.534 2.133-7.446.282-2.856.282-6.374.282-10.895v-11.45c0-4.521 0-8.04-.282-10.895-.287-2.912-.877-5.27-2.133-7.446-1.257-2.176-3.004-3.865-5.383-5.57-2.333-1.671-5.38-3.43-9.297-5.69l-.078-.046-9.762-5.634-.079-.046c-3.916-2.26-6.963-4.02-9.577-5.203-2.667-1.208-5.003-1.876-7.517-1.876z"
         stroke="#fff"
@@ -41,14 +40,13 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
       <Mask
         id="a"
         style={{
-          maskType: "alpha"
+          maskType: 'alpha',
         }}
         maskUnits="userSpaceOnUse"
         x={24}
         y={28}
         width={86}
-        height={94}
-      >
+        height={94}>
         <Path
           d="M50.536 35.138C58.5 30.54 62.484 28.24 66.857 28.24c4.374 0 8.356 2.299 16.322 6.897l9.762 5.634c7.965 4.598 11.948 6.897 14.134 10.683 2.187 3.787 2.187 8.385 2.187 17.58v11.269c0 9.195 0 13.793-2.187 17.58-2.186 3.786-6.169 6.085-14.134 10.683l-9.762 5.634c-7.966 4.598-11.948 6.897-16.322 6.897-4.373 0-8.356-2.299-16.321-6.897l-9.762-5.634c-7.965-4.598-11.948-6.897-14.135-10.683-2.186-3.787-2.186-8.385-2.186-17.58V69.035c0-9.195 0-13.793 2.186-17.58 2.187-3.786 6.17-6.085 14.135-10.683l9.762-5.634z"
           fill="#FF3186"
@@ -169,8 +167,7 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
           y1={28.241}
           x2={66.8574}
           y2={121.098}
-          gradientUnits="userSpaceOnUse"
-        >
+          gradientUnits="userSpaceOnUse">
           <Stop stopColor="#CE692D" />
           <Stop offset={1} stopColor="#BE5F25" />
         </LinearGradient>
@@ -180,8 +177,7 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
           y1={35.6694}
           x2={67.0124}
           y2={119.86}
-          gradientUnits="userSpaceOnUse"
-        >
+          gradientUnits="userSpaceOnUse">
           <Stop stopColor="#fff" stopOpacity={0.1} />
           <Stop offset={1} stopColor="#fff" stopOpacity={0} />
         </LinearGradient>
@@ -191,8 +187,7 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
           y1={35.6694}
           x2={67.0124}
           y2={119.86}
-          gradientUnits="userSpaceOnUse"
-        >
+          gradientUnits="userSpaceOnUse">
           <Stop stopColor="#fff" stopOpacity={0.1} />
           <Stop offset={1} stopColor="#fff" stopOpacity={0} />
         </LinearGradient>
@@ -202,8 +197,7 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
           y1={35.6694}
           x2={67.0124}
           y2={119.86}
-          gradientUnits="userSpaceOnUse"
-        >
+          gradientUnits="userSpaceOnUse">
           <Stop stopColor="#fff" stopOpacity={0.1} />
           <Stop offset={1} stopColor="#fff" stopOpacity={0} />
         </LinearGradient>
@@ -213,14 +207,13 @@ function SvgComponent({width, height, strokeColor}: IconProps) {
           y1={28.241}
           x2={66.8574}
           y2={121.098}
-          gradientUnits="userSpaceOnUse"
-        >
+          gradientUnits="userSpaceOnUse">
           <Stop stopColor="#CE692D" />
           <Stop offset={1} stopColor="#BE5F25" />
         </LinearGradient>
       </Defs>
     </Svg>
-  )
+  );
 }
 
-export default SvgComponent
+export default SvgComponent;

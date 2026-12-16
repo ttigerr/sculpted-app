@@ -1,11 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  View,
-  SafeAreaView,
-  Image,
-  ImageStyle,
-  Animated,
-} from 'react-native';
+import React, {useEffect, useRef} from 'react';
+import {View, SafeAreaView, Image, ImageStyle, Animated} from 'react-native';
 import {
   Text,
   CheckBox,
@@ -54,8 +48,7 @@ const SimpleLogin = (props: NavigationPropsType) => {
         useNativeDriver: true,
       }).start();
     }, 1200);
-  }, []);
-
+  }, [fadeAnim1, fadeAnim2]);
 
   return (
     <MainWrapper>
@@ -68,18 +61,30 @@ const SimpleLogin = (props: NavigationPropsType) => {
               style={styles.logo as ImageStyle}
               resizeMode="contain"
             />
-            
-            <Animated.Text style={{ opacity: fadeAnim1 }}>
+
+            <Animated.Text style={{opacity: fadeAnim1}}>
               <Text variant="body2">
-                <Text variant="body2" style={[styles.bold, {lineHeight: RFValue(17)}]}>{"Start "}</Text>
-                <Text variant="paragraph1" style={styles.light}>{"small..."}</Text>
+                <Text
+                  variant="body2"
+                  style={[styles.bold, {lineHeight: RFValue(17)}]}>
+                  {'Start '}
+                </Text>
+                <Text variant="paragraph1" style={styles.light}>
+                  {'small...'}
+                </Text>
               </Text>
             </Animated.Text>
 
-            <Animated.Text style={[styles.bold, { opacity: fadeAnim2 }]}>
+            <Animated.Text style={[styles.bold, {opacity: fadeAnim2}]}>
               <Text variant="body2">
-                <Text variant="body2" style={[styles.bold, {lineHeight: RFValue(17)}]}>{"Every day "}</Text>
-                <Text variant="paragraph1" style={styles.light}>{"count"}</Text>
+                <Text
+                  variant="body2"
+                  style={[styles.bold, {lineHeight: RFValue(17)}]}>
+                  {'Every day '}
+                </Text>
+                <Text variant="paragraph1" style={styles.light}>
+                  {'count'}
+                </Text>
               </Text>
             </Animated.Text>
           </View>
@@ -118,7 +123,11 @@ const SimpleLogin = (props: NavigationPropsType) => {
 
           <Text variant="paragraph" style={styles.bottomLink}>
             {'Already have an account? '}
-            <Link label="Log in" onPress={handleLogin} style={styles.loginText} />
+            <Link
+              label="Log in"
+              onPress={handleLogin}
+              style={styles.loginText}
+            />
           </Text>
           <Separator height={RFValue(42)} />
 

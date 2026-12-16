@@ -1,8 +1,7 @@
 import {StyleSheet, View} from 'react-native';
 import {theme} from 'src/config/theme';
-import Toast, {BaseToast, BaseToastProps} from 'react-native-toast-message';
+import {BaseToast, BaseToastProps} from 'react-native-toast-message';
 import {RFValue} from 'react-native-responsive-fontsize';
-import {BlurView} from '@react-native-community/blur';
 
 export const toastConfig = {
   success: (props: BaseToastProps) => (
@@ -10,7 +9,11 @@ export const toastConfig = {
       <BaseToast
         {...props}
         style={styles.baseToastContainer}
-        contentContainerStyle={{paddingHorizontal: 28, alignItems: 'center', justifyContent: 'center'}}
+        contentContainerStyle={{
+          paddingHorizontal: 28,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
         text1Style={styles.text}
         text2Style={styles.text}
       />
@@ -21,7 +24,11 @@ export const toastConfig = {
       <BaseToast
         {...props}
         style={styles.errorToastContainer}
-        contentContainerStyle={{paddingHorizontal: 28, alignItems: 'center', justifyContent: 'center'}}
+        contentContainerStyle={{
+          paddingHorizontal: 28,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
         text1Style={styles.text}
         text2Style={styles.text}
       />
@@ -31,10 +38,10 @@ export const toastConfig = {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: RFValue(16)
+    marginHorizontal: RFValue(16),
   },
   baseToastContainer: {
-    backgroundColor: "#1A1A1A",
+    backgroundColor: '#1A1A1A',
     borderLeftWidth: 0,
     borderBottomColor: '#3BD0D6',
     borderBottomWidth: 6,
@@ -47,10 +54,10 @@ const styles = StyleSheet.create({
     color: theme.colors.h1,
     fontSize: 14,
     textAlign: 'center',
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
   },
   errorToastContainer: {
-    backgroundColor: "#1A1A1A",
+    backgroundColor: '#1A1A1A',
     borderLeftWidth: 0,
     borderBottomColor: '#FF505A',
     borderBottomWidth: 6,

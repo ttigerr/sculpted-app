@@ -14,7 +14,7 @@ interface SplashProps {
   onAnimationFinished: () => void;
 }
 
-const Splash: React.FC<SplashProps> = () => {
+const Splash: React.FC<SplashProps> = ({onAnimationFinished}) => {
   const logoOpacity = useSharedValue(0);
   const vectorOpacity = useSharedValue(0);
 
@@ -23,7 +23,22 @@ const Splash: React.FC<SplashProps> = () => {
       duration: SPLASH_SCREEN_DURATION,
       easing: Easing.linear,
     });
-  }, [logoOpacity, vectorOpacity]);
+    // Fire onAnimationFinished when the logo fade-in completes — this is the
+    // signal App.tsx uses to swap splash out for the main navigator.
+    logoOpacity.value = withTiming(
+      1,
+      {
+        duration: SPLASH_SCREEN_DURATION,
+        easing: Easing.inOut(Easing.ease),
+      },
+      finished => {
+        if (finished) runOnJS(onAnimationFinished)();
+      },
+    );
+    // Run once on mount: restarting the animation on a parent re-render
+    // would replay the splash.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <MainWrapper>

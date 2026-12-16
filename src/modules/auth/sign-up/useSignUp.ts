@@ -1,68 +1,82 @@
-import { NavigationPropsType } from 'src/utils/types';
-import { useForm, FieldValues } from 'react-hook-form';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
-import { PRIVACY_STATEMENT, TERM_AND_CONDITION } from 'src/consts/constants';
+import {NavigationPropsType} from 'src/utils/types';
+import {useForm, FieldValues} from 'react-hook-form';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
+import {PRIVACY_STATEMENT, TERM_AND_CONDITION} from 'src/consts/constants';
 import InAppBrowser from 'react-native-inappbrowser-reborn';
 type SignUpFormData = {
   email: string;
   password: string;
   confirmPassword: string;
-}
+};
 
 const useSignUp = (navigationProps: NavigationPropsType) => {
-  const { navigation } = navigationProps;
-  const { control, handleSubmit, formState: { errors, isValid }, getValues } = useForm<FieldValues | SignUpFormData>({
+  const {navigation} = navigationProps;
+  const {
+    control,
+    handleSubmit,
+    formState: {errors, isValid},
+    getValues,
+  } = useForm<FieldValues | SignUpFormData>({
     defaultValues: {
       name: '',
       email: '',
       password: '',
       confirmPassword: '',
     },
-  })
+  });
 
-  const emailPattern = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/i;
+  const emailPattern =
+    /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/i;
   const passwordPattern = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,32}$/;
-  const nameRules = {required: 'Required field', maxLength: {
-    value: 50, message: 'Invalid name'
-  }}
-  const emailRules = {required: 'Required field', pattern: {
-    value: emailPattern, message: 'Invalid email'
-  }}
+  const nameRules = {
+    required: 'Required field',
+    maxLength: {
+      value: 50,
+      message: 'Invalid name',
+    },
+  };
+  const emailRules = {
+    required: 'Required field',
+    pattern: {
+      value: emailPattern,
+      message: 'Invalid email',
+    },
+  };
   const passwordRules = {
     required: 'Required field',
     pattern: {value: passwordPattern, message: 'Invalid password'},
     minLength: {value: 8, message: 'Invalid password'},
-  }
+  };
   const confirmPasswordRules = {
     required: 'Required field',
     validate: (value: string) => {
       const passwordValue = getValues('password');
-      if (value == passwordValue) return true
-      else return 'Passwords do not match'
-    }
-  }
+      if (value == passwordValue) return true;
+      else return 'Passwords do not match';
+    },
+  };
 
   const onSubmit = handleSubmit(() =>
     navigation.navigate({
       name: navigationScreenNames.onboardingFirstStep,
-      params: { source: 'auth' },
-      key: `auth-${Date.now()}` // this forces a new screen instance
-    })
-  )
+      params: {source: 'auth'},
+      key: `auth-${Date.now()}`, // this forces a new screen instance
+    }),
+  );
 
   const goToLogin = () => {
     navigation.navigate({
       name: navigationScreenNames.login,
-      params: { source: 'auth' },
-      key: `auth-${Date.now()}` // this forces a new screen instance
-    })
-  }
+      params: {source: 'auth'},
+      key: `auth-${Date.now()}`, // this forces a new screen instance
+    });
+  };
 
-  const handleOpenTermUrl =  async() => {
+  const handleOpenTermUrl = async () => {
     //Linking.openURL(TERM_AND_CONDITION).catch(err => console.error('Failed to open URL:', err));
     try {
-      await InAppBrowser.isAvailable()
-      InAppBrowser.openAuth(TERM_AND_CONDITION,'',{
+      await InAppBrowser.isAvailable();
+      InAppBrowser.openAuth(TERM_AND_CONDITION, '', {
         dismissButtonStyle: 'cancel',
         ephemeralWebSession: false,
 
@@ -71,17 +85,17 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
         enableUrlBarHiding: true,
         enableDefaultShare: true,
         forceCloseOnRedirection: true,
-      })
+      });
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
-  const handleOpenPrivacyUrl = async() => {
+  const handleOpenPrivacyUrl = async () => {
     //Linking.openURL(PRIVACY_STATEMENT).catch(err => console.error('Failed to open URL:', err));
     try {
-      await InAppBrowser.isAvailable()
-      InAppBrowser.openAuth(PRIVACY_STATEMENT,'',{
+      await InAppBrowser.isAvailable();
+      InAppBrowser.openAuth(PRIVACY_STATEMENT, '', {
         dismissButtonStyle: 'cancel',
         ephemeralWebSession: false,
 
@@ -90,11 +104,11 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
         enableUrlBarHiding: true,
         enableDefaultShare: true,
         forceCloseOnRedirection: true,
-      })
+      });
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   return {
     onSubmit,
@@ -108,7 +122,7 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
     nameRules,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
-  }
-}
+  };
+};
 
 export default useSignUp;

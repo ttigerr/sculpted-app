@@ -1,9 +1,9 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import { NavigationPropsType, Task } from 'src/utils/types';
+import {NavigationPropsType, Task} from 'src/utils/types';
 import moment from 'moment';
-import { Keyboard } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import useTasks, { taskDay } from '../hooks/useTasks';
+import {Keyboard} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
+import useTasks, {taskDay} from '../hooks/useTasks';
 import useTaskListState from '../hooks/useTaskListState';
 
 export type TaskListProps = {
@@ -11,16 +11,15 @@ export type TaskListProps = {
 };
 
 const useToDoIncomplete = (props: NavigationPropsType) => {
-  const { tasks, isLoading } = useTasks();
+  const {tasks, isLoading} = useTasks();
   const scrollViewRef = useRef<any>(null);
-  const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState<boolean>(false);
+  const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
+    useState<boolean>(false);
   // Tasks ticked on this screen stay listed (shown ticked) until the user
   // leaves, so a mis-tap can be undone in place.
   const [tickedHereIds, setTickedHereIds] = useState<Set<string>>(new Set());
 
-  useFocusEffect(
-    useCallback(() => () => setTickedHereIds(new Set()), []),
-  );
+  useFocusEffect(useCallback(() => () => setTickedHereIds(new Set()), []));
 
   // Not completed yet, from the past 7 days up to today
   const inCompletedTaskList = useMemo(() => {
@@ -39,9 +38,12 @@ const useToDoIncomplete = (props: NavigationPropsType) => {
   });
 
   useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
-      scrollViewRef.current?.scrollToEnd({ animated: true });
-    });
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        scrollViewRef.current?.scrollToEnd({animated: true});
+      },
+    );
 
     return () => {
       keyboardDidShowListener.remove();
@@ -49,12 +51,12 @@ const useToDoIncomplete = (props: NavigationPropsType) => {
   }, []);
 
   const onDeleteSelectedTaskPressed = () => {
-    setIsConfirmationModalVisible(true)
-  }
+    setIsConfirmationModalVisible(true);
+  };
 
   const onConfirmationModalClose = () => {
-    setIsConfirmationModalVisible(false)
-  }
+    setIsConfirmationModalVisible(false);
+  };
 
   const removeSelectedTasks = (): void => {
     onConfirmationModalClose();
@@ -66,7 +68,7 @@ const useToDoIncomplete = (props: NavigationPropsType) => {
     list.toggleTaskCompletion(taskId);
   };
 
-  const { navigation } = props
+  const {navigation} = props;
 
   const goBack = () => navigation.goBack();
   return {
@@ -96,7 +98,7 @@ const useToDoIncomplete = (props: NavigationPropsType) => {
     removeSelectedTasks,
     handleDateFilter: list.handleDateFilter,
     filteredTasks: list.filteredTasks,
-  }
-}
+  };
+};
 
-export default useToDoIncomplete
+export default useToDoIncomplete;

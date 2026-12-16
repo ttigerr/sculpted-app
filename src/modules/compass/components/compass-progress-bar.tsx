@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, StyleSheet} from 'react-native';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {ProgressCircle} from 'react-native-svg-charts';
@@ -8,19 +8,22 @@ import {theme} from 'src/config/theme';
 import {SCREEN_WIDTH} from 'src/consts/constants';
 import moment from 'moment';
 
-const CompassScore = ( props : {
+const CompassScore = (props: {
   // Props declaration
-  segments?: number[],
-  colors?: string[],
-  virtue?: string[],
+  segments?: number[];
+  colors?: string[];
+  virtue?: string[];
   // Day shown, 'YYYY-MM-DD'; defaults to today.
-  selectedDate?: string | null,
+  selectedDate?: string | null;
 }) => {
-
   const {
-    segments = [0,0,0],
-    colors = [theme.colors.virtueColor1, theme.colors.virtueColor2, theme.colors.virtueColor3],
-    virtue = ["", "", ""],
+    segments = [0, 0, 0],
+    colors = [
+      theme.colors.virtueColor1,
+      theme.colors.virtueColor2,
+      theme.colors.virtueColor3,
+    ],
+    virtue = ['', '', ''],
     selectedDate = moment().format('YYYY-MM-DD'),
   } = props;
 
@@ -39,54 +42,53 @@ const CompassScore = ( props : {
   return (
     <View style={styles.container}>
       {/* Content Section */}
-        {/* Title Section */}
-        <View style={styles.titleContainer}>
-          <Text variant="body1" style={{fontSize: 16}}>
-            {isToday ? "Today's compass" : `${selectedDayName}'s compass`}
-          </Text>
-          <View style={styles.iconContainer}>
-            <Icon name="compass" size="normal" />
+      {/* Title Section */}
+      <View style={styles.titleContainer}>
+        <Text variant="body1" style={{fontSize: 16}}>
+          {isToday ? "Today's compass" : `${selectedDayName}'s compass`}
+        </Text>
+        <View style={styles.iconContainer}>
+          <Icon name="compass" size="normal" />
+        </View>
+      </View>
+      {/* If compass score reaches to 30 */}
+      {showWidget ? (
+        <View style={styles.compassWidget}>
+          <Icon name="compassWidget" />
+        </View>
+      ) : (
+        <View>
+          <View style={styles.chartBox}>
+            {[0, 1, 2].map((value, index) => (
+              <ProgressCircle
+                key={value}
+                style={[
+                  styles.progressCircle,
+                  {
+                    // To adjust sizes dynamically
+                    height: SCREEN_WIDTH * 0.13 + RFValue(25) * index + 2,
+                    width: SCREEN_WIDTH * 0.13 + RFValue(25) * index,
+                  },
+                ]}
+                progress={segments[index] / 10}
+                progressColor={colors[index]}
+                strokeWidth={RFValue(7.4)}
+                backgroundColor="#333"
+              />
+            ))}
+          </View>
+          <Separator height={10} />
+          {/* Labels at the Bottom */}
+          <View style={styles.labelsContainer}>
+            {virtue.map((label, index) => (
+              <View key={index} style={styles.labelItem}>
+                <View style={[styles.dot, {backgroundColor: colors[index]}]} />
+                <Text style={styles.labelText}>{label}</Text>
+              </View>
+            ))}
           </View>
         </View>
-        {/* If compass score reaches to 30 */}
-        {showWidget? (
-          <View style={styles.compassWidget}>
-            <Icon name='compassWidget'/>
-          </View>
-        ) : (
-          <View>
-            <View style={styles.chartBox}>
-              {[0, 1, 2].map((value, index) => (
-                <ProgressCircle
-                  key={value}
-                  style={[
-                    styles.progressCircle,
-                    {
-                      // To adjust sizes dynamically
-                      height: SCREEN_WIDTH * 0.13 + RFValue(25) * index + 2,
-                      width: SCREEN_WIDTH * 0.13 + RFValue(25) * index,
-                    },
-                  ]}
-                  progress={segments[index] / 10}
-                  progressColor={colors[index]}
-                  strokeWidth={RFValue(7.4)}
-                  backgroundColor="#333"
-                />
-              ))}
-            </View>
-            <Separator height={10} />
-            {/* Labels at the Bottom */}
-            <View style={styles.labelsContainer}>
-              {virtue.map((label, index) => (
-                <View key={index} style={styles.labelItem}>
-                  <View style={[styles.dot, { backgroundColor: colors[index] }]} />
-                  <Text style={styles.labelText}>{label}</Text>
-                </View>
-              ))}
-            </View>
-
-          </View>
-        )}
+      )}
     </View>
   );
 };
@@ -98,7 +100,7 @@ const styles = StyleSheet.create({
     borderRadius: RFValue(25),
     height: RFValue(200),
     padding: RFValue(16),
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
   iconContainer: {
     justifyContent: 'center',
@@ -107,7 +109,6 @@ const styles = StyleSheet.create({
     height: RFValue(28),
     backgroundColor: '#F4F4F414',
     borderRadius: RFValue(9),
-    
   },
   contentContainer: {
     flexDirection: 'row',
@@ -117,7 +118,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    
   },
   scoreBox: {
     flexDirection: 'row',
@@ -143,12 +143,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   progressCircle: {
-    position: 'absolute', 
-    transform: [{ translateX: 0 }, { translateY: RFValue(-58) }]
+    position: 'absolute',
+    transform: [{translateX: 0}, {translateY: RFValue(-58)}],
   },
   compassWidget: {
     alignItems: 'center',
-    alignSelf: 'center'
+    alignSelf: 'center',
   },
   labelsContainer: {
     flexDirection: 'row',

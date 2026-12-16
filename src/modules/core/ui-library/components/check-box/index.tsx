@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import {View, Pressable, StyleSheet, Animated, Easing} from 'react-native';
-import { RFValue } from 'react-native-responsive-fontsize';
+import {RFValue} from 'react-native-responsive-fontsize';
 import Icon from 'src/modules/core/components/icon';
 
-type CheckBoxProps = {
+type CheckboxProps = {
   checked?: boolean;
   onPress?: (checked: boolean) => void;
   children?: React.ReactNode;
@@ -13,7 +13,7 @@ const CustomCheckbox = ({
   checked = false,
   onPress,
   children,
-}: CheckBoxProps) => {
+}: CheckboxProps) => {
   const [isChecked, setIsChecked] = useState(checked);
   const scaleValue = new Animated.Value(0);
 

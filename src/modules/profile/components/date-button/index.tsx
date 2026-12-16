@@ -3,7 +3,7 @@ import Icon from 'src/modules/core/components/icon';
 import React from 'react';
 import {Text} from 'src/modules/core/ui-library';
 import {theme} from 'src/config/theme';
-import { RFValue } from 'react-native-responsive-fontsize';
+import {RFValue} from 'react-native-responsive-fontsize';
 
 type DateButtonProps = {
   innerText: string;

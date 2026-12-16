@@ -1,6 +1,6 @@
 import {Moment} from 'moment';
 export type NavigationType = {
-  setOptions(arg0: { headerLeft: () => any; }): unknown;
+  setOptions(arg0: {headerLeft: () => any}): unknown;
   push: Function;
   navigate: Function;
   goBack: Function;
@@ -12,7 +12,10 @@ export type NavigationType = {
 export type NavigationPropsType = {
   navigation: NavigationType;
   route: {
-    params?: any;
+    params?: {
+      source?: string;
+      [key: string]: any;
+    };
     key: string;
     name: string;
   };
@@ -29,7 +32,7 @@ export type Color = {
 export type Task = {
   id: string;
   creationDate: Date | number;
-  scheduledDate?: Date | number;
+  scheduledDate?: Date | number | null;
   title: string;
   description: string;
   isCompleted: boolean;
@@ -45,7 +48,7 @@ export type DayListItem = {
 
 export type JournalReminder = {
   time: string | null;
-}
+};
 
 // REDUX STORE SLICES
 // Date-like fields are stored as ISO strings so redux-persist can round-trip them.
@@ -58,7 +61,7 @@ export interface AuthState {
     name: string;
     email: string;
     gender?: 'Male' | 'Female' | 'Other' | null;
-    birthday: Date | null;
+    birthday: string | null;
     profilePictureUrl?: string;
   };
   error: boolean | object | null;

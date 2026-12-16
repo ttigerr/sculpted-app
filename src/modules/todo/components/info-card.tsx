@@ -1,13 +1,12 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {RFValue} from 'react-native-responsive-fontsize';
-import {CARD_BORDER_RADIUS} from 'src/consts/constants';
 import Icon from 'src/modules/core/components/icon';
 import {Text} from 'src/modules/core/ui-library';
 import {theme} from 'src/config/theme';
 import {Separator} from 'src/modules/core/ui-library';
 import {IconSize} from 'src/modules/core/components/icon/types/iconTypes';
-import {TouchableRipple, } from 'react-native-paper';
+import {TouchableRipple} from 'react-native-paper';
 
 interface InfoCardProps {
   taskCount: number;
@@ -33,9 +32,11 @@ const InfoCard: React.FC<InfoCardProps> = ({
           </View>
           <View style={styles.taskCountContainer}>
             <Text variant="h1" style={styles.taskCount}>
-              {taskCount >= 100 ? taskCount = 99: taskCount}
+              {taskCount >= 100 ? (taskCount = 99) : taskCount}
             </Text>
-            <Text variant="body1"style={styles.plusText}>{taskCount >= 99 ? "+" : null}</Text>
+            <Text variant="body1" style={styles.plusText}>
+              {taskCount >= 99 ? '+' : null}
+            </Text>
           </View>
         </View>
         <Separator height={RFValue(16)} />
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     backgroundColor: '#1f2021',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   infoText: {
     maxWidth: RFValue(100),
@@ -84,11 +85,11 @@ const styles = StyleSheet.create({
   },
   taskCountContainer: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   plusText: {
-    fontWeight: '700'
-  }
+    fontWeight: '700',
+  },
 });
 
 export default InfoCard;

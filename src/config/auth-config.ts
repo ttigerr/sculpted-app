@@ -1,6 +1,6 @@
 import {
-  AZURE_CLIENT_ID,
   AZURE_TENANT_NAME,
+  AZURE_CLIENT_ID,
   AZURE_USER_SIGNIN_FLOW,
   AZURE_USER_SIGNUP_FLOW,
 } from '@env';
@@ -11,7 +11,7 @@ const baseUrl = `https://${AZURE_TENANT_NAME}.b2clogin.com/${AZURE_TENANT_NAME}.
 export const authConfig: AuthConfiguration = {
   issuer: `${baseUrl}/${AZURE_USER_SIGNIN_FLOW}/v2.0`,
   clientId: AZURE_CLIENT_ID,
-  redirectUrl: 'com.sculptedapp.test://oauth/auth',
+  redirectUrl: 'com.sculptedapp.test://oauth/auth/',
   scopes: [
     'openid',
     'profile',
@@ -36,7 +36,7 @@ export const authConfig: AuthConfiguration = {
 export const signUpConfig: AuthConfiguration = {
   issuer: `${baseUrl}/${AZURE_USER_SIGNUP_FLOW}/v2.0`,
   clientId: AZURE_CLIENT_ID,
-  redirectUrl: 'com.sculptedapp.test://oauth/auth',
+  redirectUrl: 'com.sculptedapp.test://oauth/auth/',
   scopes: [
     'openid',
     'profile',

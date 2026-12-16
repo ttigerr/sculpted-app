@@ -23,7 +23,6 @@ import ConfirmationModal from 'src/modules/core/components/confirmation-modal';
 import DayPicker from 'src/modules/todo/components/day-picker';
 import useScheduledTaskList from './useTodoSchedule';
 
-
 const ToDoSchedule = (props: NavigationPropsType) => {
   const {
     goBack,
@@ -56,59 +55,57 @@ const ToDoSchedule = (props: NavigationPropsType) => {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1 }}
+      style={{flex: 1}}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={keyboardOffset}
-    >
+      keyboardVerticalOffset={keyboardOffset}>
       <MainWrapper colorArray={secondaryGradientColorList}>
         {/* Reserve Appbar Space to Avoid Layout Jump */}
-          {(isScheduleAdding || isSelectedAll) && (
-            <Appbar.Header style={styles.appBar}>
-              <View style={styles.sideButton}>
+        {(isScheduleAdding || isSelectedAll) && (
+          <Appbar.Header style={styles.appBar}>
+            <View style={styles.sideButton}>
+              <Pressable
+                onPress={
+                  isSelectedAll
+                    ? handleCancelSelecting
+                    : handleScheduleCancelEdit
+                }
+                style={({pressed}) => ({
+                  padding: 12,
+                  opacity: pressed ? 0.6 : 1,
+                })}>
+                <Text style={styles.appBarTitleText}>{'Cancel'}</Text>
+              </Pressable>
+            </View>
+            <View style={styles.appBarTitleContainer}>
+              {isSelectedAll && (
+                <Text style={styles.appBarTitleText}>{'Select items'}</Text>
+              )}
+            </View>
+            <View style={styles.sideButton}>
+              {isScheduleAdding && (
                 <Pressable
-                  onPress={isSelectedAll ? handleCancelSelecting : handleScheduleCancelEdit}
-                  style={({ pressed }) => ({
+                  onPress={handleSaveScheduledTask}
+                  style={({pressed}) => ({
                     padding: 12,
                     opacity: pressed ? 0.6 : 1,
-                  })}
-                >
-                  <Text style={styles.appBarTitleText}>{"Cancel"}</Text>
+                  })}>
+                  <Text style={styles.doneTitleText}>{'Done'}</Text>
                 </Pressable>
-              </View>
-              <View style={styles.appBarTitleContainer}>
-                {isSelectedAll && (
-                  <Text style={styles.appBarTitleText}>{"Select items"}</Text>
-                )}
-              </View>
-              <View style={styles.sideButton}>
-                {isScheduleAdding && (
-                  <Pressable
-                    onPress={handleSaveScheduledTask}
-                    style={({ pressed }) => ({
-                      padding: 12,
-                      opacity: pressed ? 0.6 : 1,
-                    })}
-                  >
-                    <Text style={styles.doneTitleText}>{"Done"}</Text>
-                  </Pressable>
-                )}
-              </View>
-            </Appbar.Header>
-          )}
+              )}
+            </View>
+          </Appbar.Header>
+        )}
 
         {/* Main Scrollable Content */}
         <SafeAreaView style={styles.container}>
           <ScrollView
             ref={scrollViewRef}
             keyboardShouldPersistTaps="handled"
-            style={styles.scrollView}
-          >
+            style={styles.scrollView}>
             <Separator height={RFValue(20)} />
             <View style={styles.navigationBarContainer}>
               <BackButton style={styles.backButton} onPress={goBack} />
-              <Text variant="h6">
-                {"Scheduled"}
-              </Text>
+              <Text variant="h6">{'Scheduled'}</Text>
             </View>
 
             <Separator height={RFValue(20)} />
@@ -117,10 +114,7 @@ const ToDoSchedule = (props: NavigationPropsType) => {
               onChangeText={handleSearch}
             />
             <Separator height={RFValue(20)} />
-            <DayPicker 
-              onItemPressed={handleDateFilter}
-              isAllButtonVisible
-            />
+            <DayPicker onItemPressed={handleDateFilter} isAllButtonVisible />
             <Separator height={RFValue(20)} />
             <TaskList
               isShowingCompleted={isShowingScheduleCompleted}
@@ -164,17 +158,20 @@ const ToDoSchedule = (props: NavigationPropsType) => {
         <ConfirmationModal
           visible={isConfirmationModalVisible}
           title="Are you sure you want to delete your tasks?"
-          onClose={onConfirmationModalClose}
-        >
+          onClose={onConfirmationModalClose}>
           <>
-            <Pressable style={styles.buttonContainer} onPress={removeSelectedTasks}>
+            <Pressable
+              style={styles.buttonContainer}
+              onPress={removeSelectedTasks}>
               <Text variant="paragraph" style={styles.primaryButtonText}>
-                {"Delete Task"}
+                {'Delete Task'}
               </Text>
             </Pressable>
-            <Pressable style={styles.buttonContainer} onPress={onConfirmationModalClose}>
+            <Pressable
+              style={styles.buttonContainer}
+              onPress={onConfirmationModalClose}>
               <Text variant="paragraph" style={styles.secondButtonText}>
-                {"Cancel"}
+                {'Cancel'}
               </Text>
             </Pressable>
           </>
@@ -192,7 +189,7 @@ const styles = StyleSheet.create({
     marginTop: RFValue(15),
   },
   scrollView: {
-    paddingHorizontal: RFValue(16)
+    paddingHorizontal: RFValue(16),
   },
   navigationBarContainer: {
     flexDirection: 'row',
@@ -216,11 +213,11 @@ const styles = StyleSheet.create({
   },
   headerText: {
     fontSize: 16,
-    fontWeight: '500'
+    fontWeight: '500',
   },
   floatingButtonContainer: {
     position: 'absolute',
-    bottom: RFValue(30), 
+    bottom: RFValue(30),
     left: 0,
     right: 0,
     zIndex: 100,
@@ -250,13 +247,13 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '500',
     textTransform: 'capitalize',
-    color: theme.colors.todoScreenTextColor
+    color: theme.colors.todoScreenTextColor,
   },
   secondButtonText: {
     fontSize: 18,
     fontWeight: '500',
     textTransform: 'capitalize',
-    color: '#595959'
+    color: '#595959',
   },
   appBar: {
     backgroundColor: theme.colors.background,

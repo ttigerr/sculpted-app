@@ -7,7 +7,6 @@ import React from 'react';
 import {theme} from 'src/config/theme';
 import {Text} from '@ui-library';
 import {LinearGradient} from 'react-native-linear-gradient';
-import { RFValue } from 'react-native-responsive-fontsize';
 
 const Chip: React.FC<PaperChipProps> = ({
   children,

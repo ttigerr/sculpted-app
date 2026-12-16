@@ -1,17 +1,13 @@
 import * as React from 'react';
 import {StyleSheet, View} from 'react-native';
-import {
-  Dialog,
-  Portal,
-  DialogProps as DialogPropTypes,
-} from 'react-native-paper';
+import {Dialog, Portal} from 'react-native-paper';
 import {Text} from '@ui-library';
 
 type DialogProps = {
   title: string;
 };
 
-const AlertDialog: React.FC<DialogProps & DialogPropTypes> = ({title}) => {
+const AlertDialog: React.FC<DialogProps> = ({title}) => {
   const [visible, setVisible] = React.useState(false);
   const hideDialog = () => setVisible(false);
 

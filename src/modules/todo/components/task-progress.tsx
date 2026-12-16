@@ -1,18 +1,17 @@
 import React from 'react';
-import {View, StyleSheet, Pressable} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import {ProgressCircle} from 'react-native-svg-charts';
 import moment from 'moment';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {TouchableRipple} from 'react-native-paper';
-import {Separator, Text} from 'src/modules/core/ui-library';
-import {CARD_BORDER_RADIUS} from 'src/consts/constants';
+import {Text} from 'src/modules/core/ui-library';
 import {theme} from 'src/config/theme';
 import Icon from 'src/modules/core/components/icon';
 interface TaskProgressProps {
   date: Date;
   completedTasks: number;
   totalTasks: number;
-  completedPercent : number;
+  completedPercent: number;
   onPress?: () => void;
 }
 
@@ -34,19 +33,21 @@ const TaskProgress: React.FC<TaskProgressProps> = ({
           <View style={styles.dateContainer}>
             <Text variant="body4">{moment(date).format('MMM DD')}</Text>
           </View>
-          <Text variant="h6" style={styles.taskProgressText}>Task Progress</Text>
+          <Text variant="h6" style={styles.taskProgressText}>
+            Task Progress
+          </Text>
           <View style={styles.doneTextContainer}>
             <Text variant="h1" style={styles.taskProportionText}>
-              {completedTasks+ "/" + totalTasks}
+              {completedTasks + '/' + totalTasks}
             </Text>
-            <Text style={styles.plusSign}>{totalTasks >= 99? "+" : null}</Text>
-            <Text variant="body2">{" Done"}</Text>
+            <Text style={styles.plusSign}>{totalTasks >= 99 ? '+' : null}</Text>
+            <Text variant="body2">{' Done'}</Text>
           </View>
         </View>
 
         <View style={styles.rigthContainer}>
-          { completedTasks == 100? (
-            <Icon name="toDoWidget" size="normal"/>
+          {completedTasks == 100 ? (
+            <Icon name="toDoWidget" size="normal" />
           ) : (
             <>
               <ProgressCircle
@@ -56,7 +57,9 @@ const TaskProgress: React.FC<TaskProgressProps> = ({
                 backgroundColor={'#333'}
                 strokeWidth={16}
               />
-              <Text variant="body" style={styles.progressText}>{Math.round(progress * 100)}%</Text>
+              <Text variant="body" style={styles.progressText}>
+                {Math.round(progress * 100)}%
+              </Text>
             </>
           )}
         </View>
@@ -95,11 +98,11 @@ const styles = StyleSheet.create({
   taskProgressText: {
     color: theme.colors.primaryTextColor,
     maxWidth: 100,
-    paddingVertical: 15
+    paddingVertical: 15,
   },
   doneTextContainer: {
     flexDirection: 'row',
-    alignItems: 'flex-end'
+    alignItems: 'flex-end',
   },
   taskDoneText: {
     color: theme.colors.primaryTextColor,

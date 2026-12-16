@@ -1,5 +1,5 @@
-import { AZURE_TENANT_NAME, AZURE_CLIENT_ID } from '@env';
-import { jwtDecode } from 'jwt-decode';
+import {AZURE_TENANT_NAME, AZURE_CLIENT_ID} from '@env';
+import {jwtDecode} from 'jwt-decode';
 
 export type IdTokenClaims = {
   sub: string;

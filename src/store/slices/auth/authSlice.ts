@@ -19,20 +19,20 @@ const initialState: AuthState = {
   sessionExpired: false,
 };
 
-type UserPayload = Partial<AuthState['user']> & { token?: string | null };
+type UserPayload = Partial<AuthState['user']> & {token?: string | null};
 
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
     setUserData: (state, action: PayloadAction<UserPayload>) => {
-      const { token, ...user } = action.payload;
+      const {token, ...user} = action.payload;
       if (token !== undefined) {
         state.token = token;
         state.tokenStartDate = new Date().toISOString();
         state.sessionExpired = false;
       }
-      state.user = { ...state.user, ...user };
+      state.user = {...state.user, ...user};
     },
     setToken: (state, action: PayloadAction<string | null>) => {
       state.token = action.payload;
@@ -40,7 +40,7 @@ const authSlice = createSlice({
       if (action.payload) state.sessionExpired = false;
     },
     setProfile: (state, action: PayloadAction<Partial<AuthState['user']>>) => {
-      state.user = { ...state.user, ...action.payload };
+      state.user = {...state.user, ...action.payload};
     },
     setSessionExpired: (state, action: PayloadAction<boolean>) => {
       state.sessionExpired = action.payload;
@@ -59,5 +59,14 @@ const authSlice = createSlice({
   },
 });
 
-export const {setUserData, setToken} = authSlice.actions;
+export const {
+  setUserData,
+  setToken,
+  setProfile,
+  setSessionExpired,
+  setAccountState,
+  setAuthError,
+  logout,
+} = authSlice.actions;
+
 export default authSlice.reducer;

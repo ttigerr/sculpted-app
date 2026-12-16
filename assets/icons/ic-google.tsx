@@ -1,16 +1,11 @@
-import * as React from "react"
-import { RFValue } from "react-native-responsive-fontsize";
-import Svg, { G, Path, Defs, ClipPath } from "react-native-svg"
+import * as React from 'react';
+import {RFValue} from 'react-native-responsive-fontsize';
+import Svg, {G, Path, Defs, ClipPath} from 'react-native-svg';
 import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
-function SvgComponent({width = RFValue(22), height = RFValue(22) }: IconProps) {
+function SvgComponent({width = RFValue(22), height = RFValue(22)}: IconProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 23 22"
-      fill="none"
-    >
+    <Svg width={width} height={height} viewBox="0 0 23 22" fill="none">
       <G clipPath="url(#clip0_65_1433)">
         <Path
           d="M7.843.724a10.876 10.876 0 00.744 20.78c1.822.47 3.73.49 5.562.06a9.82 9.82 0 004.452-2.314 9.873 9.873 0 002.75-4.513c.532-1.878.627-3.852.277-5.772h-10.23v4.244h5.924a5.108 5.108 0 01-2.176 3.355 6.22 6.22 0 01-2.394.945c-.858.16-1.738.16-2.595 0a6.392 6.392 0 01-2.415-1.054 6.754 6.754 0 01-2.492-3.337 6.583 6.583 0 010-4.234 6.746 6.746 0 011.577-2.562 6.389 6.389 0 016.437-1.681c.878.27 1.68.74 2.345 1.375.667-.665 1.334-1.331 2-2 .344-.358.719-.7 1.057-1.068a10.519 10.519 0 00-3.5-2.16A11 11 0 007.844.725z"
@@ -39,7 +34,7 @@ function SvgComponent({width = RFValue(22), height = RFValue(22) }: IconProps) {
         </ClipPath>
       </Defs>
     </Svg>
-  )
+  );
 }
 
-export default SvgComponent
+export default SvgComponent;

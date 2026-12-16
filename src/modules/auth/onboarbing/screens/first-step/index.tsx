@@ -5,7 +5,7 @@ import {
   ScrollView,
   SafeAreaView,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {
   ProgressBar,
@@ -61,7 +61,9 @@ const FirstStep = (props: NavigationPropsType) => {
                 flexWrap: 'wrap',
                 justifyContent: 'center',
               }}
-              ItemSeparatorComponent={() => <Separator width={RFValue(7)} height={RFValue(7)} />}
+              ItemSeparatorComponent={() => (
+                <Separator width={RFValue(7)} height={RFValue(7)} />
+              )}
               renderItem={({item}) => (
                 <SkillsChip
                   label={item}
@@ -76,10 +78,10 @@ const FirstStep = (props: NavigationPropsType) => {
         </ScrollView>
       </SafeAreaView>
       <SafeAreaView style={styles.buttonContainer}>
-        <Button 
-          onPress={onSubmit} 
-          label="Continue" 
-          height={62} 
+        <Button
+          onPress={onSubmit}
+          label="Continue"
+          height={62}
           buttonFontSize={24}
         />
       </SafeAreaView>
@@ -96,7 +98,7 @@ const styles = StyleSheet.create({
     marginTop: RFValue(15),
   },
   scrollView: {
-    paddingHorizontal: RFValue(16)
+    paddingHorizontal: RFValue(16),
   },
   progressBarContainer: {
     width: 167,
@@ -112,7 +114,7 @@ const styles = StyleSheet.create({
     left: 0,
   },
   contentContainer: {
-    alignItems: 'center'
+    alignItems: 'center',
   },
   h3: {
     color: theme.colors.caption,
