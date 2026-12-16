@@ -85,12 +85,9 @@ const useOnboardingFirstStep = (props: NavigationPropsType) => {
         // POST overwrites an existing entry for the same day, so check first
         // to avoid wiping today's scores and notes.
         const todayEntries = await compassService.getUserCompass(today, today);
-        if (todayEntries.length > 0) {
-          Toast.show({text1: 'You have already selected 3 virtues for today.'});
-          return;
+        if (todayEntries.length === 0) {
+          await compassService.postCompass(newVirtueGroup);
         }
-
-        await compassService.postCompass(newVirtueGroup);
 
         navigation.navigate({
           name: navigationScreenNames.onboardingSecondStep,
