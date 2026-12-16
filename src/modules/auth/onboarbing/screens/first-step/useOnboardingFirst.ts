@@ -79,7 +79,9 @@ const useOnboardingFirstStep = (props: NavigationPropsType) => {
       };
 
       // Ignore extra taps while the request is in flight.
-      if (submittingRef.current) return;
+      if (submittingRef.current) {
+        return;
+      }
       submittingRef.current = true;
       try {
         // POST overwrites an existing entry for the same day, so check first

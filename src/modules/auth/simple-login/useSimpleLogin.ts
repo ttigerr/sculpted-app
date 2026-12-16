@@ -23,7 +23,9 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
     let active = true;
     getAccessToken()
       .then(token => {
-        if (!active || !token) return;
+        if (!active || !token) {
+          return;
+        }
         dispatch(setToken(token));
         navigation.navigate(navigationScreenNames.bottomNavigation, {
           source: 'auth',

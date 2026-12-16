@@ -56,7 +56,7 @@ account** first.
 | 2.3 | Pick 3, tap continue | Goes to the reminder step. API terminal: `POST /api/compass 200` | [ ] | [ ] |
 | 2.4 | Tap continue **twice quickly** in 2.3 (retest on a fresh account) | Only **one** `POST /api/compass` | [ ] | [ ] |
 | 2.5 | Finish onboarding | Dashboard shows the 3 virtues you picked, scores 0 | [ ] | [ ] |
-| 2.6 | Go through onboarding again the same day | "You have already selected 3 virtues for today." Scores are **not** reset | [ ] | [ ] |
+| 2.6 | Go through onboarding again the same day (pick any 3 virtues, tap continue) | Goes to the reminder step. No second `POST /api/compass`; original scores are **not** reset | [ ] | [ ] |
 | 2.7 | 🗄️ Run the SQL above | One row for today with your 3 virtues | [ ] | [ ] |
 
 ## 3. Compass scoring

@@ -129,7 +129,9 @@ export const api = createApi({
         const patch = dispatch(
           api.util.updateQueryData('getTasks', undefined, draft => {
             const task = draft.find(t => t.id === id);
-            if (task) Object.assign(task, toCachedChanges(changes));
+            if (task) {
+              Object.assign(task, toCachedChanges(changes));
+            }
           }),
         );
         try {
@@ -137,7 +139,9 @@ export const api = createApi({
           dispatch(
             api.util.updateQueryData('getTasks', undefined, draft => {
               const index = draft.findIndex(t => t.id === saved.id);
-              if (index !== -1) draft[index] = saved;
+              if (index !== -1) {
+                draft[index] = saved;
+              }
             }),
           );
         } catch {
@@ -182,7 +186,9 @@ function upsertCachedCompass(
     getState(),
     'getCompass',
   )) {
-    if (!inRange(range, entry.creationDate)) continue;
+    if (!inRange(range, entry.creationDate)) {
+      continue;
+    }
     dispatch(
       api.util.updateQueryData('getCompass', range, draft => {
         const index = draft.findIndex(

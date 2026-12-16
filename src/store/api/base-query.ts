@@ -17,7 +17,9 @@ const rawBaseQuery = fetchBaseQuery({
   prepareHeaders: async headers => {
     headers.set('Accept', 'application/json');
     const token = await getAccessToken();
-    if (token) headers.set('Authorization', `Bearer ${token}`);
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`);
+    }
     return headers;
   },
 });
@@ -39,10 +41,14 @@ export const baseQueryWithReauth: BaseQueryFn<
 > = async (args, api, extraOptions) => {
   // Signed out: don't hit the API (and don't sign out again), so screens that
   // are still mounted can't loop through 401 -> logout -> refetch.
-  if (!(await getAccessToken())) return {error: notSignedIn};
+  if (!(await getAccessToken())) {
+    return {error: notSignedIn};
+  }
 
   let result = await rawBaseQuery(args, api, extraOptions);
-  if (result.error?.status !== 401) return result;
+  if (result.error?.status !== 401) {
+    return result;
+  }
 
   let newToken: string | null;
   try {
@@ -54,7 +60,9 @@ export const baseQueryWithReauth: BaseQueryFn<
 
   if (newToken) {
     result = await rawBaseQuery(args, api, extraOptions);
-    if (result.error?.status !== 401) return result;
+    if (result.error?.status !== 401) {
+      return result;
+    }
   }
 
   await clearTokens();
@@ -66,7 +74,9 @@ export const baseQueryWithReauth: BaseQueryFn<
 // The API's error body is `{message, code?}`.
 export function apiErrorMessage(error: unknown): string {
   const data = (error as {data?: {message?: unknown}} | undefined)?.data;
-  if (data && typeof data.message === 'string') return data.message;
+  if (data && typeof data.message === 'string') {
+    return data.message;
+  }
   const message = (error as {error?: unknown} | undefined)?.error;
   return typeof message === 'string' ? message : 'Something went wrong.';
 }
