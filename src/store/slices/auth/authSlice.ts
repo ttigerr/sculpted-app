@@ -37,14 +37,18 @@ const authSlice = createSlice({
     setToken: (state, action: PayloadAction<string | null>) => {
       state.token = action.payload;
       state.tokenStartDate = action.payload ? new Date().toISOString() : null;
-      if (action.payload) state.sessionExpired = false;
+      if (action.payload) {
+        state.sessionExpired = false;
+      }
     },
     setProfile: (state, action: PayloadAction<Partial<AuthState['user']>>) => {
       state.user = {...state.user, ...action.payload};
     },
     setSessionExpired: (state, action: PayloadAction<boolean>) => {
       state.sessionExpired = action.payload;
-      if (action.payload) state.token = null;
+      if (action.payload) {
+        state.token = null;
+      }
     },
     setAccountState: (
       state,

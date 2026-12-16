@@ -36,7 +36,9 @@ const entry = (creationDate: string, score = 5) => ({
 });
 
 beforeEach(() => {
-  for (const key of Object.keys(store)) delete store[key];
+  for (const key of Object.keys(store)) {
+    delete store[key];
+  }
   jest.clearAllMocks();
   getUserCompass.mockResolvedValue([]);
   postCompass.mockResolvedValue({});

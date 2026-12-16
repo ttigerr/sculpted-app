@@ -47,5 +47,7 @@ export async function setTokens(
   refreshToken?: string | null,
 ): Promise<void> {
   await setAccessToken(accessToken);
-  if (refreshToken) await setRefreshToken(refreshToken);
+  if (refreshToken) {
+    await setRefreshToken(refreshToken);
+  }
 }

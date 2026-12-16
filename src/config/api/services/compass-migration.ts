@@ -27,7 +27,9 @@ function parseLocalEntries(raw: string): Compass[] {
     return [];
   }
   const list: any[] = Array.isArray(json) ? json : (json as any)?.compass ?? [];
-  if (!Array.isArray(list)) return [];
+  if (!Array.isArray(list)) {
+    return [];
+  }
 
   return list.flatMap(item => {
     const date = moment(
@@ -35,8 +37,9 @@ function parseLocalEntries(raw: string): Compass[] {
       ['YYYY-MM-DD', moment.ISO_8601],
       true,
     );
-    if (!date.isValid() || !item.virtue1 || !item.virtue2 || !item.virtue3)
+    if (!date.isValid() || !item.virtue1 || !item.virtue2 || !item.virtue3) {
       return [];
+    }
     return [
       {
         creationDate: date.format('YYYY-MM-DD'),
@@ -57,7 +60,9 @@ function parseLocalEntries(raw: string): Compass[] {
 
 async function migrate(): Promise<void> {
   const raw = await AsyncStorage.getItem(LOCAL_KEY);
-  if (!raw) return;
+  if (!raw) {
+    return;
+  }
 
   const local = parseLocalEntries(raw);
   if (local.length === 0) {
