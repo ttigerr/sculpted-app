@@ -1,16 +1,15 @@
-import * as React from "react"
-import Svg, { Path } from "react-native-svg"
+import * as React from 'react';
+import Svg, {Path} from 'react-native-svg';
 import IconProps from 'src/modules/core/components/icon/types/iconTypes';
-import { RFValue } from "react-native-responsive-fontsize";
+import {RFValue} from 'react-native-responsive-fontsize';
 
-function SvgComponent({width, height, fill, strokeColor}: IconProps) {
+function SvgComponent(_props: IconProps) {
   return (
     <Svg
       width={RFValue(10)}
       height={RFValue(10)}
       viewBox="0 0 15 15"
-      fill="none"
-    >
+      fill="none">
       <Path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -24,7 +23,7 @@ function SvgComponent({width, height, fill, strokeColor}: IconProps) {
         fill="#fff"
       />
     </Svg>
-  )
+  );
 }
 
-export default SvgComponent
+export default SvgComponent;

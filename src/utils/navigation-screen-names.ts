@@ -20,4 +20,4 @@ export const navigationScreenNames = {
   todoTaskList: 'TodoTaskList',
   compassHome: 'CompassHome',
   reminderEdit: 'ReminderEdit',
-}
+};

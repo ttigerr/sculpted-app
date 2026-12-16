@@ -1,4 +1,4 @@
-import {StyleSheet, View, TouchableOpacity} from 'react-native';
+import {StyleSheet} from 'react-native';
 import React from 'react';
 import {Chip, Text} from 'src/modules/core/ui-library';
 import {ChipProps} from 'react-native-paper';

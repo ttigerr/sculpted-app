@@ -4,22 +4,19 @@ import {
   View,
   TextStyle,
   TextInput as TextInputBase,
-  TouchableOpacity,
 } from 'react-native';
 import {TextInput as PaperTextInput} from 'react-native-paper';
-import {Controller, FieldValues, Control} from 'react-hook-form';
+import {Controller, Control} from 'react-hook-form';
 import {theme} from 'src/config/theme';
 import Text from '../text';
 import Icon from 'src/modules/core/components/icon';
 import { RFValue } from 'react-native-responsive-fontsize';
 
-// Extra props are passed through to react-native-paper's TextInput.
-type PaperInputProps = Omit<
+// Remaining props are spread onto Paper's TextInput.
+type MtxInputPropsType = Omit<
   React.ComponentPropsWithoutRef<typeof PaperTextInput>,
-  'label' | 'left' | 'right' | 'disabled' | 'style' | 'mode' | 'theme'
->;
-
-type MtxInputPropsType = PaperInputProps & {
+  'label' | 'left' | 'right'
+> & {
   placeholder?: string;
   label?: string;
   name: string;
@@ -44,7 +41,7 @@ type MtxInputPropsType = PaperInputProps & {
     | 'web-search'
     | 'visible-password';
   customFunction?: Function;
-  control?: Control<any>;
+  control?: Control<any> | undefined;
   rules?: Object;
   maxLength?: number;
   autoCapitalize?: 'sentences' | 'none' | 'words' | 'characters';
@@ -68,22 +65,22 @@ const TextInput = forwardRef<TextInputBase, MtxInputPropsType>(
       label,
       name,
       type,
-      success,
-      disabled,
-      phonePrefix,
-      keyboardType,
-      customFunction,
+      success: _success,
+      disabled: _disabled,
+      phonePrefix: _phonePrefix,
+      keyboardType: _keyboardType,
+      customFunction: _customFunction,
       control,
       rules,
       maxLength,
-      testID,
-      autoFocus,
-      prevPassword,
-      isPasswordRepeat,
-      validate,
-      defaultValue,
-      hasBorderError,
-      bottomLabel,
+      testID: _testID,
+      autoFocus: _autoFocus,
+      prevPassword: _prevPassword,
+      isPasswordRepeat: _isPasswordRepeat,
+      validate: _validate,
+      defaultValue: _defaultValue,
+      hasBorderError: _hasBorderError,
+      bottomLabel: _bottomLabel,
       left,
       height,
       borderRoundness,

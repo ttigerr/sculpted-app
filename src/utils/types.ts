@@ -1,4 +1,4 @@
-import { Moment } from "moment";
+import {Moment} from 'moment';
 export type NavigationType = {
   setOptions(arg0: { headerLeft: () => any; }): unknown;
   push: Function;
@@ -12,10 +12,7 @@ export type NavigationType = {
 export type NavigationPropsType = {
   navigation: NavigationType;
   route: {
-    params?: {
-      source?: string;
-      [key: string]: any;
-    };
+    params?: any;
     key: string;
     name: string;
   };
@@ -27,12 +24,12 @@ export type Color = {
   offset: string;
   color: string;
   opacity: string;
-}
+};
 
 export type Task = {
   id: string;
   creationDate: Date | number;
-  scheduledDate?: Date | number | null;
+  scheduledDate?: Date | number;
   title: string;
   description: string;
   isCompleted: boolean;
@@ -61,7 +58,7 @@ export interface AuthState {
     name: string;
     email: string;
     gender?: 'Male' | 'Female' | 'Other' | null;
-    birthday: string | null;
+    birthday: Date | null;
     profilePictureUrl?: string;
   };
   error: boolean | object | null;

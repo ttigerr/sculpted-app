@@ -4,11 +4,7 @@ import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
 function SvgComponent({width, height, strokeColor = '#ffffff'}: IconProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 24 31"
-      fill="none">
+    <Svg width={width} height={height} viewBox="0 0 24 31" fill="none">
       <Path
         fillRule="evenodd"
         clipRule="evenodd"

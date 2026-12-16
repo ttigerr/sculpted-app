@@ -8,18 +8,22 @@ import {
   Modal,
   Pressable,
 } from 'react-native';
-import {IconButton} from 'react-native-paper';
+import {Button} from 'react-native-paper';
 import moment, {Moment} from 'moment';
 import {SCREEN_HEIGHT} from 'src/consts/constants';
 import {theme} from 'src/config/theme';
 
 type CalendarPickerProps = {
-  selectedDate?: Date | Moment | string | null;
+  selectedDate?: Moment | Date | null;
   onDateSelect: (date: Moment) => void;
   isVisible: boolean;
 };
 
-const CalendarPicker = ({selectedDate, onDateSelect, isVisible}: CalendarPickerProps) => {
+const CalendarPicker = ({
+  selectedDate,
+  onDateSelect,
+  isVisible,
+}: CalendarPickerProps) => {
   const [currentDate, setCurrentDate] = useState(
     moment(selectedDate || moment()),
   );
@@ -94,7 +98,9 @@ const CalendarPicker = ({selectedDate, onDateSelect, isVisible}: CalendarPickerP
     );
   };
 
-  if (!isVisible) return null;
+  if (!isVisible) {
+    return null;
+  }
 
   return (
     <Modal visible={isVisible} transparent>
@@ -102,13 +108,17 @@ const CalendarPicker = ({selectedDate, onDateSelect, isVisible}: CalendarPickerP
         <View style={styles.container}>
           {/* Header */}
           <View style={styles.header}>
-            <IconButton onPress={() => changeMonth('prev')} icon="chevron-left" />
+            <Button onPress={() => changeMonth('prev')} icon="chevron-left">
+              {null}
+            </Button>
             <TouchableOpacity onPress={() => setIsYearPickerVisible(true)}>
               <Text style={styles.headerText}>
                 {currentDate.format('MMMM YYYY')}
               </Text>
             </TouchableOpacity>
-            <IconButton onPress={() => changeMonth('next')} icon="chevron-right" />
+            <Button onPress={() => changeMonth('next')} icon="chevron-right">
+              {null}
+            </Button>
           </View>
 
           {/* Days of the Week */}

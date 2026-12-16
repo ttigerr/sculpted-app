@@ -1,4 +1,4 @@
-import {StyleSheet, Pressable, PressableProps} from 'react-native';
+import {Pressable, PressableProps} from 'react-native';
 import React from 'react';
 import Icon from '../icon';
 
@@ -11,5 +11,3 @@ const BackButton: React.FC<PressableProps> = props => {
 };
 
 export default BackButton;
-
-const styles = StyleSheet.create({});

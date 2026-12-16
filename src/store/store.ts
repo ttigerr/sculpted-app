@@ -1,15 +1,5 @@
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
-import {
-  persistReducer,
-  persistStore,
-  createTransform,
-  FLUSH,
-  REHYDRATE,
-  PAUSE,
-  PERSIST,
-  PURGE,
-  REGISTER,
-} from 'redux-persist';
+import {configureStore, combineReducers} from '@reduxjs/toolkit';
+import {createTransform, FLUSH, PAUSE, PERSIST, persistReducer, persistStore, PURGE, REGISTER, REHYDRATE} from 'redux-persist';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import authReducer from './slices/auth/authSlice';
 import tasksReducer from './slices/tasks/tasksSlice';
@@ -36,15 +26,9 @@ const persistConfig = {
   transforms: [authPersistTransform],
 };
 
-// Only `auth` is persisted (see whitelist above); tasks always come from the API.
-const rootReducer = combineReducers({ auth: authReducer, tasks: tasksReducer });
-// redux-persist's inferred preloadedState generic doesn't line up with
-// configureStore's stricter signature in RTK 2.x. The runtime behavior is
-// correct; casting through unknown quiets the type mismatch.
-const persistedReducer = persistReducer(
-  persistConfig,
-  rootReducer as unknown as Parameters<typeof persistReducer>[1],
-) as unknown as typeof rootReducer;
+const rootReducer = combineReducers({auth: authReducer});
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
   reducer: persistedReducer,

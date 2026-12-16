@@ -4,11 +4,7 @@ import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
 function SvgComponent({width, height, strokeColor = '#F4F4F4'}: IconProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 120 119"
-      fill="none">
+    <Svg width={width} height={height} viewBox="0 0 120 119" fill="none">
       <Rect
         x={27}
         y={49.9998}

@@ -3,14 +3,9 @@ import { RFValue } from 'react-native-responsive-fontsize';
 import Svg, {Path} from 'react-native-svg';
 import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
-function SvgComponent({width, height}: IconProps) {
+function SvgComponent(_props: IconProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 37 37"
-      fill="none"
-    >
+    <Svg width={30} height={30} viewBox="0 0 36 37" fill="none">
       <Path
         fillRule="evenodd"
         clipRule="evenodd"

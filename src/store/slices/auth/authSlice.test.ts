@@ -1,7 +1,7 @@
 import { describe, beforeEach, test, expect } from '@jest/globals';
 import authReducer from './authSlice';
-import { AuthState } from 'src/utils/types';
-import { AnyAction } from 'redux';
+import {AuthState} from 'src/utils/types';
+import {AnyAction} from 'redux';
 
 const userData = {
   id: '',
@@ -10,7 +10,7 @@ const userData = {
   gender: null,
   birthday: null,
   profilePictureUrl: '',
-}
+};
 describe('Auth Slice', () => {
   let initialState: AuthState;
 

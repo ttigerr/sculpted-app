@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { AuthState } from 'src/utils/types';
+import {createSlice, PayloadAction} from '@reduxjs/toolkit';
+import {AuthState} from 'src/utils/types';
 
 const initialUser: AuthState['user'] = {
   id: '',
@@ -59,14 +59,5 @@ const authSlice = createSlice({
   },
 });
 
-export const {
-  setUserData,
-  setToken,
-  setProfile,
-  setSessionExpired,
-  setAccountState,
-  setAuthError,
-  logout,
-} = authSlice.actions;
-
+export const {setUserData, setToken} = authSlice.actions;
 export default authSlice.reducer;

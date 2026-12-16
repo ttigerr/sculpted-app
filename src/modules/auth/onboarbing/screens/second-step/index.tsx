@@ -1,35 +1,22 @@
-import {
-  StyleSheet,
-  View,
-  FlatList,
-  ScrollView,
-  SafeAreaView,
-} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React from 'react';
+import { SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
+import DatePicker from 'react-native-date-picker';
+import { RFValue } from 'react-native-responsive-fontsize';
+import { theme } from 'src/config/theme';
+import BackButton from 'src/modules/core/components/back-button';
+import LoadingModal from 'src/modules/core/components/loading-modal';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {
+  Button,
   ProgressBar,
   Separator,
   Text,
-  Button,
 } from 'src/modules/core/ui-library';
-import {RFValue} from 'react-native-responsive-fontsize';
-import BackButton from 'src/modules/core/components/back-button';
-import {NavigationPropsType} from 'src/utils/types';
-import {theme} from 'src/config/theme';
-import DatePicker from 'react-native-date-picker';
-import LoadingModal from 'src/modules/core/components/loading-modal';
+import { NavigationPropsType } from 'src/utils/types';
 import useOnboardingSecond from './useOnboradingSecond';
 
 const SecondStep = (props: NavigationPropsType) => {
-
-  const {
-    date,
-    loading,
-    setDate,
-    goBack,
-    onSubmit
-  } = useOnboardingSecond(props)
+  const {date, loading, setDate, goBack, onSubmit} = useOnboardingSecond(props);
 
   return (
     <MainWrapper>
@@ -68,7 +55,12 @@ const SecondStep = (props: NavigationPropsType) => {
         </ScrollView>
       </SafeAreaView>
       <SafeAreaView style={styles.buttonContainer}>
-        <Button onPress={onSubmit} label="Save" height={62} buttonFontSize={24}/>
+        <Button
+          onPress={onSubmit}
+          label="Save"
+          height={62}
+          buttonFontSize={24}
+        />
       </SafeAreaView>
       <LoadingModal visible={loading} />
     </MainWrapper>
@@ -83,7 +75,7 @@ const styles = StyleSheet.create({
     marginTop: RFValue(15),
   },
   scrollView: {
-    paddingHorizontal: RFValue(16)
+    paddingHorizontal: RFValue(16),
   },
   progressBarContainer: {
     width: 167,

@@ -7,13 +7,7 @@ import {
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
-import {
-  Text,
-  TextInput,
-  Button,
-  Link,
-  Separator,
-} from 'src/modules/core/ui-library';
+import {Text, TextInput, Button, Separator} from 'src/modules/core/ui-library';
 import Icon from 'src/modules/core/components/icon';
 import {RFValue} from 'react-native-responsive-fontsize';
 import useEmailVerification from './useEmailVerification';
@@ -26,25 +20,8 @@ import { toastConfig } from 'src/modules/core/ui-library/components/toast';
 import LoadingModal from 'src/modules/core/components/loading-modal';
 
 const EmailVerification = (props: NavigationPropsType) => {
-  const {
-    onSubmit,
-    control,
-    errors,
-    isValid,
-    emailRules,
-    goBack,
-    scrollViewRef,
-    isLoading,
-  } = useEmailVerification(props);
-
-  const [source, setSource] = useState(''); // default fallback
-
-  useEffect(() => {
-    if (props.route.params?.source) {
-      setSource(props.route.params.source);
-    }
-  }, [props.route.params?.source]);
-
+  const {onSubmit, control, emailRules, goBack, scrollViewRef} =
+    useEmailVerification(props);
   return (
     <MainWrapper>
       <SafeAreaView style={styles.container}>

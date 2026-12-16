@@ -1,9 +1,9 @@
-import { StyleSheet } from "react-native";
+import {StyleSheet} from 'react-native';
 import {theme} from '../../../../config/theme';
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: theme.colors.background
+    backgroundColor: theme.colors.background,
   },
   topGradient: {
     width: 800,
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-  }
-})
+  },
+});
 
-export default styles
+export default styles;

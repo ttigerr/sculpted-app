@@ -2,13 +2,9 @@ import * as React from 'react';
 import Svg, {Path} from 'react-native-svg';
 import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
-function SvgComponent({width, height, strokeColor}: IconProps) {
+function SvgComponent({width, height}: IconProps) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 60 60"
-      fill="none">
+    <Svg width={width} height={height} viewBox="0 0 60 60" fill="none">
       <Path
         d="M19 26v18M31 17v27M43 35v9"
         stroke="#bbbcbd"

@@ -2,7 +2,6 @@ import * as React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import Dashboard from 'src/modules/homepage/dashboard';
-import Journal from 'src/modules/homepage/journal';
 
 const Stack = createNativeStackNavigator();
 
