@@ -52,9 +52,9 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
         }),
       );
       if (isNewUser) {
-        navigation.navigate(navigationScreenNames.onboardingFirstStep, {
+        navigation.navigate({
+          name: navigationScreenNames.onboardingFirstStep,
           params: {source: 'auth'},
-          key: `auth-${Date.now()}`,
         });
       } else {
         navigation.navigate(navigationScreenNames.bottomNavigation, {
