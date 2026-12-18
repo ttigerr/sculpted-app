@@ -18,12 +18,15 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import {PanGestureHandler, PanGestureHandlerGestureEvent} from 'react-native-gesture-handler';
+import {
+  PanGestureHandler,
+  PanGestureHandlerGestureEvent,
+} from 'react-native-gesture-handler';
 import {SCREEN_WIDTH} from 'src/consts/constants';
 import {RFValue} from 'react-native-responsive-fontsize';
 import Icon from 'src/modules/core/components/icon';
-import { useRoute } from '@react-navigation/native';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {useRoute} from '@react-navigation/native';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 
 const SWIPE_THRESHOLD = SCREEN_WIDTH * 0.3;
 const MAX_SWIPE_DISTANCE = -SCREEN_WIDTH * 0.5;
@@ -53,7 +56,6 @@ const TaskItem: React.FC<
     isSelectedAll?: boolean;
   }
 > = ({
-  id,
   title,
   description,
   isCompleted,
@@ -107,9 +109,12 @@ const TaskItem: React.FC<
   };
 
   // to handle number of lines in text's scescription
-  const onTextLayout = useCallback((event: NativeSyntheticEvent<TextLayoutEventData>) => {
-    setNumberOfLines(event.nativeEvent.lines.length);
-  }, []);
+  const onTextLayout = useCallback(
+    (event: NativeSyntheticEvent<TextLayoutEventData>) => {
+      setNumberOfLines(event.nativeEvent.lines.length);
+    },
+    [],
+  );
 
   return (
     <>
@@ -118,7 +123,7 @@ const TaskItem: React.FC<
           <TextInput
             style={styles.taskTitle}
             placeholder="Add a title"
-            placeholderTextColor={"#7C7C7C"}
+            placeholderTextColor={'#7C7C7C'}
             value={title}
             maxLength={40}
             onChangeText={text =>
@@ -142,7 +147,6 @@ const TaskItem: React.FC<
               )
             }
             ref={input => (inputs.current[1] = input)}
-            
             autoFocus
           />
         </View>
@@ -156,9 +160,10 @@ const TaskItem: React.FC<
             enabled={!isSelectedAll}
             onGestureEvent={handleGestureEvent}
             onEnded={handleGestureEnd}>
-              
-            <Animated.View style={[styles.taskContainer, animatedTranslateStyle]}>
-              <View style={{ flexDirection: 'row-reverse', alignItems: 'center' }}>
+            <Animated.View
+              style={[styles.taskContainer, animatedTranslateStyle]}>
+              <View
+                style={{flexDirection: 'row-reverse', alignItems: 'center'}}>
                 {/* Dot component on the right */}
                 <TouchableWithoutFeedback
                   onPress={event => {
@@ -188,7 +193,7 @@ const TaskItem: React.FC<
                 </TouchableWithoutFeedback>
 
                 {/* Text content on the left; tap to edit */}
-                <View style={{ flex: 1 }}>
+                <View style={{flex: 1}}>
                   <Pressable onPress={onPress} disabled={isSelectedAll}>
                     <Text style={styles.taskTitle}>{title}</Text>
                     {description ? (
@@ -196,15 +201,15 @@ const TaskItem: React.FC<
                         style={styles.descriptionInput}
                         numberOfLines={isDescriptionExpanded ? undefined : 2}
                         ellipsizeMode="tail"
-                        onTextLayout={onTextLayout}
-                      >
+                        onTextLayout={onTextLayout}>
                         {description}
                       </Text>
                     ) : null}
                   </Pressable>
                   {/* Wrap a description when hit more than 2 lines  */}
                   {description && numberOfLines >= 2 ? (
-                    <Pressable onPress={() => setIsDescriptionExpanded(prev => !prev)}>
+                    <Pressable
+                      onPress={() => setIsDescriptionExpanded(prev => !prev)}>
                       <Text style={[styles.descriptionInput, {opacity: 0.6}]}>
                         {isDescriptionExpanded ? '...Show less' : '... more'}
                       </Text>
@@ -238,7 +243,8 @@ const TaskList: React.FC<TaskListProps> = ({
   const route = useRoute();
   // The draft is either an existing task being edited (shown in its place)
   // or a new task (shown at the end).
-  const isEditingExisting = !!newTask && taskList.some(task => task.id === newTask.id);
+  const isEditingExisting =
+    !!newTask && taskList.some(task => task.id === newTask.id);
 
   const renderDraft = (draft: Task) => (
     <TaskItem
@@ -259,47 +265,52 @@ const TaskList: React.FC<TaskListProps> = ({
       {route.name !== navigationScreenNames.journal && (
         <View style={styles.headerContainer}>
           <Text variant="paragraph" style={styles.header}>
-            {route.name == navigationScreenNames.todoIncomplete ? "Tasks" : "Lists"}
+            {route.name == navigationScreenNames.todoIncomplete
+              ? 'Tasks'
+              : 'Lists'}
           </Text>
-          {!isSelectedAll && route.name !== navigationScreenNames.todoIncomplete &&(
-            <DropdownMenu
-              isSelectedAll={isSelectedAll}
-              isShowingCompleted={isShowingCompleted}
-              onShowCompletedPressed={onShowCompletedPressed}
-              onSelectAllPressed={onSelectAllPressed}
-            />
-          )}
+          {!isSelectedAll &&
+            route.name !== navigationScreenNames.todoIncomplete && (
+              <DropdownMenu
+                isSelectedAll={isSelectedAll}
+                isShowingCompleted={isShowingCompleted}
+                onShowCompletedPressed={onShowCompletedPressed}
+                onSelectAllPressed={onSelectAllPressed}
+              />
+            )}
         </View>
       )}
       <ScrollView>
-        {taskList.map(task => isEditingExisting && task.id === newTask!.id ? (
-          <View key={task.id} style={styles.taskCardContainer}>
-            {renderDraft(newTask!)}
-          </View>
-        ) : (
-          <TaskItem
-            creationDate={task.creationDate}
-            id={task.id}
-            key={task.id}
-            title={task.title}
-            description={task.description}
-            isCompleted={task.isCompleted}
-            onPress={() => onTaskPress(task)}
-            onToggleComplete={() => handleToggleComplete(task.id)}
-            setNewTask={setNewTask}
-            onTaskDelete={() => onTaskDelete(task.id)}
-            isSelected={task.isSelected}
-            isSelectedAll={isSelectedAll}
-            handleToggleSelectItem={() =>
-              handleToggleSelectItem(task.id, task.isSelected)
-            }
-          />
-        ))}
+        {taskList.map(task =>
+          isEditingExisting && task.id === newTask!.id ? (
+            <View key={task.id} style={styles.taskCardContainer}>
+              {renderDraft(newTask!)}
+            </View>
+          ) : (
+            <TaskItem
+              creationDate={task.creationDate}
+              id={task.id}
+              key={task.id}
+              title={task.title}
+              description={task.description}
+              isCompleted={task.isCompleted}
+              onPress={() => onTaskPress(task)}
+              onToggleComplete={() => handleToggleComplete(task.id)}
+              setNewTask={setNewTask}
+              onTaskDelete={() => onTaskDelete(task.id)}
+              isSelected={task.isSelected}
+              isSelectedAll={isSelectedAll}
+              handleToggleSelectItem={() =>
+                handleToggleSelectItem(task.id, task.isSelected)
+              }
+            />
+          ),
+        )}
         {children}
         {newTask && !isEditingExisting && (
           <>
             {renderDraft(newTask)}
-            <Separator height={RFValue(15)}/>
+            <Separator height={RFValue(15)} />
           </>
         )}
       </ScrollView>
@@ -315,7 +326,7 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontSize: 16,
     fontWeight: '500',
-    opacity: 0.4
+    opacity: 0.4,
   },
   taskContainer: {
     backgroundColor: theme.colors.dashboardCardBackground,
@@ -337,14 +348,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 4,
-    flexShrink: 1, 
-    flexWrap: 'wrap', 
+    flexShrink: 1,
+    flexWrap: 'wrap',
   },
   taskDescription: {
     color: '#888',
     fontSize: 14,
-    flexShrink: 1,  
-    flexWrap: 'wrap', 
+    flexShrink: 1,
+    flexWrap: 'wrap',
   },
   statusCircle: {
     width: 20,
@@ -361,7 +372,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: RFValue(15)
+    marginBottom: RFValue(15),
   },
   titleInput: {
     color: theme.colors.textInputColor,

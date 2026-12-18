@@ -1,11 +1,10 @@
-import React, {useState} from 'react';
-import {View, StyleSheet, TouchableOpacity} from 'react-native';
+import React from 'react';
+import {View, StyleSheet} from 'react-native';
 import {Separator, Text} from 'src/modules/core/ui-library';
 import {RFValue} from 'react-native-responsive-fontsize';
 import CounterButton from './counter-button';
 import AddNotesButton from './notes-text-input';
-import { theme } from 'src/config/theme';
-import useCompass from '../home/useCompass';
+import {theme} from 'src/config/theme';
 
 // Props declaration
 type CompassItemProps = {
@@ -17,10 +16,10 @@ type CompassItemProps = {
   setNote: (val: string) => void;
 };
 
-const CompassItem: React.FC<CompassItemProps> = ({ 
-  name, 
-  value = 0, 
-  setValue, 
+const CompassItem: React.FC<CompassItemProps> = ({
+  name,
+  value = 0,
+  setValue,
   isDisable,
   note,
   setNote,
@@ -32,10 +31,16 @@ const CompassItem: React.FC<CompassItemProps> = ({
           <Text variant="body" style={styles.title}>
             {name}
           </Text>
-          <CounterButton value={value ?? 0} setValue={setValue} minValue={0} maxValue={10} disable={isDisable}/>
+          <CounterButton
+            value={value ?? 0}
+            setValue={setValue}
+            minValue={0}
+            maxValue={10}
+            disable={isDisable}
+          />
         </View>
         <Separator height={RFValue(13)} />
-        <AddNotesButton note={note ?? ""} setNote={setNote}/>
+        <AddNotesButton note={note ?? ''} setNote={setNote} />
       </View>
       <Separator height={RFValue(15)} />
     </>

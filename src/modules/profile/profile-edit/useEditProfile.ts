@@ -1,22 +1,14 @@
 import React, {useState} from 'react';
-import { NavigationPropsType } from 'src/utils/types';
-import { useForm, FieldValues } from 'react-hook-form';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {NavigationPropsType} from 'src/utils/types';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import moment from 'moment';
-import useProfileMain from '../profile-main/useProfileMain';
-
-type EditProfileFormData = {
-  email: string;
-  password: string;
-  confirmPassword: string;
-}
 
 const useEditProfile = (navigationProps: NavigationPropsType) => {
-  const { navigation } = navigationProps;
+  const {navigation} = navigationProps;
   const [date, setDate] = React.useState(moment());
   const [open, setOpen] = React.useState(false);
-  const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState<boolean>(false);
-  const [loading, setIsLoading] = useState<boolean>(false);
+  const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
+    useState<boolean>(false);
   const [bdDate, setBdDate] = useState(new Date());
 
   const onCancelButtonPressed = () => {
@@ -36,20 +28,22 @@ const useEditProfile = (navigationProps: NavigationPropsType) => {
   );
 
   const onRemindersPress = () => {
-    navigation.navigate(navigationScreenNames.reminderEdit, {from: navigationScreenNames.profileNavigation})
-  }
+    navigation.navigate(navigationScreenNames.reminderEdit, {
+      from: navigationScreenNames.profileNavigation,
+    });
+  };
 
   const onConfirmationModalClose = () => {
-    setIsConfirmationModalVisible(false)
-  }
+    setIsConfirmationModalVisible(false);
+  };
 
   const onConfirmDateSelector = () => {
-    setOpen(false)
-  }
+    setOpen(false);
+  };
 
   const onGoBack = () => {
-    setIsConfirmationModalVisible(true)
-  }
+    setIsConfirmationModalVisible(true);
+  };
 
   return {
     date,
@@ -66,7 +60,7 @@ const useEditProfile = (navigationProps: NavigationPropsType) => {
     bdDate,
     setBdDate,
     onConfirmDateSelector,
-  }
-}
+  };
+};
 
 export default useEditProfile;

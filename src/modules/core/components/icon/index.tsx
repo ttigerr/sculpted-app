@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import {View} from 'react-native';
 import Email from 'assets/icons/ic-email.tsx';
@@ -183,15 +184,15 @@ const Icon = ({
     case 'trash':
       return <Trash {...localProps} />;
     case 'compassWidget':
-      return <CompassWidget {...localProps} />
+      return <CompassWidget {...localProps} />;
     case 'apple':
-      return <Apple {...localProps} />
+      return <Apple {...localProps} />;
     case 'google':
-      return <Google {...localProps} />
+      return <Google {...localProps} />;
     case 'threeDots':
-      return <ThreeDots {...localProps} />
+      return <ThreeDots {...localProps} />;
     case 'toDoWidget':
-      return <ToDoWidget {...localProps} />
+      return <ToDoWidget {...localProps} />;
     default:
       return <View />;
   }

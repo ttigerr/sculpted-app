@@ -5,7 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {Text, TextInput, Button, Separator} from 'src/modules/core/ui-library';
 import Icon from 'src/modules/core/components/icon';
@@ -14,14 +14,23 @@ import useEmailVerification from './useEmailVerification';
 import {NavigationPropsType} from 'src/utils/types';
 import {theme} from 'src/config/theme';
 import BackButton from 'src/modules/core/components/back-button';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
-import { toastConfig } from 'src/modules/core/ui-library/components/toast';
+import {toastConfig} from 'src/modules/core/ui-library/components/toast';
 import LoadingModal from 'src/modules/core/components/loading-modal';
 
 const EmailVerification = (props: NavigationPropsType) => {
-  const {onSubmit, control, emailRules, goBack, scrollViewRef} =
+  const {onSubmit, control, emailRules, goBack, scrollViewRef, isLoading} =
     useEmailVerification(props);
+
+  const [source, setSource] = useState(''); // default fallback
+
+  useEffect(() => {
+    if (props.route.params?.source) {
+      setSource(props.route.params.source);
+    }
+  }, [props.route.params?.source]);
+
   return (
     <MainWrapper>
       <SafeAreaView style={styles.container}>
@@ -31,14 +40,16 @@ const EmailVerification = (props: NavigationPropsType) => {
           <ScrollView style={styles.scrollView} ref={scrollViewRef}>
             <View style={styles.contentContainer}>
               <View style={styles.navigationBarContainer}>
-                { source === "auth" && (
-                  <BackButton onPress={goBack} /> // Return button will appear when 
+                {source === 'auth' && (
+                  <BackButton onPress={goBack} /> // Return button will appear when
                 )}
               </View>
               <Separator height={RFValue(34)} />
               <Icon name="filled-lock" size="xxlarge" />
               <Separator height={RFValue(36)} />
-              <Text variant="h2" style={styles.passwordText}>{'Forgot Password?'}</Text>
+              <Text variant="h2" style={styles.passwordText}>
+                {'Forgot Password?'}
+              </Text>
               <Separator height={RFValue(36)} />
               <Text variant="body" style={styles.body}>
                 {
@@ -58,7 +69,12 @@ const EmailVerification = (props: NavigationPropsType) => {
               height={62}
             />
             <Separator height={RFValue(20)} />
-            <Button onPress={onSubmit} label="Send OTP" height={62} buttonFontSize={24}/>
+            <Button
+              onPress={onSubmit}
+              label="Send OTP"
+              height={62}
+              buttonFontSize={24}
+            />
             <Separator height={RFValue(32)} />
           </ScrollView>
         </KeyboardAvoidingView>
@@ -72,10 +88,10 @@ const EmailVerification = (props: NavigationPropsType) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop: RFValue(20)
+    marginTop: RFValue(20),
   },
   scrollView: {
-    paddingHorizontal: RFValue(16)
+    paddingHorizontal: RFValue(16),
   },
   navigationBarContainer: {
     flexDirection: 'row',
@@ -88,12 +104,12 @@ const styles = StyleSheet.create({
   passwordText: {
     fontSize: RFValue(24),
     fontWeight: '400',
-    letterSpacing: 0.24
+    letterSpacing: 0.24,
   },
   body: {
     textAlign: 'center',
     fontSize: 16,
-    letterSpacing: 0.32
+    letterSpacing: 0.32,
   },
   bottomLink: {
     alignSelf: 'center',

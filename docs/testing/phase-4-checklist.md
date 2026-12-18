@@ -3,8 +3,8 @@
 Tick each box as you go. If something doesn't match **Expected**, note the
 test number, the device (iOS / Android), and what you saw instead.
 
-Login is currently a **test login** (no Azure). Everyone who logs in is the
-same test user, so run these tests one person at a time.
+Login is **Google sign-in through Neon Auth**. Each tester signs in with
+their own Google account and gets their own data.
 
 ---
 
@@ -16,10 +16,11 @@ same test user, so run these tests one person at a time.
 - [ ] **API running.** In `sculpted-api`: `npm run dev`. Opening
       http://localhost:3000/api/health in a browser shows `{"status":"ok"}`.
       Keep this terminal visible: every request the app makes appears there.
-- [ ] **`DEV_AUTH_BYPASS=true`** is in `sculpted-api/.env.local`.
-- [ ] **App `.env`** has the right `BACKEND_BASE_URL`:
-  - iOS simulator: `http://localhost:3000/api`
-  - Android emulator: `http://10.0.2.2:3000/api`
+- [ ] **Neon Auth with Google** is configured in `sculpted-api/.env.local`
+      (see the sculpted-api README).
+- [ ] **App `.env`** has the right `API_URL` (no `/api` at the end):
+  - iOS simulator: `http://localhost:3000`
+  - Android emulator: `http://10.0.2.2:3000`
 - [ ] **App running.** In `sculpted-app`: `yarn start --reset-cache`, then
       `yarn ios` or `yarn android` in a second terminal.
 
@@ -28,8 +29,8 @@ console → project *Sculpted App* → branch **dev-schema** → SQL Editor:
 
 ```sql
 select u.id, c.entry_date, c.virtue1, c.virtue1_score, c.overall_score
-from users u left join compass_entries c on c.user_id = u.id
-where u.b2c_sub = 'dev-user'
+from neon_auth."user" u left join compass_entries c on c.user_id = u.id
+where u.email = 'you@gmail.com'
 order by c.entry_date;
 ```
 
@@ -39,7 +40,7 @@ order by c.entry_date;
 
 | # | Do this | Expected | iOS | Android |
 |---|---|---|---|---|
-| 1.1 | Tap **Log in** | Goes straight to the dashboard, no Azure page | [ ] | [ ] |
+| 1.1 | Tap **Log in**, pick your Google account | Browser closes and the app opens the dashboard (onboarding for a new account) | [ ] | [ ] |
 | 1.2 | Watch the API terminal | `GET /api/compass ... 200` appears (not 401) | [ ] | [ ] |
 | 1.3 | Close the app fully and reopen | Still logged in | [ ] | [ ] |
 
@@ -55,7 +56,7 @@ account** first.
 | 2.3 | Pick 3, tap continue | Goes to the reminder step. API terminal: `POST /api/compass 200` | [ ] | [ ] |
 | 2.4 | Tap continue **twice quickly** in 2.3 (retest on a fresh account) | Only **one** `POST /api/compass` | [ ] | [ ] |
 | 2.5 | Finish onboarding | Dashboard shows the 3 virtues you picked, scores 0 | [ ] | [ ] |
-| 2.6 | Go through onboarding again the same day | "You have already selected 3 virtues for today." Scores are **not** reset | [ ] | [ ] |
+| 2.6 | Go through onboarding again the same day (pick any 3 virtues, tap continue) | Goes to the reminder step. No second `POST /api/compass`; original scores are **not** reset | [ ] | [ ] |
 | 2.7 | 🗄️ Run the SQL above | One row for today with your 3 virtues | [ ] | [ ] |
 
 ## 3. Compass scoring
@@ -142,8 +143,8 @@ install the new build **over it**. Don't uninstall, which would wipe the old dat
 
 ## Known issues (don't report these)
 
-- **Login is fake.** Real Azure sign-in, sign-up, password reset and token
-  refresh can't be tested until Azure is set up.
+- **Password reset screens are placeholders.** Accounts sign in with
+  Google, so there is no password to reset.
 - **"Deactivate Account" does nothing.** Waiting on a product decision.
 - **Session expiry stays on the current screen.** If the server rejects the
   login, data is cleared but the app doesn't jump to the login screen.

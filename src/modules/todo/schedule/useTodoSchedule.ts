@@ -1,10 +1,10 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
-import { NavigationPropsType, Task } from 'src/utils/types';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {NavigationPropsType, Task} from 'src/utils/types';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import moment from 'moment';
-import { Keyboard } from 'react-native';
-import { useRoute } from '@react-navigation/native';
-import useTasks, { taskDay } from '../hooks/useTasks';
+import {Keyboard} from 'react-native';
+import {useRoute} from '@react-navigation/native';
+import useTasks, {taskDay} from '../hooks/useTasks';
 import useTaskListState from '../hooks/useTaskListState';
 
 export type TaskListProps = {
@@ -12,11 +12,12 @@ export type TaskListProps = {
 };
 
 const useScheduledTaskList = (props: NavigationPropsType) => {
-  const { tasks, isLoading } = useTasks();
+  const {tasks, isLoading} = useTasks();
   const route = useRoute();
   const isJournalRoute = route.name === navigationScreenNames.journal;
   const scrollViewRef = useRef<any>(null);
-  const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState<boolean>(false);
+  const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
+    useState<boolean>(false);
 
   // Upcoming: today to 7 days ahead. The Journal shows tomorrow only.
   const upcomingTasks = useMemo(() => {
@@ -26,22 +27,34 @@ const useScheduledTaskList = (props: NavigationPropsType) => {
     }
     const startDate = moment().startOf('day');
     const endDate = moment().add(7, 'days').endOf('day');
-    return tasks.filter(task => taskDay(task).isBetween(startDate, endDate, 'day', '[]'));
+    return tasks.filter(task =>
+      taskDay(task).isBetween(startDate, endDate, 'day', '[]'),
+    );
   }, [tasks, isJournalRoute]);
 
   const list = useTaskListState(upcomingTasks, {
     initialDay: isJournalRoute ? null : moment().startOf('day'),
     // New tasks added from "tomorrow" in the Journal belong to tomorrow.
-    defaultNewTaskDay: () => (isJournalRoute ? moment().add(1, 'days') : moment()),
+    defaultNewTaskDay: () =>
+      isJournalRoute ? moment().add(1, 'days') : moment(),
   });
 
-  const completedTaskList = useMemo(() => tasks.filter(task => task.isCompleted), [tasks]);
-  const inCompletedTaskList = useMemo(() => tasks.filter(task => !task.isCompleted), [tasks]);
+  const completedTaskList = useMemo(
+    () => tasks.filter(task => task.isCompleted),
+    [tasks],
+  );
+  const inCompletedTaskList = useMemo(
+    () => tasks.filter(task => !task.isCompleted),
+    [tasks],
+  );
 
   useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
-      scrollViewRef.current?.scrollToEnd({ animated: true });
-    });
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        scrollViewRef.current?.scrollToEnd({animated: true});
+      },
+    );
 
     return () => {
       keyboardDidShowListener.remove();
@@ -53,18 +66,18 @@ const useScheduledTaskList = (props: NavigationPropsType) => {
     // Only not to directly jump on add task in Journal screen
     if (!isJournalRoute) {
       setTimeout(() => {
-        scrollViewRef.current?.scrollToEnd({ animated: true });
+        scrollViewRef.current?.scrollToEnd({animated: true});
       }, 300);
     }
   };
 
   const onDeleteSelectedTaskPressed = () => {
-    setIsConfirmationModalVisible(true)
-  }
+    setIsConfirmationModalVisible(true);
+  };
 
   const onConfirmationModalClose = () => {
-    setIsConfirmationModalVisible(false)
-  }
+    setIsConfirmationModalVisible(false);
+  };
 
   // Handles remove all items
   const removeSelectedTasks = () => {
@@ -72,7 +85,7 @@ const useScheduledTaskList = (props: NavigationPropsType) => {
     list.removeSelectedTasks();
   };
 
-  const { navigation } = props
+  const {navigation} = props;
 
   const goBack = () => navigation.goBack();
   return {
@@ -105,7 +118,7 @@ const useScheduledTaskList = (props: NavigationPropsType) => {
     filteredTasks: list.filteredTasks,
     handleDateFilter: list.handleDateFilter,
     selectedDate: list.selectedDay?.toDate() ?? null,
-  }
-}
+  };
+};
 
-export default useScheduledTaskList
+export default useScheduledTaskList;

@@ -1,10 +1,10 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
-import { NavigationPropsType, Task } from 'src/utils/types';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {NavigationPropsType, Task} from 'src/utils/types';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import moment from 'moment';
-import { Keyboard } from 'react-native';
-import { useRoute } from '@react-navigation/native';
-import useTasks, { completedFirst, taskDay } from '../hooks/useTasks';
+import {Keyboard} from 'react-native';
+import {useRoute} from '@react-navigation/native';
+import useTasks, {completedFirst, taskDay} from '../hooks/useTasks';
 import useTaskListState from '../hooks/useTaskListState';
 
 export type TaskListProps = {
@@ -12,16 +12,19 @@ export type TaskListProps = {
 };
 
 const useTaskList = (props: NavigationPropsType) => {
-  const { tasks, isLoading } = useTasks();
+  const {tasks, isLoading} = useTasks();
   const route = useRoute();
   const scrollViewRef = useRef<any>(null);
-  const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState<boolean>(false);
+  const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
+    useState<boolean>(false);
 
   // Today and the past 7 days
   const recentTasks = useMemo(() => {
     const startDate = moment().subtract(7, 'days').startOf('day');
     const endDate = moment().endOf('day');
-    return tasks.filter(task => taskDay(task).isBetween(startDate, endDate, 'day', '[]'));
+    return tasks.filter(task =>
+      taskDay(task).isBetween(startDate, endDate, 'day', '[]'),
+    );
   }, [tasks]);
 
   const list = useTaskListState(recentTasks, {
@@ -31,7 +34,10 @@ const useTaskList = (props: NavigationPropsType) => {
 
   // Today's tasks only (dashboard, to-do home, journal)
   const todayTaskList = useMemo(
-    () => tasks.filter(task => taskDay(task).isSame(moment(), 'day')).sort(completedFirst),
+    () =>
+      tasks
+        .filter(task => taskDay(task).isSame(moment(), 'day'))
+        .sort(completedFirst),
     [tasks],
   );
   const completedTodayTaskList = useMemo(
@@ -43,34 +49,39 @@ const useTaskList = (props: NavigationPropsType) => {
     [recentTasks],
   );
 
-  const hasTodayTask = list.filteredTasks.some(task => taskDay(task).isSame(moment(), 'day'));
+  const hasTodayTask = list.filteredTasks.some(task =>
+    taskDay(task).isSame(moment(), 'day'),
+  );
 
   const handleAddTask = () => {
     list.handleAddTask();
     // Only not to directly jump on add task in Journal screen
     if (route.name !== navigationScreenNames.journal) {
       setTimeout(() => {
-        scrollViewRef.current?.scrollToEnd({ animated: true });
+        scrollViewRef.current?.scrollToEnd({animated: true});
       }, 300);
     }
   };
 
   useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
-      // scrollViewRef.current?.scrollToEnd({ animated: true });
-    });
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        // scrollViewRef.current?.scrollToEnd({ animated: true });
+      },
+    );
     return () => {
       keyboardDidShowListener.remove();
     };
   }, []);
 
   const onDeleteSelectedTaskPressed = () => {
-    setIsConfirmationModalVisible(true)
-  }
+    setIsConfirmationModalVisible(true);
+  };
 
   const onConfirmationModalClose = () => {
-    setIsConfirmationModalVisible(false)
-  }
+    setIsConfirmationModalVisible(false);
+  };
 
   // Handles remove all items
   const removeSelectedTasks = () => {
@@ -78,7 +89,7 @@ const useTaskList = (props: NavigationPropsType) => {
     list.removeSelectedTasks();
   };
 
-  const { navigation } = props
+  const {navigation} = props;
 
   const goBack = () => navigation.goBack();
   return {
@@ -112,7 +123,7 @@ const useTaskList = (props: NavigationPropsType) => {
     todayTaskList,
     completedTodayTaskList,
     hasTodayTask,
-  }
-}
+  };
+};
 
-export default useTaskList
+export default useTaskList;

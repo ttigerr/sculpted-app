@@ -7,18 +7,18 @@ import BackButton from 'src/modules/core/components/back-button';
 import Icon from 'src/modules/core/components/icon';
 import useNewPassword from './useNewPassword';
 import {NavigationPropsType} from 'src/utils/types';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import LoadingModal from 'src/modules/core/components/loading-modal';
 
 const NewPassword = (props: NavigationPropsType) => {
   const {
-    goBack, 
-    control, 
-    passwordRules, 
-    confirmPasswordRules, 
+    goBack,
+    control,
+    passwordRules,
+    confirmPasswordRules,
     onSubmit,
     isLoading,
-    isDisable
+    isDisable,
   } = useNewPassword(props);
   return (
     <MainWrapper>
@@ -31,7 +31,9 @@ const NewPassword = (props: NavigationPropsType) => {
             <Separator height={RFValue(44)} />
             <Icon name="open-lock" size="xxlarge" />
             <Separator height={RFValue(30)} />
-            <Text variant="h2" style={styles.passwordText}>{'Create new password'}</Text>
+            <Text variant="h2" style={styles.passwordText}>
+              {'Create new password'}
+            </Text>
             <Separator height={RFValue(30)} />
             <Text variant="body" style={styles.body}>
               {
@@ -64,10 +66,10 @@ const NewPassword = (props: NavigationPropsType) => {
             height={62}
           />
           <Separator height={RFValue(20)} />
-          <Button 
-            onPress={onSubmit} 
-            label="Reset Password" 
-            height={62} 
+          <Button
+            onPress={onSubmit}
+            label="Reset Password"
+            height={62}
             buttonFontSize={24}
             disabled={isDisable}
           />
@@ -85,7 +87,7 @@ const styles = StyleSheet.create({
     marginTop: RFValue(20),
   },
   scrollView: {
-    paddingHorizontal: RFValue(16)
+    paddingHorizontal: RFValue(16),
   },
   contentContainer: {
     alignItems: 'center',
@@ -103,7 +105,7 @@ const styles = StyleSheet.create({
   passwordText: {
     fontSize: RFValue(24),
     fontWeight: '400',
-    letterSpacing: 0.24
+    letterSpacing: 0.24,
   },
 });
 

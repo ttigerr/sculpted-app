@@ -1,9 +1,15 @@
 import React from 'react';
-import {View, TouchableOpacity, StyleSheet, StyleProp, ViewStyle} from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 import {theme} from 'src/config/theme';
 import Icon from '../icon';
-import { useRoute } from '@react-navigation/native';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {useRoute} from '@react-navigation/native';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 
 type FloatingButtonProps = {
   onPress: () => void;
@@ -17,16 +23,17 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({
   onPress,
   iconName = 'plusRound',
   width,
-  height,  
+  height,
   style,
 }) => {
   const route = useRoute();
   const screenName = navigationScreenNames;
   return (
-    <View style={{
-      alignItems: route.name == screenName.journal? 'flex-start' : "center",
-      justifyContent: 'center',
-    }}>
+    <View
+      style={{
+        alignItems: route.name == screenName.journal ? 'flex-start' : 'center',
+        justifyContent: 'center',
+      }}>
       <TouchableOpacity style={[styles.button, style]} onPress={onPress}>
         <Icon
           name={iconName}

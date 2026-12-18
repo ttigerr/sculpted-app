@@ -14,7 +14,7 @@ import {NavigationPropsType} from 'src/utils/types';
 import useSignUp from './useSignUp';
 import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 const SignUp = (props: NavigationPropsType) => {
   const {
@@ -33,7 +33,9 @@ const SignUp = (props: NavigationPropsType) => {
     <MainWrapper>
       <SafeAreaView style={styles.container}>
         <ScrollView style={styles.scrollView}>
-          <Text variant="h1" style={{fontSize: 36, lineHeight: 53}}>{'Unleash Your Full Potential!!'}</Text>
+          <Text variant="h1" style={{fontSize: 36, lineHeight: 53}}>
+            {'Unleash Your Full Potential!!'}
+          </Text>
           <Separator height={RFValue(20)} />
           <TextInput
             control={control}
@@ -85,15 +87,13 @@ const SignUp = (props: NavigationPropsType) => {
           <Separator height={RFValue(20)} />
 
           <View style={{flexDirection: 'row', alignItems: 'flex-start'}}>
-            <CheckBox checked={checked} onPress={() => setChecked(!checked)}/>
+            <CheckBox checked={checked} onPress={() => setChecked(!checked)} />
             <Text
               variant="caption"
               style={{
                 flex: 1,
                 fontSize: 12,
-                
-              }}
-            >
+              }}>
               {'By signing up, you agree to our '}
               <Link
                 label="Terms of Service"
@@ -109,16 +109,16 @@ const SignUp = (props: NavigationPropsType) => {
             </Text>
           </View>
           <Separator height={RFValue(20)} />
-          <Button 
-            onPress={onSubmit} 
-            label="Sign up" 
-            height={62} 
+          <Button
+            onPress={onSubmit}
+            label="Sign up"
+            height={62}
             buttonFontSize={24}
           />
           <Separator height={RFValue(20)} />
           <Text variant="paragraph" style={styles.bottomLink}>
             {'Already have an account? '}
-            <Link label="Log in" onPress={goToLogin} style={{fontSize: 16}}/>
+            <Link label="Log in" onPress={goToLogin} style={{fontSize: 16}} />
           </Text>
           <Separator height={RFValue(42)} />
         </ScrollView>
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     marginTop: RFValue(20),
   },
   scrollView: {
-    paddingHorizontal: RFValue(16)
+    paddingHorizontal: RFValue(16),
   },
   bottomLink: {
     fontSize: 16,

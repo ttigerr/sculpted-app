@@ -39,7 +39,11 @@ const GenderSelector: React.FC<GenderSelectorProps> = ({
             {selected === option ? (
               <LinearGradient
                 colors={theme.gradientColors.button}
-                style={[styles.option, styles.gradientBackground, { justifyContent: 'center', alignItems: 'center' }]}
+                style={[
+                  styles.option,
+                  styles.gradientBackground,
+                  {justifyContent: 'center', alignItems: 'center'},
+                ]}
                 start={{x: 0, y: 0}}
                 end={{x: 1, y: 0}}>
                 <Text variant="paragraph1" style={styles.optionText}>
@@ -77,7 +81,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: RFValue(4),
     borderWidth: 1,
     borderColor: theme.colors.textInputBorderColor,
-    
   },
   option: {
     height: 38,
@@ -91,7 +94,7 @@ const styles = StyleSheet.create({
   },
   optionText: {
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: '500',
   },
   gradientBackground: {
     width: '100%',

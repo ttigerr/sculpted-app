@@ -10,15 +10,12 @@ import {secondaryGradientColorList} from 'src/consts/arrays';
 import TaskProgress from '../components/task-progress';
 import TodayTask from '../components/today-task';
 import InfoCard from '../components/info-card';
-import useTaskList from '../task-list/useTaskList';
-import useScheduledTaskList from '../schedule/useTodoSchedule';
 
 const TodoHome = (props: NavigationPropsType) => {
-
   const {
-    goBack, 
-    onTaskProgressPress, 
-    onIncompletePress, 
+    goBack,
+    onTaskProgressPress,
+    onIncompletePress,
     onScheduledPress,
     totalCompletedTodayTaskLists,
     completedTaskScore,
@@ -26,28 +23,34 @@ const TodoHome = (props: NavigationPropsType) => {
     totalScheduledTasks,
     totalTasks,
   } = useTodoHome(props);
-  
+
   return (
     <MainWrapper colorArray={secondaryGradientColorList}>
       <SafeAreaView style={styles.container}>
         <ScrollView style={styles.scrollView}>
-          <Separator height={RFValue(20)}/>
+          <Separator height={RFValue(20)} />
 
           {/* Top navigation */}
           <View style={styles.navigationBarContainer}>
             <BackButton style={styles.backButton} onPress={goBack} />
-            <Text variant="h6">
-              {'To-do List'}
-            </Text>
+            <Text variant="h6">{'To-do List'}</Text>
           </View>
           <Separator height={RFValue(20)} />
-          
+
           {/* Task progress */}
-          <TaskProgress date={new Date()} completedTasks={totalCompletedTodayTaskLists} completedPercent={completedTaskScore} totalTasks={totalTasks} />
+          <TaskProgress
+            date={new Date()}
+            completedTasks={totalCompletedTodayTaskLists}
+            completedPercent={completedTaskScore}
+            totalTasks={totalTasks}
+          />
           <Separator height={RFValue(12)} />
           <View style={styles.cardsContainer}>
             <View style={{flex: 1}}>
-              <TodayTask taskCount={totalCompletedTodayTaskLists} onPress={onTaskProgressPress}/>
+              <TodayTask
+                taskCount={totalCompletedTodayTaskLists}
+                onPress={onTaskProgressPress}
+              />
             </View>
             <Separator width={RFValue(7)} />
             <View style={styles.infoCardsContainer}>
@@ -101,6 +104,6 @@ const styles = StyleSheet.create({
   },
   navigationTitle: {
     fontSize: 16,
-    fontWeight: '500'
-  }
+    fontWeight: '500',
+  },
 });

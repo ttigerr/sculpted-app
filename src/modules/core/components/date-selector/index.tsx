@@ -1,7 +1,7 @@
-import { BlurView } from "@react-native-community/blur";
-import React from "react";
-import { Modal, StyleSheet, TouchableWithoutFeedback, View } from "react-native";
-import DatePicker from "react-native-date-picker";
+import {BlurView} from '@react-native-community/blur';
+import React from 'react';
+import {Modal, StyleSheet, TouchableWithoutFeedback, View} from 'react-native';
+import DatePicker from 'react-native-date-picker';
 
 interface DateSelectorProps {
   visible: boolean;
@@ -52,18 +52,18 @@ export default DateSelector;
 const styles = StyleSheet.create({
   fullScreen: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalOverlay: {
     ...StyleSheet.absoluteFillObject,
   },
   modalContainer: {
-    position: "absolute", // ensure it floats over the background
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-    top: "50%",
-    transform: [{ translateY: -100 }], // adjust as needed
+    position: 'absolute', // ensure it floats over the background
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    top: '50%',
+    transform: [{translateY: -100}], // adjust as needed
   },
 });

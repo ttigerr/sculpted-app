@@ -38,11 +38,7 @@ jobs:
       - name: Create .env
         run: |
           cat > .env <<EOF
-          BACKEND_BASE_URL=${{ vars.BACKEND_BASE_URL }}
-          AZURE_TENANT_NAME=${{ vars.AZURE_TENANT_NAME }}
-          AZURE_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }}
-          AZURE_USER_SIGNIN_FLOW=${{ vars.AZURE_USER_SIGNIN_FLOW }}
-          AZURE_USER_SIGNUP_FLOW=${{ vars.AZURE_USER_SIGNUP_FLOW }}
+          API_URL=${{ vars.API_URL }}
           EOF
 
       - name: Build application

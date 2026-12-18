@@ -1,13 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-} from 'react-native';
+import {Text, TouchableOpacity, StyleSheet, ScrollView} from 'react-native';
 import moment from 'moment';
-import {RFValue} from 'react-native-responsive-fontsize';
 import {DayListItem} from 'src/utils/types';
 
 export interface DayPickerProps {
@@ -26,9 +19,9 @@ const DayPicker: React.FC<DayPickerProps> = ({
   const [selectedDate, setSelectedDate] = useState<DayListItem>({
     title: 'All',
     date: null,
-    dateString: null
+    dateString: null,
   });
-  
+
   const scrollViewRef = useRef<ScrollView>(null);
 
   // Handle date's selection
@@ -46,7 +39,7 @@ const DayPicker: React.FC<DayPickerProps> = ({
         () => scrollViewRef.current?.scrollToEnd({animated: true}),
         500,
       );
-    // 7 days ahead
+      // 7 days ahead
     } else {
       const day = moment().startOf('day');
       // Display today's date
@@ -55,18 +48,15 @@ const DayPicker: React.FC<DayPickerProps> = ({
         date: day,
         dateString: day.format('YYYY-MM-DD'),
       });
-      setTimeout(
-        () => scrollViewRef.current?.scrollTo({animated: true}),
-        500,
-      );
+      setTimeout(() => scrollViewRef.current?.scrollTo({animated: true}), 500);
     }
-  }, []);
+  }, [behindDays]);
 
   const generateDaysList = (num: number) => {
     const daysList: DayListItem[] = isAllButtonVisible
-      ? [{title: 'All', date: null, dateString: ""}]
+      ? [{title: 'All', date: null, dateString: ''}]
       : [];
-    // To display previous 7 days       
+    // To display previous 7 days
     if (behindDays) {
       for (let i = num; i >= 0; i--) {
         const day = moment().subtract(i, 'days').startOf('day');
@@ -76,7 +66,7 @@ const DayPicker: React.FC<DayPickerProps> = ({
           dateString: day.format('YYYY-MM-DD'),
         });
       }
-    // To display 7 days ahead
+      // To display 7 days ahead
     } else {
       for (let i = 0; i <= num; i++) {
         const day = moment().add(i, 'days').startOf('day');

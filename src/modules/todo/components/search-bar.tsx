@@ -22,7 +22,7 @@ const SearchBar = ({
         editable={editable}
         placeholder={placeholder}
         style={styles.textInput}
-        placeholderTextColor={"#FFFFFF"}
+        placeholderTextColor={'#FFFFFF'}
         onChangeText={onChangeText}
         autoComplete="off"
         autoCorrect={false}
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   textInput: {
-    color: "#FFFFFF",
+    color: '#FFFFFF',
     marginLeft: RFValue(11),
     fontSize: 16,
     fontWeight: '500',

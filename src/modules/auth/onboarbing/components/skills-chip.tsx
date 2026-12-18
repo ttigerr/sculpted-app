@@ -2,7 +2,6 @@ import {StyleSheet} from 'react-native';
 import React from 'react';
 import {Chip, Text} from 'src/modules/core/ui-library';
 import {ChipProps} from 'react-native-paper';
-import { RFValue } from 'react-native-responsive-fontsize';
 
 type ItemProps = Omit<ChipProps, 'children'> & {
   label: string;
@@ -18,9 +17,7 @@ const SkillsChip: React.FC<ItemProps> = ({
 }) => {
   return (
     <Chip selected={selected} style={styles.chip} onPress={onPress} {...props}>
-      {
-        <Text variant="paragraph1">{label}</Text>
-      }
+      {<Text variant="paragraph1">{label}</Text>}
     </Chip>
   );
 };

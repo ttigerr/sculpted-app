@@ -1,16 +1,13 @@
-import { useEffect, useState } from 'react';
+import {useEffect, useState} from 'react';
 import {StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import HomeNavigation from './home-navigation';
 import ProfileNavigation from './profile-navigation';
 import Icon from 'src/modules/core/components/icon';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import ProfileMain from 'src/modules/profile/profile-main';
-import Dashboard from 'src/modules/homepage/dashboard';
 import Journal from 'src/modules/homepage/journal';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { NavigationPropsType } from 'src/utils/types';
-
+import {RFValue} from 'react-native-responsive-fontsize';
+import {NavigationPropsType} from 'src/utils/types';
 
 const BottomNavigation = (navigationProps: NavigationPropsType) => {
   const Tab = createBottomTabNavigator();
@@ -29,8 +26,8 @@ const BottomNavigation = (navigationProps: NavigationPropsType) => {
           ? navigationScreenNames.homeNavigation
           : navigationScreenNames.profileNavigation
       }
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused }) => {
+      screenOptions={({route}) => ({
+        tabBarIcon: ({focused}) => {
           let iconName;
           switch (route.name) {
             case navigationScreenNames.journal:
@@ -64,8 +61,7 @@ const BottomNavigation = (navigationProps: NavigationPropsType) => {
           justifyContent: 'center',
           alignItems: 'center',
         },
-      })}
-    >
+      })}>
       <Tab.Screen
         name={navigationScreenNames.journal}
         component={Journal}
@@ -73,7 +69,7 @@ const BottomNavigation = (navigationProps: NavigationPropsType) => {
           headerShown: false,
           tabBarLabel: 'Journal',
         }}
-        initialParams={{ source: 'tab' }}
+        initialParams={{source: 'tab'}}
       />
       <Tab.Screen
         name={navigationScreenNames.homeNavigation}
@@ -91,12 +87,12 @@ const BottomNavigation = (navigationProps: NavigationPropsType) => {
           headerShown: false,
           tabBarLabel: 'Profile',
         }}
-        initialParams={{ source: 'tab' }}
+        initialParams={{source: 'tab'}}
       />
     </Tab.Navigator>
   );
 };
- export default BottomNavigation
+export default BottomNavigation;
 
 const styles = StyleSheet.create({
   tabBarStyle: {
@@ -107,9 +103,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     backgroundColor: '#242526',
     bottom: 0,
-    borderTopWidth: 0,          
-    elevation: 0,           
-    
+    borderTopWidth: 0,
+    elevation: 0,
   },
   // linearGradient: {
   //   flex: 1,

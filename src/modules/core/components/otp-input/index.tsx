@@ -9,7 +9,7 @@ type OtpInputProps = {
   name: string;
   rules: FieldValues;
 };
-const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
+const OtpInput: React.FC<OtpInputProps> = ({control, rules}) => {
   const inputs = useRef<Array<TextInput | null>>([]);
 
   useEffect(() => {
@@ -26,11 +26,11 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
   ) => {
     let numericValue = parseInt(text, 10);
     if (isNaN(numericValue)) numericValue = 0; // fallback for non-numeric
-  
+
     const newOtp = [...otp];
     newOtp[index] = numericValue;
     onChange(newOtp);
-  
+
     if (text && index < 3) {
       inputs.current[index + 1]?.focus();
     }
@@ -38,7 +38,6 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
       Keyboard.dismiss();
     }
   };
-   
 
   // 0 means "empty": the box shows nothing for it.
   const handleBackspace = (
@@ -62,7 +61,8 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
       defaultValue={[0, 0, 0, 0]}
       rules={rules}
       render={({field: {onChange, value}}) => {
-        const otp: number[] = Array.isArray(value) && value.length === 4 ? value : [0, 0, 0, 0];
+        const otp: number[] =
+          Array.isArray(value) && value.length === 4 ? value : [0, 0, 0, 0];
         return (
           <View style={styles.container}>
             {otp.map((digit, index) => (
@@ -72,7 +72,9 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
                 keyboardType="numeric"
                 maxLength={1}
                 value={digit ? digit.toString() : ''}
-                onChangeText={text => handleChangeText(text, index, otp, onChange)}
+                onChangeText={text =>
+                  handleChangeText(text, index, otp, onChange)
+                }
                 onKeyPress={e => handleBackspace(e, index, otp, onChange)}
                 ref={input => (inputs.current[index] = input)}
               />

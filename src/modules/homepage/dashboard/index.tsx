@@ -1,10 +1,5 @@
-import React, { useMemo } from 'react';
-import {
-  View,
-  SafeAreaView,
-  ScrollView,
-  Pressable,
-} from 'react-native';
+import React from 'react';
+import {View, SafeAreaView, ScrollView, Pressable} from 'react-native';
 import {
   Text,
   Avartar,
@@ -14,14 +9,13 @@ import {
 } from 'src/modules/core/ui-library';
 import useDashboard from './useDashboard';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
-import { NavigationPropsType } from 'src/utils/types';
-import { theme } from 'src/config/theme';
+import {NavigationPropsType} from 'src/utils/types';
 import Icon from 'src/modules/core/components/icon';
 import styles from './styles';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { navigationScreenNames } from 'src/utils/navigation-screen-names';
+import {RFValue} from 'react-native-responsive-fontsize';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import useTaskList from 'src/modules/todo/task-list/useTaskList';
-import { FULL_VIRTUE_SCORE } from 'src/consts/constants';
+import {FULL_VIRTUE_SCORE} from 'src/consts/constants';
 import useTodoHome from 'src/modules/todo/home/useTodoHome';
 
 type compassProps = {
@@ -34,30 +28,34 @@ type toDoProps = {
   status: boolean;
 };
 
-const CompassItem = ({ virtue, score }: compassProps) => (
+const CompassItem = ({virtue, score}: compassProps) => (
   <View style={styles.cardTitleContainer}>
     <View style={styles.innerCardTitleContainer}>
       {virtue !== 'Add' ? (
-        <Text variant="body1" style={{ fontSize: 14 }}>{virtue}</Text>
+        <Text variant="body1" style={{fontSize: 14}}>
+          {virtue}
+        </Text>
       ) : (
-        <Text variant="body1" style={{ fontSize: 14, color: '#6F6F70' }}>{virtue}</Text>
+        <Text variant="body1" style={{fontSize: 14, color: '#6F6F70'}}>
+          {virtue}
+        </Text>
       )}
     </View>
     {score !== null && (
-      <Text variant="body1" style={{ fontSize: 14 }}>
+      <Text variant="body1" style={{fontSize: 14}}>
         {score}/{FULL_VIRTUE_SCORE}
       </Text>
     )}
   </View>
 );
 
-const ToDoProps = ({ title, status }: toDoProps) => {
+const ToDoProps = ({title, status}: toDoProps) => {
   const isAdd = title.toLowerCase() === 'add';
 
   return (
     <View style={styles.cardTitleContainer}>
       {isAdd ? (
-        <View style={[styles.defaultDot, { backgroundColor: "#161718" }]} />
+        <View style={[styles.defaultDot, {backgroundColor: '#161718'}]} />
       ) : status ? (
         <View style={styles.toDoDot} />
       ) : (
@@ -71,8 +69,7 @@ const ToDoProps = ({ title, status }: toDoProps) => {
           fontSize: 14,
           flex: 1,
           color: isAdd ? '#7C7C7C' : '#FFFFFF',
-        }}
-      >
+        }}>
         {title}
       </Text>
     </View>
@@ -87,12 +84,11 @@ const Dashboard = (navigationProps: NavigationPropsType) => {
     onProfileInfoPressed,
     progress,
     focused,
-    finalCompassData,
-    compassItems
+    compassItems,
   } = useDashboard(navigationProps);
 
-  const { completedTaskScore } = useTodoHome(navigationProps);
-  const { todayTaskList } = useTaskList(navigationProps);
+  const {completedTaskScore} = useTodoHome(navigationProps);
+  const {todayTaskList} = useTaskList(navigationProps);
 
   return (
     <MainWrapper>
@@ -112,7 +108,7 @@ const Dashboard = (navigationProps: NavigationPropsType) => {
             <View style={styles.innerHeaderContainer}>
               <Text variant="caption2">
                 {"Let's start SCULPTING "}
-                <Text>{"👋"}</Text>
+                <Text>{'👋'}</Text>
               </Text>
               {userData && <Text variant="h3">{userData.name}</Text>}
             </View>
@@ -120,7 +116,7 @@ const Dashboard = (navigationProps: NavigationPropsType) => {
 
           {/* To-do and Compass Cards */}
           <View style={styles.toDoListContainer}>
-            <Text variant="caption2">{"Trackers"}</Text>
+            <Text variant="caption2">{'Trackers'}</Text>
             <Separator height={RFValue(8)} />
             <View style={styles.cardContent}>
               {/* To-do Card */}
@@ -149,7 +145,10 @@ const Dashboard = (navigationProps: NavigationPropsType) => {
                       />
                     );
                   })}
-                  <CustomProgressBar color="#FDDF38" progress={completedTaskScore / 100} />
+                  <CustomProgressBar
+                    color="#FDDF38"
+                    progress={completedTaskScore / 100}
+                  />
                 </Card>
               </View>
 
@@ -178,7 +177,10 @@ const Dashboard = (navigationProps: NavigationPropsType) => {
                       score={item.score}
                     />
                   ))}
-                  <CustomProgressBar color="#EE7933" progress={progress / 100} />
+                  <CustomProgressBar
+                    color="#EE7933"
+                    progress={progress / 100}
+                  />
                 </Card>
               </View>
             </View>
@@ -187,7 +189,7 @@ const Dashboard = (navigationProps: NavigationPropsType) => {
           {/* Journal Card */}
           <Separator height={RFValue(20)} />
           <View>
-            <Text variant="caption2">{"Daily Journal"}</Text>
+            <Text variant="caption2">{'Daily Journal'}</Text>
             <Separator height={RFValue(8)} />
             <Card style={styles.journalCard} onPress={goToJournalScreen}>
               <View style={styles.journalContainer}>
@@ -229,4 +231,3 @@ const Dashboard = (navigationProps: NavigationPropsType) => {
 };
 
 export default Dashboard;
-

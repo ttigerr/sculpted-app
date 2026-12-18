@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     //marginHorizontal: RFValue(16),
   },
   content: {
-    flex:1,
+    flex: 1,
     paddingHorizontal: RFValue(16),
   },
   logoContent: {
@@ -20,22 +20,22 @@ export const styles = StyleSheet.create({
   logo: {
     width: RFValue(82),
     height: RFValue(64),
-    marginBottom: RFValue(20)
+    marginBottom: RFValue(20),
   },
   termsContainer: {
-    flexDirection: 'row', 
-    alignItems: 'flex-start'
+    flexDirection: 'row',
+    alignItems: 'flex-start',
   },
   termsText: {
-    flex: 1, 
-    fontSize: 12
+    flex: 1,
+    fontSize: 12,
   },
   linkText: {
-    textDecorationLine: 'none', 
+    textDecorationLine: 'none',
     fontSize: 12,
   },
   loginText: {
-    fontSize: 16
+    fontSize: 16,
   },
   bottomLink: {
     fontSize: 16,
@@ -59,5 +59,5 @@ export const styles = StyleSheet.create({
   light: {
     fontSize: RFValue(16),
     fontWeight: '200',
-  }
+  },
 });

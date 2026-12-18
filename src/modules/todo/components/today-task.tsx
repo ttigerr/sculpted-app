@@ -21,17 +21,17 @@ const TodayTask: React.FC<TodayTaskProps> = ({taskCount, onPress}) => {
             <Icon name="to-do" size="small" />
           </View>
         </View>
-        <View style={{
+        <View
+          style={{
             flexDirection: 'row',
             justifyContent: taskCount >= 99 ? 'space-between' : 'flex-end',
-            alignItems: 'center'
-          }}
-        >
+            alignItems: 'center',
+          }}>
           <Text style={styles.taskCount}>
-            {taskCount == 100 ? taskCount - 1: taskCount}
+            {taskCount == 100 ? taskCount - 1 : taskCount}
           </Text>
-          <Text variant="body2"style={styles.plusText}>
-            {taskCount >= 99 ? "+" : null}
+          <Text variant="body2" style={styles.plusText}>
+            {taskCount >= 99 ? '+' : null}
           </Text>
         </View>
       </View>
@@ -42,7 +42,7 @@ const TodayTask: React.FC<TodayTaskProps> = ({taskCount, onPress}) => {
 const styles = StyleSheet.create({
   touchable: {
     overflow: 'hidden',
-    flex: 1
+    flex: 1,
   },
   container: {
     flex: 1,
@@ -77,13 +77,13 @@ const styles = StyleSheet.create({
   plusText: {
     fontSize: 40,
     fontWeight: '700',
-    lineHeight: RFValue(0)
+    lineHeight: RFValue(0),
   },
   taskCountContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
-  }
+  },
 });
 
 export default TodayTask;

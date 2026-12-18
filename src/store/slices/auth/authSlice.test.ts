@@ -1,4 +1,4 @@
-import { describe, beforeEach, test, expect } from '@jest/globals';
+import {describe, beforeEach, test, expect} from '@jest/globals';
 import authReducer from './authSlice';
 import {AuthState} from 'src/utils/types';
 import {AnyAction} from 'redux';

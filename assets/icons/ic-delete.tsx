@@ -4,7 +4,7 @@ import IconProps from 'src/modules/core/components/icon/types/iconTypes';
 
 function SvgComponent({width, height}: IconProps) {
   return (
-    <Svg width={width} height={height} viewBox="0 0 11 11" fill="none">
+    <Svg width={width} height={height} viewBox="0 0 20 20" fill="none">
       <Path
         fillRule="evenodd"
         clipRule="evenodd"

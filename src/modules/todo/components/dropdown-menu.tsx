@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, {useRef, useState} from 'react';
 import {
   View,
   StyleSheet,
@@ -9,9 +9,9 @@ import {
   findNodeHandle,
   UIManager,
 } from 'react-native';
-import { RFValue } from 'react-native-responsive-fontsize';
+import {RFValue} from 'react-native-responsive-fontsize';
 import Icon from 'src/modules/core/components/icon';
-import { theme } from 'src/config/theme';
+import {theme} from 'src/config/theme';
 
 type DropdownMenuProps = {
   onShowCompletedPressed: (showCompleteValue: boolean) => void;
@@ -27,17 +27,16 @@ const DropdownMenu = ({
   onSelectAllPressed,
   isShowingCompleted,
   isSelectedAll,
-} : DropdownMenuProps ) => {
-
+}: DropdownMenuProps) => {
   const [visible, setVisible] = useState(false);
-  const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
+  const [menuPosition, setMenuPosition] = useState({x: 0, y: 0});
   const iconRef = useRef<TouchableOpacity>(null);
 
   const openMenu = () => {
     const handle = findNodeHandle(iconRef.current);
     if (handle) {
       UIManager.measure(handle, (_x, _y, _width, _height, pageX, pageY) => {
-        setMenuPosition({ x: pageX, y: pageY + _height });
+        setMenuPosition({x: pageX, y: pageY + _height});
         setVisible(true);
       });
     }
@@ -70,12 +69,10 @@ const DropdownMenu = ({
                   top: menuPosition.y + 6,
                   right: RFValue(16), // Adjust based on your layout
                 },
-              ]}
-            >
+              ]}>
               <TouchableOpacity
                 style={[styles.item, styles.firstItemBorder]}
-                onPress={handleShowCompleted}
-              >
+                onPress={handleShowCompleted}>
                 <Text style={styles.menuText}>Show Completed</Text>
                 <View style={styles.selectedIconContainer}>
                   <View
@@ -120,7 +117,7 @@ const styles = StyleSheet.create({
     width: 190,
     elevation: 4,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.25,
     shadowRadius: 4,
     zIndex: 1000,
@@ -167,4 +164,3 @@ const styles = StyleSheet.create({
 });
 
 export default DropdownMenu;
-
