@@ -20,9 +20,15 @@ const computeOverallScore = (entry: Compass): number => {
 };
 
 const findVirtueKey = (entry: Compass, virtue: string): VirtueKey | null => {
-  if (entry.virtue1 === virtue) return 'virtue1';
-  if (entry.virtue2 === virtue) return 'virtue2';
-  if (entry.virtue3 === virtue) return 'virtue3';
+  if (entry.virtue1 === virtue) {
+    return 'virtue1';
+  }
+  if (entry.virtue2 === virtue) {
+    return 'virtue2';
+  }
+  if (entry.virtue3 === virtue) {
+    return 'virtue3';
+  }
   return null;
 };
 
@@ -83,7 +89,9 @@ const useCompass = (props: NavigationPropsType) => {
       const target = useToday ? today : selected;
 
       const filtered = entries.filter(item => {
-        if (!item.creationDate) return false;
+        if (!item.creationDate) {
+          return false;
+        }
         return moment(item.creationDate, 'YYYY-MM-DD')
           .startOf('day')
           .isSame(target, 'day');
@@ -115,7 +123,9 @@ const useCompass = (props: NavigationPropsType) => {
     }
     const entries = [...pendingRef.current.values()];
     pendingRef.current.clear();
-    if (entries.length === 0) return;
+    if (entries.length === 0) {
+      return;
+    }
 
     const results = await Promise.allSettled(
       entries.map(e => saveCompass(e).unwrap()),
@@ -140,7 +150,9 @@ const useCompass = (props: NavigationPropsType) => {
       prev.map(e => (e.creationDate === updated.creationDate ? updated : e)),
     );
     pendingRef.current.set(updated.creationDate, updated);
-    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+    }
     saveTimerRef.current = setTimeout(flushPending, SAVE_DELAY_MS);
   };
 
@@ -150,9 +162,13 @@ const useCompass = (props: NavigationPropsType) => {
     newValue: number,
   ) => {
     const entry = allEntries.find(e => e.creationDate === creationDate);
-    if (!entry) return;
+    if (!entry) {
+      return;
+    }
     const key = findVirtueKey(entry, virtue);
-    if (!key) return;
+    if (!key) {
+      return;
+    }
     const updated: Compass = {
       ...entry,
       [`${key}Score`]: newValue,
@@ -167,9 +183,13 @@ const useCompass = (props: NavigationPropsType) => {
     newValue: string,
   ) => {
     const entry = allEntries.find(e => e.creationDate === creationDate);
-    if (!entry) return;
+    if (!entry) {
+      return;
+    }
     const key = findVirtueKey(entry, virtue);
-    if (!key) return;
+    if (!key) {
+      return;
+    }
     const updated: Compass = {
       ...entry,
       [`${key}Note`]: newValue,

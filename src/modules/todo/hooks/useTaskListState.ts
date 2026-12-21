@@ -57,7 +57,9 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
 
   const toggleTaskCompletion = (taskId: string) => {
     const task = baseTasks.find(t => t.id === taskId);
-    if (task) changeTask(task, {isCompleted: !task.isCompleted});
+    if (task) {
+      changeTask(task, {isCompleted: !task.isCompleted});
+    }
   };
 
   const handleShowCompleted = () => setIsShowingCompleted(prev => !prev);
@@ -78,7 +80,9 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
 
   // Opens an existing task in the draft form.
   const handleEditTask = (task: Task) => {
-    if (isSelectedAll) return;
+    if (isSelectedAll) {
+      return;
+    }
     setEditingId(task.id);
     setNewTask({...task, isTemporary: true});
   };
@@ -88,7 +92,9 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
       Alert.alert("Title and description can't be empty");
       return;
     }
-    if (isSaving) return;
+    if (isSaving) {
+      return;
+    }
 
     const original = editingId
       ? baseTasks.find(t => t.id === editingId)
@@ -120,7 +126,9 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
     }
     setIsSaving(false);
     // On failure keep the draft so nothing typed is lost.
-    if (saved) handleCancelEdit();
+    if (saved) {
+      handleCancelEdit();
+    }
   };
 
   const handleCancelEdit = () => {
@@ -145,8 +153,11 @@ const useTaskListState = (baseTasks: Task[], options: Options) => {
   const handleToggleSelectItem = (taskId: string) => {
     setSelectedIds(prev => {
       const next = new Set(prev);
-      if (next.has(taskId)) next.delete(taskId);
-      else next.add(taskId);
+      if (next.has(taskId)) {
+        next.delete(taskId);
+      } else {
+        next.add(taskId);
+      }
       return next;
     });
   };

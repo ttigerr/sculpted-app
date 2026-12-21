@@ -3,7 +3,7 @@ name: Deploy Sculpted App
 on:
   push:
     branches:
-      - main 
+      - main
 
 jobs:
 

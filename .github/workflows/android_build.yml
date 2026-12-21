@@ -20,9 +20,9 @@ jobs:
           cache: gradle
 
       - name: Validate Gradle wrapper
-        uses: gradle/wrapper-validation-action@v1
+        uses: gradle/actions/wrapper-validation@v4
 
-      - name: Setup Node  
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -31,7 +31,7 @@ jobs:
       - name: Run Yarn Install
         run: |
              npm i -g corepack
-             yarn install
+             yarn install --frozen-lockfile
 
       # .env is gitignored, so recreate it from repository variables.
       # These values are bundled into the app (public), so variables, not secrets.

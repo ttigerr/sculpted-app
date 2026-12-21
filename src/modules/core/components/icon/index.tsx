@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import {View} from 'react-native';
 import Email from 'assets/icons/ic-email.tsx';

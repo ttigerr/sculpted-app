@@ -47,8 +47,11 @@ const useNewPassword = (navigationProps: NavigationPropsType) => {
     required: 'Required field',
     validate: (value: string) => {
       const passwordValue = getValues('password');
-      if (value == passwordValue) return true;
-      else return 'Passwords not match';
+      if (value == passwordValue) {
+        return true;
+      } else {
+        return 'Passwords not match';
+      }
     },
   };
 

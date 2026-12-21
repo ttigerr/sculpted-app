@@ -18,7 +18,9 @@ const BottomNavigation = (navigationProps: NavigationPropsType) => {
     setSource(incomingSource);
   }, [navigationProps.route.params?.source]);
 
-  if (source === null) return null;
+  if (source === null) {
+    return null;
+  }
   return (
     <Tab.Navigator
       initialRouteName={
