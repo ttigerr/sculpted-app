@@ -25,7 +25,9 @@ const OtpInput: React.FC<OtpInputProps> = ({control, rules}) => {
     onChange: (value: number[]) => void,
   ) => {
     let numericValue = parseInt(text, 10);
-    if (isNaN(numericValue)) numericValue = 0; // fallback for non-numeric
+    if (isNaN(numericValue)) {
+      numericValue = 0; // fallback for non-numeric
+    }
 
     const newOtp = [...otp];
     newOtp[index] = numericValue;

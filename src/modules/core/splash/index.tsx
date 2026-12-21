@@ -32,7 +32,9 @@ const Splash: React.FC<SplashProps> = ({onAnimationFinished}) => {
         easing: Easing.inOut(Easing.ease),
       },
       finished => {
-        if (finished) runOnJS(onAnimationFinished)();
+        if (finished) {
+          runOnJS(onAnimationFinished)();
+        }
       },
     );
     // Run once on mount: restarting the animation on a parent re-render

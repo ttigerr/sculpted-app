@@ -98,7 +98,9 @@ const CalendarPicker = ({
     );
   };
 
-  if (!isVisible) return null;
+  if (!isVisible) {
+    return null;
+  }
 
   return (
     <Modal visible={isVisible} transparent>
