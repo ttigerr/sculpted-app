@@ -169,7 +169,7 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
 
   const goToLogin = () => {
     navigation.navigate({
-      name: navigationScreenNames.login,
+      name: navigationScreenNames.emailLogin,
       params: {source: 'auth'},
       key: `auth-${Date.now()}`, // this forces a new screen instance
     });

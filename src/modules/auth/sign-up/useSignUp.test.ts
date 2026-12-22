@@ -218,3 +218,16 @@ it('confirmPasswordRules.validate rejects a confirmPassword that does not match 
   expect(validate('Different1')).toBe('Passwords do not match');
   expect(validate('Password1')).toBe(true);
 });
+
+it('goToLogin navigates to the dedicated email-login screen', () => {
+  const navigation = makeNavigation();
+  const {result} = renderHook(() => useSignUp({navigation, route: baseRoute}));
+
+  act(() => {
+    result.current.goToLogin();
+  });
+
+  expect(navigation.navigate).toHaveBeenCalledTimes(1);
+  const [arg] = (navigation.navigate as any).mock.calls[0];
+  expect(arg.name).toBe(navigationScreenNames.emailLogin);
+});

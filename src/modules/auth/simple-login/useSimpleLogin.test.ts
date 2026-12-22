@@ -21,19 +21,6 @@ jest.mock('react-native-inappbrowser-reborn', () => ({
   default: {isAvailable: jest.fn(), openAuth: jest.fn()},
 }));
 
-// useSimpleLogin.ts imports emailRules/passwordRules from ../sign-up/useSignUp
-// to avoid duplicating validation; mock out that module's other dependencies
-// so this suite doesn't have to pull in react-native-toast-message/RTK Query.
-jest.mock('react-native-toast-message', () => ({
-  __esModule: true,
-  default: {show: jest.fn()},
-}));
-jest.mock('src/store/api/api', () => ({
-  useUpdateProfileMutation: jest.fn(() => [
-    jest.fn(() => ({unwrap: () => Promise.resolve()})),
-  ]),
-}));
-
 const {signInWithGoogle} = require('src/config/auth/neon-auth') as {
   signInWithGoogle: ReturnType<typeof jest.fn<(...args: any[]) => any>>;
 };
@@ -58,6 +45,9 @@ it('routes a new user to onboarding with the object navigate overload so source 
   // which is React Navigation's string overload: route.params becomes {params:{source:'auth'}, key:'...'}.
   // The BottomNavigation check `source === 'auth'` would receive undefined and default to profileNavigation.
   // After the fix, navigate is called as navigate({name, params:{source:'auth'}}) so route.params = {source:'auth'}.
+  // Google sign-in now lives in src/modules/auth/shared/useContinueWithGoogle.ts,
+  // exercised here through useSimpleLogin's handleSignUp (the "Sign up" button
+  // on this screen, which is the Google flow).
   const navigation = makeNavigation();
   (signInWithGoogle as any).mockResolvedValue({
     accessToken: 'access-1',
@@ -70,7 +60,7 @@ it('routes a new user to onboarding with the object navigate overload so source 
   );
 
   await act(async () => {
-    await result.current.handleLogin();
+    await result.current.handleSignUp();
   });
 
   expect(navigation.navigate).toHaveBeenCalledTimes(1);
@@ -96,7 +86,7 @@ it('routes an existing user straight to the home screen', async () => {
   );
 
   await act(async () => {
-    await result.current.handleLogin();
+    await result.current.handleSignUp();
   });
 
   expect(navigation.navigate).toHaveBeenCalledWith(
@@ -117,12 +107,27 @@ it('shows an alert when sign-in fails with a non-cancellation error', async () =
   );
 
   await act(async () => {
-    await result.current.handleLogin();
+    await result.current.handleSignUp();
   });
 
   expect(navigation.navigate).not.toHaveBeenCalled();
   expect(require('react-native').Alert.alert).toHaveBeenCalledWith(
     'Sign-in failed',
     'Network error',
+  );
+});
+
+it('navigates to the dedicated email-login screen from the "Log in" link', () => {
+  const navigation = makeNavigation();
+  const {result} = renderHook(() =>
+    useSimpleLogin({navigation, route: baseRoute}),
+  );
+
+  act(() => {
+    result.current.goToEmailLogin();
+  });
+
+  expect(navigation.navigate).toHaveBeenCalledWith(
+    navigationScreenNames.emailLogin,
   );
 });

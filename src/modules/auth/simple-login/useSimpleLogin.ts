@@ -1,32 +1,19 @@
-import {useEffect, useState} from 'react';
-import {Alert} from 'react-native';
+import {useEffect} from 'react';
 import {NavigationPropsType} from 'src/utils/types';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {useDispatch} from 'react-redux';
-import {useForm, FieldValues} from 'react-hook-form';
-import {setToken, setUserData} from 'src/store/slices/auth/authSlice';
+import {setToken} from 'src/store/slices/auth/authSlice';
 import {getAccessToken} from 'src/config/storage/token-storage';
 import InAppBrowser from 'react-native-inappbrowser-reborn';
 import {PRIVACY_STATEMENT, TERM_AND_CONDITION} from 'src/consts/constants';
-import {
-  SignInCancelledError,
-  signInWithEmail,
-  signInWithGoogle,
-} from 'src/config/auth/neon-auth';
-import {emailRules, passwordRules} from 'src/modules/auth/sign-up/useSignUp';
-
-type EmailLoginFormData = {
-  email: string;
-  password: string;
-};
+import useContinueWithGoogle from 'src/modules/auth/shared/useContinueWithGoogle';
 
 const useSimpleLogin = ({navigation}: NavigationPropsType) => {
-  const [loading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-  const {control: emailLoginControl, handleSubmit: handleEmailLoginSubmit} =
-    useForm<FieldValues | EmailLoginFormData>({
-      defaultValues: {email: '', password: ''},
-    });
+  const {continueWithGoogle, loading} = useContinueWithGoogle(
+    navigation,
+    dispatch,
+  );
 
   // Still signed in from an earlier launch: the session tokens are in the
   // Keychain/Keystore. An expired access token is refreshed on the first
@@ -49,46 +36,7 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
     };
   }, [dispatch, navigation]);
 
-  // Google sign-in through Neon Auth (see src/config/auth/neon-auth.ts).
-  // Sign-up and log-in are the same Google flow; the API says whether this
-  // is a new user, who still has to pick their virtues in onboarding.
-  const continueWithGoogle = async () => {
-    setIsLoading(true);
-    try {
-      const {accessToken, user, isNewUser} = await signInWithGoogle();
-      dispatch(
-        setUserData({
-          token: accessToken,
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          profilePictureUrl: user.image ?? '',
-        }),
-      );
-      if (isNewUser) {
-        navigation.navigate({
-          name: navigationScreenNames.onboardingFirstStep,
-          params: {source: 'auth'},
-        });
-      } else {
-        navigation.navigate(navigationScreenNames.bottomNavigation, {
-          source: 'auth',
-        });
-      }
-    } catch (error) {
-      if (!(error instanceof SignInCancelledError)) {
-        Alert.alert(
-          'Sign-in failed',
-          (error as Error)?.message ?? String(error),
-        );
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const handleSignUp = continueWithGoogle;
-  const handleLogin = continueWithGoogle;
 
   const goToSignUp = () => {
     navigation.navigate({
@@ -97,44 +45,9 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
     });
   };
 
-  // Email + password login (see src/config/auth/neon-auth.ts). Phone is
-  // profile-only, so email stays the only native login credential.
-  const handleEmailLogin = handleEmailLoginSubmit(async data => {
-    const {email, password} = data as EmailLoginFormData;
-    setIsLoading(true);
-    try {
-      const {accessToken, user, isNewUser} = await signInWithEmail(
-        email,
-        password,
-      );
-      dispatch(
-        setUserData({
-          token: accessToken,
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          profilePictureUrl: user.image ?? '',
-        }),
-      );
-      if (isNewUser) {
-        navigation.navigate({
-          name: navigationScreenNames.onboardingFirstStep,
-          params: {source: 'auth'},
-        });
-      } else {
-        navigation.navigate(navigationScreenNames.bottomNavigation, {
-          source: 'auth',
-        });
-      }
-    } catch (error) {
-      Alert.alert(
-        'Log in failed',
-        (error as Error)?.message ?? 'Please try again.',
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  });
+  const goToEmailLogin = () => {
+    navigation.navigate(navigationScreenNames.emailLogin);
+  };
 
   const handleOpenTermUrl = async () => {
     //Linking.openURL(TERM_AND_CONDITION).catch(err => console.error('Failed to open URL:', err));
@@ -177,12 +90,8 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
   return {
     loading,
     handleSignUp,
-    handleLogin,
     goToSignUp,
-    emailLoginControl,
-    emailRules,
-    passwordRules,
-    handleEmailLogin,
+    goToEmailLogin,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
   };
