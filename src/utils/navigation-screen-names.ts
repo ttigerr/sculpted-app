@@ -1,6 +1,7 @@
 export const navigationScreenNames = {
   signUp: 'SignUp',
   login: 'Login',
+  emailLogin: 'EmailLogin',
   profile: 'ProfileMain',
   edit: 'ProfileEdit',
   dashboard: 'Dashboard',

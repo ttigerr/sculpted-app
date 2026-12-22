@@ -75,7 +75,7 @@ const useNewPassword = (navigationProps: NavigationPropsType) => {
       Alert.alert('New password has changed successfully');
       navigation.navigate(
         source === 'auth'
-          ? navigationScreenNames.login
+          ? navigationScreenNames.emailLogin
           : navigationScreenNames.bottomNavigation,
       );
     }

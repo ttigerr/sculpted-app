@@ -3,6 +3,7 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import SignUp from 'src/modules/auth/sign-up';
 import SimpleLogin from 'src/modules/auth/simple-login';
+import EmailLogin from 'src/modules/auth/email-login';
 import OnboardingFirstStep from 'src/modules/auth/onboarbing/screens/first-step';
 import OnboardingSecondStep from 'src/modules/auth/onboarbing/screens/second-step';
 import EmailVerification from 'src/modules/auth/forgot-password/email-verification/email-verification';
@@ -25,6 +26,10 @@ const AuthNavigation = () => {
         component={SimpleLogin}
       />
       <Stack.Screen name={navigationScreenNames.signUp} component={SignUp} />
+      <Stack.Screen
+        name={navigationScreenNames.emailLogin}
+        component={EmailLogin}
+      />
       <Stack.Screen
         name={navigationScreenNames.onboardingFirstStep}
         component={OnboardingFirstStep}
