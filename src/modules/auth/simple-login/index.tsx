@@ -25,6 +25,8 @@ const SimpleLogin = (props: NavigationPropsType) => {
     handleLogin,
     goToSignUp,
     emailLoginControl,
+    emailRules,
+    passwordRules,
     handleEmailLogin,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
@@ -140,6 +142,7 @@ const SimpleLogin = (props: NavigationPropsType) => {
             control={emailLoginControl}
             name="email"
             label="Email"
+            rules={emailRules}
             placeholder={'Enter email'}
             autoCapitalize="none"
             borderRoundness={25}
@@ -150,6 +153,7 @@ const SimpleLogin = (props: NavigationPropsType) => {
             control={emailLoginControl}
             name="password"
             label="Password"
+            rules={passwordRules}
             placeholder={'Enter your password'}
             type="password"
             borderRoundness={25}

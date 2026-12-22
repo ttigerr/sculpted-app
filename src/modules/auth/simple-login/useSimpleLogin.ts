@@ -13,6 +13,7 @@ import {
   signInWithEmail,
   signInWithGoogle,
 } from 'src/config/auth/neon-auth';
+import {emailRules, passwordRules} from 'src/modules/auth/sign-up/useSignUp';
 
 type EmailLoginFormData = {
   email: string;
@@ -179,6 +180,8 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
     handleLogin,
     goToSignUp,
     emailLoginControl,
+    emailRules,
+    passwordRules,
     handleEmailLogin,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,

@@ -19,6 +19,8 @@ import useSignUp from './useSignUp';
 import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
+import {toastConfig} from 'src/modules/core/ui-library/components/toast';
 
 const SignUp = (props: NavigationPropsType) => {
   const {
@@ -35,6 +37,7 @@ const SignUp = (props: NavigationPropsType) => {
     setOpen,
     bdDate,
     setBdDate,
+    dobError,
     onConfirmDateSelector,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
@@ -113,6 +116,11 @@ const SignUp = (props: NavigationPropsType) => {
             label="Date of birth"
             innerText={moment(bdDate).format('DD/MM/YYYY') || 'Select date'}
           />
+          {dobError && (
+            <Text style={styles.errorLabel} variant="body2">
+              {'*' + dobError}
+            </Text>
+          )}
           <Separator height={RFValue(20)} />
           <TextInput
             control={control}
@@ -171,6 +179,7 @@ const SignUp = (props: NavigationPropsType) => {
           onClose={onConfirmDateSelector}
         />
         <LoadingModal visible={loading} />
+        <Toast config={toastConfig} />
       </SafeAreaView>
     </MainWrapper>
   );
@@ -194,5 +203,10 @@ const styles = StyleSheet.create({
   termsAndCondtionsText: {
     flex: 1,
     flexWrap: 'wrap',
+  },
+  errorLabel: {
+    color: '#FF505A',
+    lineHeight: RFValue(0),
+    fontSize: RFValue(12),
   },
 });

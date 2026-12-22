@@ -11,15 +11,19 @@ jest.mock('src/config/auth/neon-auth', () => ({
   signUpWithEmail: jest.fn(),
 }));
 
+const mockUpdateProfile = jest.fn(() => ({unwrap: () => Promise.resolve()}));
 jest.mock('src/store/api/api', () => ({
-  useUpdateProfileMutation: jest.fn(() => [
-    jest.fn(() => ({unwrap: () => Promise.resolve()})),
-  ]),
+  useUpdateProfileMutation: jest.fn(() => [mockUpdateProfile]),
 }));
 
 jest.mock('react-native-inappbrowser-reborn', () => ({
   __esModule: true,
   default: {isAvailable: jest.fn(), openAuth: jest.fn()},
+}));
+
+jest.mock('react-native-toast-message', () => ({
+  __esModule: true,
+  default: {show: jest.fn()},
 }));
 
 const {signUpWithEmail} = require('src/config/auth/neon-auth') as {
@@ -41,14 +45,37 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
-const fillForm = async (result: {current: ReturnType<typeof useSignUp>}) => {
+const fillForm = async (
+  result: {current: ReturnType<typeof useSignUp>},
+  overrides: Partial<{
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+    confirmPassword: string;
+    phone: string;
+  }> = {},
+) => {
+  const values = {
+    firstName: 'Ann',
+    lastName: 'Lee',
+    email: 'ann@example.com',
+    password: 'Password1',
+    confirmPassword: 'Password1',
+    phone: '',
+    ...overrides,
+  };
   await act(async () => {
-    result.current.setValue('firstName', 'Ann');
-    result.current.setValue('lastName', 'Lee');
-    result.current.setValue('email', 'ann@example.com');
-    result.current.setValue('password', 'Password1');
-    result.current.setValue('confirmPassword', 'Password1');
-    result.current.setValue('phone', '');
+    result.current.setValue('firstName', values.firstName);
+    result.current.setValue('lastName', values.lastName);
+    result.current.setValue('email', values.email);
+    result.current.setValue('password', values.password);
+    result.current.setValue('confirmPassword', values.confirmPassword);
+    result.current.setValue('phone', values.phone);
+    // Mark the date of birth as picked, same as the user interacting with
+    // the DateSelector modal, so onSubmit's dobSelected guard doesn't block
+    // these happy-path tests (see 'blocks submission ... date of birth').
+    result.current.setBdDate(new Date('1990-01-01'));
   });
 };
 
@@ -105,4 +132,89 @@ it('shows an alert when sign-up fails', async () => {
     'Sign-up failed',
     'Email already in use',
   );
+});
+
+it('blocks submission with a required-field error when no date of birth has been picked', async () => {
+  // Regression test: before this fix, useState(new Date()) meant a user who
+  // never opened the DateSelector silently submitted today's date as their
+  // birthday. Now submission must be blocked until setBdDate has been
+  // called at least once (i.e. the user picked a date).
+  const navigation = makeNavigation();
+  const {result} = renderHook(() => useSignUp({navigation, route: baseRoute}));
+
+  await act(async () => {
+    result.current.setValue('firstName', 'Ann');
+    result.current.setValue('lastName', 'Lee');
+    result.current.setValue('email', 'ann@example.com');
+    result.current.setValue('password', 'Password1');
+    result.current.setValue('confirmPassword', 'Password1');
+    result.current.setValue('phone', '');
+    // Deliberately do not call setBdDate(), so dobSelected stays false.
+  });
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+
+  expect(signUpWithEmail).not.toHaveBeenCalled();
+  expect(navigation.navigate).not.toHaveBeenCalled();
+  expect(result.current.dobError).toBe('Required field');
+});
+
+it('still signs the user in and navigates to onboarding, with a non-blocking toast, when the profile-update call fails after a successful signup', async () => {
+  // Folded in from useSignUp.qa.test.ts (profile-update-failure-still-navigates),
+  // extended to also assert the new non-blocking toast is shown.
+  (signUpWithEmail as any).mockResolvedValue({
+    accessToken: 'access-1',
+    user: {id: 'u1', name: 'Ann Lee', email: 'ann@example.com'},
+    isNewUser: true,
+  });
+  mockUpdateProfile.mockReturnValue({
+    unwrap: () => Promise.reject(new Error('backend not merged (KAN-5)')),
+  });
+  jest
+    .spyOn(require('react-native').Alert, 'alert')
+    .mockImplementation(() => {});
+
+  const navigation = makeNavigation();
+  const {result} = renderHook(() => useSignUp({navigation, route: baseRoute}));
+  await fillForm(result);
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+
+  // Navigation to onboarding must still happen (user is not stuck on the
+  // sign-up screen or shown a failure alert for an internal profile sync).
+  expect(navigation.navigate).toHaveBeenCalledWith({
+    name: navigationScreenNames.onboardingFirstStep,
+    params: {source: 'auth'},
+  });
+  expect(require('react-native').Alert.alert).not.toHaveBeenCalledWith(
+    'Sign-up failed',
+    expect.anything(),
+  );
+
+  // The failure must not be completely silent: a non-blocking toast surfaces it.
+  const Toast = require('react-native-toast-message').default;
+  expect(Toast.show).toHaveBeenCalledWith(
+    expect.objectContaining({
+      type: 'error',
+      text1: expect.stringContaining('could'),
+    }),
+  );
+});
+
+it('confirmPasswordRules.validate rejects a confirmPassword that does not match password', async () => {
+  // Folded in from useSignUp.qa.test.ts. A renderHook-only test never
+  // mounts the TextInput's <Controller rules={...}>, so handleSubmit()
+  // can't exercise this mismatch through the form; we test the exported
+  // validate function directly instead, which is the actual logic used.
+  const navigation = makeNavigation();
+  const {result} = renderHook(() => useSignUp({navigation, route: baseRoute}));
+  await fillForm(result, {password: 'Password1', confirmPassword: 'Password1'});
+
+  const validate = (result.current.confirmPasswordRules as any).validate;
+  expect(validate('Different1')).toBe('Passwords do not match');
+  expect(validate('Password1')).toBe(true);
 });
