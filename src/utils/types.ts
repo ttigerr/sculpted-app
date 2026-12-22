@@ -59,9 +59,12 @@ export interface AuthState {
   user: {
     id: string;
     name: string;
+    firstName?: string;
+    lastName?: string;
     email: string;
     gender?: 'Male' | 'Female' | 'Other' | null;
     birthday: string | null;
+    phone?: string;
     profilePictureUrl?: string;
   };
   error: boolean | object | null;

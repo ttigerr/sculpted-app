@@ -252,6 +252,36 @@ export function refreshAccessToken(): Promise<string | null> {
   return refreshInFlight;
 }
 
+// Creates an account with email + password (native sign-up, no Google).
+// Mirrors signInWithGoogle's return shape so callers can share the same
+// post-auth navigation logic.
+export async function signUpWithEmail(
+  email: string,
+  password: string,
+  name: string,
+): Promise<TokenPair> {
+  const tokens = await postJson<TokenPair>('/api/auth/email/signup', {
+    email,
+    password,
+    name,
+  });
+  await setTokens(tokens.accessToken, tokens.refreshToken);
+  return tokens;
+}
+
+// Signs in with email + password (native login, no Google).
+export async function signInWithEmail(
+  email: string,
+  password: string,
+): Promise<TokenPair> {
+  const tokens = await postJson<TokenPair>('/api/auth/email/signin', {
+    email,
+    password,
+  });
+  await setTokens(tokens.accessToken, tokens.refreshToken);
+  return tokens;
+}
+
 // Ends the Neon session on the server. Best effort: signing out on the
 // phone must work offline too.
 export async function revokeSession(): Promise<void> {

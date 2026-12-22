@@ -6,6 +6,7 @@ import {
   Link,
   Separator,
   Button,
+  TextInput,
 } from 'src/modules/core/ui-library';
 import {NavigationPropsType} from 'src/utils/types';
 import useSimpleLogin from './useSimpleLogin';
@@ -22,6 +23,11 @@ const SimpleLogin = (props: NavigationPropsType) => {
     loading,
     handleSignUp,
     handleLogin,
+    goToSignUp,
+    emailLoginControl,
+    emailRules,
+    passwordRules,
+    handleEmailLogin,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
   } = useSimpleLogin(props);
@@ -126,6 +132,46 @@ const SimpleLogin = (props: NavigationPropsType) => {
             <Link
               label="Log in"
               onPress={handleLogin}
+              style={styles.loginText}
+            />
+          </Text>
+          <Separator height={RFValue(20)} />
+
+          {/* Email + password login, alongside the Google option above. */}
+          <TextInput
+            control={emailLoginControl}
+            name="email"
+            label="Email"
+            rules={emailRules}
+            placeholder={'Enter email'}
+            autoCapitalize="none"
+            borderRoundness={25}
+            height={62}
+          />
+          <Separator height={RFValue(20)} />
+          <TextInput
+            control={emailLoginControl}
+            name="password"
+            label="Password"
+            rules={passwordRules}
+            placeholder={'Enter your password'}
+            type="password"
+            borderRoundness={25}
+            height={62}
+          />
+          <Separator height={RFValue(20)} />
+          <Button
+            onPress={handleEmailLogin}
+            label="Log in with email"
+            height={62}
+            disabled={!termsAccepted}
+          />
+          <Separator height={RFValue(20)} />
+          <Text variant="paragraph" style={styles.bottomLink}>
+            {'New here? '}
+            <Link
+              label="Sign up with email"
+              onPress={goToSignUp}
               style={styles.loginText}
             />
           </Text>

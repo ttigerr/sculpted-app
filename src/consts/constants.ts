@@ -49,4 +49,12 @@ export const TOAST_EMAIL_CONFIG = {
   visibilityTime: 2000,
 };
 
+export const TOAST_PROFILE_SAVE_ERROR_CONFIG = {
+  type: 'error',
+  text1:
+    "Your account was created, but we couldn't save your profile details yet",
+  text2: 'You can update them later in Profile',
+  visibilityTime: 4000,
+};
+
 export const FULL_VIRTUE_SCORE = 10;

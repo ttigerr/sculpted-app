@@ -21,6 +21,19 @@ jest.mock('react-native-inappbrowser-reborn', () => ({
   default: {isAvailable: jest.fn(), openAuth: jest.fn()},
 }));
 
+// useSimpleLogin.ts imports emailRules/passwordRules from ../sign-up/useSignUp
+// to avoid duplicating validation; mock out that module's other dependencies
+// so this suite doesn't have to pull in react-native-toast-message/RTK Query.
+jest.mock('react-native-toast-message', () => ({
+  __esModule: true,
+  default: {show: jest.fn()},
+}));
+jest.mock('src/store/api/api', () => ({
+  useUpdateProfileMutation: jest.fn(() => [
+    jest.fn(() => ({unwrap: () => Promise.resolve()})),
+  ]),
+}));
+
 const {signInWithGoogle} = require('src/config/auth/neon-auth') as {
   signInWithGoogle: ReturnType<typeof jest.fn<(...args: any[]) => any>>;
 };
