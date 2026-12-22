@@ -1,27 +1,51 @@
+import {useState} from 'react';
+import {Alert} from 'react-native';
+import {useDispatch} from 'react-redux';
 import {NavigationPropsType} from 'src/utils/types';
 import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {PRIVACY_STATEMENT, TERM_AND_CONDITION} from 'src/consts/constants';
 import InAppBrowser from 'react-native-inappbrowser-reborn';
+import moment from 'moment';
+import {setUserData} from 'src/store/slices/auth/authSlice';
+import {signUpWithEmail} from 'src/config/auth/neon-auth';
+import {useUpdateProfileMutation} from 'src/store/api/api';
+
 type SignUpFormData = {
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   confirmPassword: string;
+  phone: string;
 };
 
 const useSignUp = (navigationProps: NavigationPropsType) => {
   const {navigation} = navigationProps;
+  const dispatch = useDispatch();
+  const [updateProfile] = useUpdateProfileMutation();
+  const [loading, setIsLoading] = useState(false);
+
+  // Date of birth is handled the same way as src/modules/profile/profile-edit:
+  // a DateButton that opens a DateSelector modal, outside react-hook-form.
+  const [open, setOpen] = useState(false);
+  const [bdDate, setBdDate] = useState(new Date());
+  const onConfirmDateSelector = () => setOpen(false);
+
   const {
     control,
     handleSubmit,
+    setValue,
     formState: {errors, isValid},
     getValues,
   } = useForm<FieldValues | SignUpFormData>({
     defaultValues: {
-      name: '',
+      firstName: '',
+      lastName: '',
       email: '',
       password: '',
       confirmPassword: '',
+      phone: '',
     },
   });
 
@@ -58,14 +82,63 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
       }
     },
   };
+  // Phone is profile-only (never a login credential) and optional, so it
+  // has no format validation beyond whatever the user types.
+  const phoneRules = {};
 
-  const onSubmit = handleSubmit(() =>
-    navigation.navigate({
-      name: navigationScreenNames.onboardingFirstStep,
-      params: {source: 'auth'},
-      key: `auth-${Date.now()}`, // this forces a new screen instance
-    }),
-  );
+  const onSubmit = handleSubmit(async data => {
+    const {firstName, lastName, email, password, phone} =
+      data as SignUpFormData;
+    setIsLoading(true);
+    try {
+      const tokens = await signUpWithEmail(
+        email,
+        password,
+        `${firstName} ${lastName}`.trim(),
+      );
+      const birthday = moment(bdDate).toISOString();
+      dispatch(
+        setUserData({
+          token: tokens.accessToken,
+          id: tokens.user.id,
+          name: tokens.user.name,
+          email: tokens.user.email,
+          firstName,
+          lastName,
+          birthday,
+          phone: phone || undefined,
+        }),
+      );
+
+      try {
+        // TODO(KAN-5): PATCH /api/me only persists firstName/lastName/phone
+        // once that backend branch ships; until then this may be a no-op.
+        await updateProfile({
+          firstName,
+          lastName,
+          birthday,
+          phone: phone || undefined,
+        }).unwrap();
+      } catch (error) {
+        console.log('Could not save the profile fields:', error);
+      }
+
+      // Native sign-ups are always new users: send them to onboarding, using
+      // the same object-overload navigate() shape as useSimpleLogin.ts so
+      // route.params stays {source: 'auth'} (not nested under `params`).
+      navigation.navigate({
+        name: navigationScreenNames.onboardingFirstStep,
+        params: {source: 'auth'},
+      });
+    } catch (error) {
+      Alert.alert(
+        'Sign-up failed',
+        (error as Error)?.message ?? 'Please try again.',
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  });
 
   const goToLogin = () => {
     navigation.navigate({
@@ -76,7 +149,6 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
   };
 
   const handleOpenTermUrl = async () => {
-    //Linking.openURL(TERM_AND_CONDITION).catch(err => console.error('Failed to open URL:', err));
     try {
       await InAppBrowser.isAvailable();
       InAppBrowser.openAuth(TERM_AND_CONDITION, '', {
@@ -95,7 +167,6 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
   };
 
   const handleOpenPrivacyUrl = async () => {
-    //Linking.openURL(PRIVACY_STATEMENT).catch(err => console.error('Failed to open URL:', err));
     try {
       await InAppBrowser.isAvailable();
       InAppBrowser.openAuth(PRIVACY_STATEMENT, '', {
@@ -116,13 +187,21 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
   return {
     onSubmit,
     control,
+    setValue,
     errors,
     isValid,
+    loading,
     goToLogin,
     emailRules,
     passwordRules,
     confirmPasswordRules,
     nameRules,
+    phoneRules,
+    open,
+    setOpen,
+    bdDate,
+    setBdDate,
+    onConfirmDateSelector,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
   };

@@ -1,5 +1,6 @@
 import {StyleSheet, ScrollView, View} from 'react-native';
 import React from 'react';
+import moment from 'moment';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 import {
   TextInput,
@@ -10,6 +11,9 @@ import {
   CheckBox,
 } from 'src/modules/core/ui-library';
 import Icon from 'src/modules/core/components/icon';
+import DateButton from 'src/modules/profile/components/date-button';
+import DateSelector from 'src/modules/core/components/date-selector';
+import LoadingModal from 'src/modules/core/components/loading-modal';
 import {NavigationPropsType} from 'src/utils/types';
 import useSignUp from './useSignUp';
 import {theme} from 'src/config/theme';
@@ -20,11 +24,18 @@ const SignUp = (props: NavigationPropsType) => {
   const {
     control,
     onSubmit,
+    loading,
     goToLogin,
     emailRules,
     nameRules,
     passwordRules,
     confirmPasswordRules,
+    phoneRules,
+    open,
+    setOpen,
+    bdDate,
+    setBdDate,
+    onConfirmDateSelector,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
   } = useSignUp(props);
@@ -39,24 +50,36 @@ const SignUp = (props: NavigationPropsType) => {
           <Separator height={RFValue(20)} />
           <TextInput
             control={control}
-            name="email"
-            label="Email"
-            rules={emailRules}
-            placeholder={'Enter email/Phone number'}
-            left={<Icon name="email" size="normal" />}
-            autoCapitalize="none"
+            name="firstName"
+            label="First name"
+            rules={nameRules}
+            placeholder={'Enter first name'}
+            left={<Icon name="user" size="normal" />}
+            maxLength={50}
             borderRoundness={25}
             height={62}
           />
           <Separator height={RFValue(20)} />
           <TextInput
             control={control}
-            name="name"
-            label="Username"
+            name="lastName"
+            label="Last name"
             rules={nameRules}
-            placeholder={'Create username'}
+            placeholder={'Enter last name'}
             left={<Icon name="user" size="normal" />}
             maxLength={50}
+            borderRoundness={25}
+            height={62}
+          />
+          <Separator height={RFValue(20)} />
+          <TextInput
+            control={control}
+            name="email"
+            label="Email"
+            rules={emailRules}
+            placeholder={'Enter email'}
+            left={<Icon name="email" size="normal" />}
+            autoCapitalize="none"
             borderRoundness={25}
             height={62}
           />
@@ -81,6 +104,24 @@ const SignUp = (props: NavigationPropsType) => {
             placeholder={'Re-enter your password'}
             left={<Icon name="lock" size="normal" />}
             type="password"
+            borderRoundness={25}
+            height={62}
+          />
+          <Separator height={RFValue(20)} />
+          <DateButton
+            onPress={() => setOpen(true)}
+            label="Date of birth"
+            innerText={moment(bdDate).format('DD/MM/YYYY') || 'Select date'}
+          />
+          <Separator height={RFValue(20)} />
+          <TextInput
+            control={control}
+            name="phone"
+            label="Phone (optional)"
+            rules={phoneRules}
+            placeholder={'Enter phone number'}
+            type="phone"
+            keyboardType="phone-pad"
             borderRoundness={25}
             height={62}
           />
@@ -114,6 +155,7 @@ const SignUp = (props: NavigationPropsType) => {
             label="Sign up"
             height={62}
             buttonFontSize={24}
+            disabled={!checked}
           />
           <Separator height={RFValue(20)} />
           <Text variant="paragraph" style={styles.bottomLink}>
@@ -122,6 +164,13 @@ const SignUp = (props: NavigationPropsType) => {
           </Text>
           <Separator height={RFValue(42)} />
         </ScrollView>
+        <DateSelector
+          visible={open}
+          onDateChange={setBdDate}
+          date={bdDate}
+          onClose={onConfirmDateSelector}
+        />
+        <LoadingModal visible={loading} />
       </SafeAreaView>
     </MainWrapper>
   );

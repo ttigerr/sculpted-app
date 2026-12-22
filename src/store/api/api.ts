@@ -8,6 +8,15 @@ import {baseQueryWithReauth} from './base-query';
 
 export type CompassRange = {fromDate: string; toDate?: string};
 
+// TODO(KAN-5): firstName/lastName/phone are only persisted once the backend
+// PATCH /api/me accepts them; until then the API may silently ignore them.
+export type ProfileChanges = {
+  firstName?: string;
+  lastName?: string;
+  birthday?: string | null;
+  phone?: string;
+};
+
 // Task as the API sends it. Dates arrive as ISO strings.
 type TaskDto = {
   id: string;
@@ -170,6 +179,14 @@ export const api = createApi({
 
     // ---- account ----
 
+    // Saves profile fields collected outside the Google flow (native
+    // sign-up, profile editing). firstName/lastName/phone depend on the
+    // KAN-5 backend branch adding them to PATCH /api/me; until that ships
+    // the API will likely ignore fields it doesn't know yet.
+    updateProfile: builder.mutation<void, ProfileChanges>({
+      query: changes => ({url: 'me', method: 'PATCH', body: changes}),
+    }),
+
     // Permanently deletes the account and all of its data on the server.
     deleteAccount: builder.mutation<void, void>({
       query: () => ({url: 'me', method: 'DELETE'}),
@@ -212,5 +229,6 @@ export const {
   useCreateTaskMutation,
   useUpdateTaskMutation,
   useDeleteTaskMutation,
+  useUpdateProfileMutation,
   useDeleteAccountMutation,
 } = api;
