@@ -1,9 +1,9 @@
 name: Deploy Sculpted App
 
+# Manual only: the TestFlight lane and signing setup are not working yet, so
+# this must not run on push.
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
 
