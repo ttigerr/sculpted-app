@@ -16,7 +16,6 @@ const ProfileMain = (props: NavigationPropsType) => {
     userData,
     onBackButtonPressed,
     goToEditScreen,
-    resetPassword,
     journalReminder,
     isConfirmationModalVisible,
     isDeleteModalVisible,
@@ -101,14 +100,7 @@ const ProfileMain = (props: NavigationPropsType) => {
           </View>
           <Separator height={RFValue(20)} />
           {/* List items */}
-          <ListItem
-            title="Reset Password"
-            variant="body1"
-            left={<Icon name="lockFocused" size="normal" />}
-            right={<Icon name="right-arrow" size="small" />}
-            onPress={resetPassword}
-          />
-          <Separator height={RFValue(20)} />
+          {/* Hidden: password reset flow is not implemented (mock only); restore a "Reset Password" item calling resetPassword to re-enable. */}
           <ListItem
             title="Journal Reminder"
             variant="body1"
