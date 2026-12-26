@@ -1,3 +1,4 @@
+import {describe, beforeEach, test, expect} from '@jest/globals';
 import authReducer from './authSlice';
 import {AuthState} from 'src/utils/types';
 import {AnyAction} from 'redux';
@@ -16,7 +17,7 @@ describe('Auth Slice', () => {
   beforeEach(() => {
     initialState = {
       token: null,
-      tokenStartDate: undefined,
+      tokenStartDate: null,
       user: userData,
       error: false,
       accountState: 'ACTIVE',

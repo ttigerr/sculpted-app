@@ -1,93 +1,124 @@
-import {useState, useEffect} from 'react';
-import {NavigationPropsType} from 'src/utils/types';
-import {Task, DayListItem} from 'src/utils/types';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {NavigationPropsType, Task} from 'src/utils/types';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import moment from 'moment';
+import {Keyboard} from 'react-native';
+import {useRoute} from '@react-navigation/native';
+import useTasks, {taskDay} from '../hooks/useTasks';
+import useTaskListState from '../hooks/useTaskListState';
 
-interface GroupedTasks {
-  [key: string]: Task[];
-}
+export type TaskListProps = {
+  tasks: Task[];
+};
 
-const useTodoSchedule = (props: NavigationPropsType) => {
-  const {navigation, route} = props;
-  const taskListParams = route.params.taskList;
-  const [taskList, setTaskList] = useState<Task[]>(taskListParams);
-  const [, setSearchQuery] = useState<string>('');
+const useScheduledTaskList = (props: NavigationPropsType) => {
+  const {tasks, isLoading} = useTasks();
+  const route = useRoute();
+  const isJournalRoute = route.name === navigationScreenNames.journal;
+  const scrollViewRef = useRef<any>(null);
+  const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
+    useState<boolean>(false);
+
+  // Upcoming: today to 7 days ahead. The Journal shows tomorrow only.
+  const upcomingTasks = useMemo(() => {
+    if (isJournalRoute) {
+      const tomorrow = moment().add(1, 'days');
+      return tasks.filter(task => taskDay(task).isSame(tomorrow, 'day'));
+    }
+    const startDate = moment().startOf('day');
+    const endDate = moment().add(7, 'days').endOf('day');
+    return tasks.filter(task =>
+      taskDay(task).isBetween(startDate, endDate, 'day', '[]'),
+    );
+  }, [tasks, isJournalRoute]);
+
+  const list = useTaskListState(upcomingTasks, {
+    initialDay: isJournalRoute ? null : moment().startOf('day'),
+    // New tasks added from "tomorrow" in the Journal belong to tomorrow.
+    defaultNewTaskDay: () =>
+      isJournalRoute ? moment().add(1, 'days') : moment(),
+  });
+
+  const completedTaskList = useMemo(
+    () => tasks.filter(task => task.isCompleted),
+    [tasks],
+  );
+  const inCompletedTaskList = useMemo(
+    () => tasks.filter(task => !task.isCompleted),
+    [tasks],
+  );
 
   useEffect(() => {
-    console.log(taskListParams.length);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only on the listed trigger by design
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        scrollViewRef.current?.scrollToEnd({animated: true});
+      },
+    );
+
+    return () => {
+      keyboardDidShowListener.remove();
+    };
   }, []);
 
+  const handleAddScheduledTask = () => {
+    list.handleAddTask();
+    // Only not to directly jump on add task in Journal screen
+    if (!isJournalRoute) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollToEnd({animated: true});
+      }, 300);
+    }
+  };
+
+  const onDeleteSelectedTaskPressed = () => {
+    setIsConfirmationModalVisible(true);
+  };
+
+  const onConfirmationModalClose = () => {
+    setIsConfirmationModalVisible(false);
+  };
+
+  // Handles remove all items
+  const removeSelectedTasks = () => {
+    onConfirmationModalClose();
+    list.removeSelectedTasks();
+  };
+
+  const {navigation} = props;
+
   const goBack = () => navigation.goBack();
-
-  const groupTasksByDate = (tasks: Task[]): GroupedTasks => {
-    return tasks.reduce((acc: GroupedTasks, task) => {
-      const taskDate = moment(task.scheduledDate).startOf('day');
-
-      const tomorrow = moment().add(1, 'day').startOf('day');
-      if (taskDate.isBefore(tomorrow)) {
-        return acc;
-      }
-
-      const dateKey = taskDate.calendar(null, {
-        nextDay: '[Tomorrow]',
-        nextWeek: 'DD MMM YYYY',
-        sameElse: 'DD MMM YYYY',
-      });
-
-      if (!acc[dateKey]) {
-        acc[dateKey] = [];
-      }
-      acc[dateKey].push(task);
-      return acc;
-    }, {});
-  };
-
-  const toggleTaskCompletion = (taskId: string) => {
-    setTaskList(prevTasks =>
-      prevTasks.map(task =>
-        task.id === taskId ? {...task, isCompleted: !task.isCompleted} : task,
-      ),
-    );
-  };
-
-  const handleSearch = (query: string) => {
-    setSearchQuery(query);
-    if (query) {
-      const filteredTasks = taskListParams.filter((task: Task) =>
-        task.title.toLowerCase().includes(query.toLowerCase()),
-      );
-      setTaskList(filteredTasks);
-    } else {
-      setTaskList(taskListParams);
-    }
-  };
-
-  const handleDayPress = (day: DayListItem) => {
-    let filteredTasks;
-    if (day.title == 'All') {
-      filteredTasks = taskListParams;
-    } else {
-      filteredTasks = taskListParams.filter((task: Task) =>
-        moment(task.scheduledDate).isSame(day.date, 'day'),
-      );
-    }
-    setTaskList(filteredTasks);
-  };
-
-  const removeTaskById = (taskId: string) => {
-    setTaskList(prevTasks => prevTasks.filter(task => task.id !== taskId));
-  };
-
   return {
+    scheduledTaskList: list.taskList,
+    isLoading,
     goBack,
-    taskList,
-    groupTasksByDate,
-    toggleTaskCompletion,
-    handleSearch,
-    handleDayPress,
-    removeTaskById,
+    handleSearch: list.handleSearch,
+    toggleScheduleTaskCompletion: list.toggleTaskCompletion,
+    handleAddScheduledTask,
+    handleEditScheduledTask: list.handleEditTask,
+    newScheduledTask: list.newTask,
+    setNewScheduledTask: list.setNewTask,
+    scrollViewRef,
+    isScheduleAdding: list.isAdding,
+    handleSaveScheduledTask: list.handleSaveTask,
+    handleScheduleCancelEdit: list.handleCancelEdit,
+    handleDeleteScheduleTask: list.handleDeleteTask,
+    isShowingScheduleCompleted: list.isShowingCompleted,
+    handleShowScheduleCompleted: list.handleShowCompleted,
+    isSelectedAll: list.isSelectedAll,
+    onSelectAllPressed: list.onSelectAllPressed,
+    handleCancelSelecting: list.handleCancelSelecting,
+    handleToggleSelectItem: list.handleToggleSelectItem,
+    isConfirmationModalVisible,
+    onDeleteSelectedTaskPressed,
+    onConfirmationModalClose,
+    removeSelectedTasks,
+    completedTaskList,
+    inCompletedTaskList,
+    filteredTasks: list.filteredTasks,
+    handleDateFilter: list.handleDateFilter,
+    selectedDate: list.selectedDay?.toDate() ?? null,
   };
 };
 
-export default useTodoSchedule;
+export default useScheduledTaskList;

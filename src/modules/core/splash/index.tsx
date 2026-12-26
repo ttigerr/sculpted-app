@@ -5,28 +5,42 @@ import Animated, {
   useSharedValue,
   withTiming,
   Easing,
+  runOnJS,
 } from 'react-native-reanimated';
 import {SplashLogo, SplashVector} from 'assets/img';
 import {SCREEN_WIDTH, SPLASH_SCREEN_DURATION} from 'src/consts/constants';
 
 interface SplashProps {
-  onAnimationFinished: Function;
+  onAnimationFinished: () => void;
 }
 
-const Splash: React.FC<SplashProps> = () => {
+const Splash: React.FC<SplashProps> = ({onAnimationFinished}) => {
   const logoOpacity = useSharedValue(0);
   const vectorOpacity = useSharedValue(0);
 
   useEffect(() => {
-    logoOpacity.value = withTiming(1, {
-      duration: SPLASH_SCREEN_DURATION,
-      easing: Easing.inOut(Easing.ease),
-    });
     vectorOpacity.value = withTiming(1, {
       duration: SPLASH_SCREEN_DURATION,
       easing: Easing.linear,
     });
-  }, [logoOpacity, vectorOpacity]);
+    // Fire onAnimationFinished when the logo fade-in completes — this is the
+    // signal App.tsx uses to swap splash out for the main navigator.
+    logoOpacity.value = withTiming(
+      1,
+      {
+        duration: SPLASH_SCREEN_DURATION,
+        easing: Easing.inOut(Easing.ease),
+      },
+      finished => {
+        if (finished) {
+          runOnJS(onAnimationFinished)();
+        }
+      },
+    );
+    // Run once on mount: restarting the animation on a parent re-render
+    // would replay the splash.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <MainWrapper>

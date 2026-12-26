@@ -40,9 +40,8 @@ export default Card;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 15,
+    padding: 19,
     backgroundColor: '#161718',
-    borderRadius: 30,
-    margin: 2,
+    borderRadius: 25,
   },
 });

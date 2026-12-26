@@ -1,115 +1,79 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {NavigationPropsType, Task} from 'src/utils/types';
-import {tasksListMock} from 'src/consts/arrays';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import moment from 'moment';
-import {Alert, Keyboard, ScrollView} from 'react-native';
+import {Keyboard} from 'react-native';
+import {useRoute} from '@react-navigation/native';
+import useTasks, {completedFirst, taskDay} from '../hooks/useTasks';
+import useTaskListState from '../hooks/useTaskListState';
 
 export type TaskListProps = {
   tasks: Task[];
 };
 
 const useTaskList = (props: NavigationPropsType) => {
-  const [, setSearchQuery] = useState<string>('');
-  const [taskList, setTaskList] = useState<Task[]>(tasksListMock);
-  const [newTask, setNewTask] = useState<Task | null>(null);
-  const [isAdding, setIsAdding] = useState<boolean>(false);
-  const [isShowingCompleted, setIsShowingCompleted] = useState<boolean>(false);
-  const [isSelectedAll, setIsSelectedAll] = useState<boolean>(false);
+  const {tasks, isLoading} = useTasks();
+  const route = useRoute();
+  const scrollViewRef = useRef<any>(null);
   const [isConfirmationModalVisible, setIsConfirmationModalVisible] =
     useState<boolean>(false);
-  const scrollViewRef = useRef<ScrollView>(null);
+
+  // Today and the past 7 days
+  const recentTasks = useMemo(() => {
+    const startDate = moment().subtract(7, 'days').startOf('day');
+    const endDate = moment().endOf('day');
+    return tasks.filter(task =>
+      taskDay(task).isBetween(startDate, endDate, 'day', '[]'),
+    );
+  }, [tasks]);
+
+  const list = useTaskListState(recentTasks, {
+    initialDay: moment().startOf('day'),
+    defaultNewTaskDay: () => moment(),
+  });
+
+  // Today's tasks only (dashboard, to-do home, journal)
+  const todayTaskList = useMemo(
+    () =>
+      tasks
+        .filter(task => taskDay(task).isSame(moment(), 'day'))
+        .sort(completedFirst),
+    [tasks],
+  );
+  const completedTodayTaskList = useMemo(
+    () => todayTaskList.filter(task => task.isCompleted),
+    [todayTaskList],
+  );
+  const inCompletedTaskList = useMemo(
+    () => recentTasks.filter(task => !task.isCompleted),
+    [recentTasks],
+  );
+
+  const hasTodayTask = list.filteredTasks.some(task =>
+    taskDay(task).isSame(moment(), 'day'),
+  );
+
+  const handleAddTask = () => {
+    list.handleAddTask();
+    // Only not to directly jump on add task in Journal screen
+    if (route.name !== navigationScreenNames.journal) {
+      setTimeout(() => {
+        scrollViewRef.current?.scrollToEnd({animated: true});
+      }, 300);
+    }
+  };
 
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
       () => {
-        scrollViewRef.current?.scrollToEnd({animated: true});
+        // scrollViewRef.current?.scrollToEnd({ animated: true });
       },
     );
-
     return () => {
       keyboardDidShowListener.remove();
     };
   }, []);
-
-  const handleSearch = (query: string) => {
-    setSearchQuery(query);
-    if (query) {
-      const filteredTasks = tasksListMock.filter(task =>
-        task.title.toLowerCase().includes(query.toLowerCase()),
-      );
-      setTaskList(filteredTasks);
-    } else {
-      setTaskList(tasksListMock);
-    }
-  };
-
-  const toggleTaskCompletion = (taskId: string) => {
-    setTaskList(prevTasks =>
-      prevTasks.map(task =>
-        task.id === taskId ? {...task, isCompleted: !task.isCompleted} : task,
-      ),
-    );
-  };
-
-  const handleSaveTask = () => {
-    if (newTask && newTask.title && newTask.description) {
-      setTaskList(prevTaskList => [...prevTaskList, newTask]);
-      setNewTask(null);
-      setIsAdding(false);
-    } else {
-      Alert.alert("Title and description can't be empty");
-    }
-  };
-
-  const handleCancelEdit = () => {
-    setNewTask(null);
-    setIsAdding(false);
-  };
-
-  const handleAddTask = () => {
-    const tempTask: Task = {
-      id: Date.now().toString(),
-      creationDate: moment().toDate(),
-      title: '',
-      description: '',
-      isCompleted: false,
-      isTemporary: true,
-    };
-    setNewTask(tempTask);
-    setIsAdding(true);
-  };
-
-  const handleDeleteTask = (taskId: string) => {
-    setTaskList(prevTasks => prevTasks.filter(task => task.id !== taskId));
-  };
-
-  const handleShowCompleted = (showCompletedOnly: boolean) => {
-    if (!showCompletedOnly) {
-      setTaskList(taskList.filter(task => task.isCompleted));
-    } else {
-      setTaskList(tasksListMock);
-    }
-    setIsShowingCompleted(!isShowingCompleted);
-  };
-
-  const onSelectAllPressed = () => {
-    setIsSelectedAll(!isSelectedAll);
-    setTaskList(taskList.map(task => ({...task, isSelected: true})));
-  };
-
-  const handleCancelSelecting = () => {
-    setIsSelectedAll(false);
-    setTaskList(taskList.map(task => ({...task, isSelected: false})));
-  };
-
-  const handleToggleSelectItem = (taskId: String, isSelected?: boolean) => {
-    setTaskList(
-      taskList.map(item =>
-        item.id === taskId ? {...item, isSelected: !isSelected} : item,
-      ),
-    );
-  };
 
   const onDeleteSelectedTaskPressed = () => {
     setIsConfirmationModalVisible(true);
@@ -119,38 +83,46 @@ const useTaskList = (props: NavigationPropsType) => {
     setIsConfirmationModalVisible(false);
   };
 
-  const removeSelectedTasks = (): void => {
+  // Handles remove all items
+  const removeSelectedTasks = () => {
     onConfirmationModalClose();
-    handleCancelSelecting();
-    setTaskList(taskList.filter(task => !task.isSelected));
+    list.removeSelectedTasks();
   };
 
   const {navigation} = props;
 
   const goBack = () => navigation.goBack();
   return {
-    taskList,
+    taskList: list.taskList,
+    isLoading,
     goBack,
-    handleSearch,
-    toggleTaskCompletion,
+    handleSearch: list.handleSearch,
+    toggleTaskCompletion: list.toggleTaskCompletion,
     handleAddTask,
-    newTask,
-    setNewTask,
+    handleEditTask: list.handleEditTask,
+    newTask: list.newTask,
+    setNewTask: list.setNewTask,
     scrollViewRef,
-    isAdding,
-    handleSaveTask,
-    handleCancelEdit,
-    handleDeleteTask,
-    isShowingCompleted,
-    handleShowCompleted,
-    isSelectedAll,
-    onSelectAllPressed,
-    handleCancelSelecting,
-    handleToggleSelectItem,
+    isAdding: list.isAdding,
+    handleSaveTask: list.handleSaveTask,
+    handleCancelEdit: list.handleCancelEdit,
+    handleDeleteTask: list.handleDeleteTask,
+    isShowingCompleted: list.isShowingCompleted,
+    handleShowCompleted: list.handleShowCompleted,
+    isSelectedAll: list.isSelectedAll,
+    onSelectAllPressed: list.onSelectAllPressed,
+    handleCancelSelecting: list.handleCancelSelecting,
+    handleToggleSelectItem: list.handleToggleSelectItem,
     isConfirmationModalVisible,
     onDeleteSelectedTaskPressed,
     onConfirmationModalClose,
     removeSelectedTasks,
+    inCompletedTaskList,
+    handleDateFilter: list.handleDateFilter,
+    filteredTasks: list.filteredTasks,
+    todayTaskList,
+    completedTodayTaskList,
+    hasTodayTask,
   };
 };
 

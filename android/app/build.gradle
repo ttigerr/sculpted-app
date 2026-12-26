@@ -70,6 +70,33 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'org.webkit:android-jsc:+'
 
+/**
+ * Release signing credentials are never committed. They are read from
+ * android/keystore.properties (gitignored), falling back to environment
+ * variables (for CI). `storeFile` is relative to android/app.
+ */
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def releaseStoreFile = keystoreProperties['storeFile'] ?: System.getenv('ANDROID_KEYSTORE_FILE')
+def releaseStorePassword = keystoreProperties['storePassword'] ?: System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def releaseKeyAlias = keystoreProperties['keyAlias'] ?: System.getenv('ANDROID_KEY_ALIAS')
+def releaseKeyPassword = keystoreProperties['keyPassword'] ?: System.getenv('ANDROID_KEY_PASSWORD')
+
+// Fail clearly on release builds only, so debug builds work without credentials.
+gradle.taskGraph.whenReady { graph ->
+    def signsRelease = graph.allTasks.any {
+        it.project == project && it.name in ['packageRelease', 'signReleaseBundle']
+    }
+    if (signsRelease && !(releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword)) {
+        throw new GradleException('Release signing is not configured: create android/keystore.properties ' +
+            '(storeFile, storePassword, keyAlias, keyPassword) or set ANDROID_KEYSTORE_FILE, ' +
+            'ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD.')
+    }
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -90,11 +117,13 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
-         release {
-            storeFile file('release.keystore')
-            storePassword 'Sculpted'
-            keyAlias 'Sculpted'
-            keyPassword 'Sculpted'
+        release {
+            if (releaseStoreFile) {
+                storeFile file(releaseStoreFile)
+            }
+            storePassword releaseStorePassword
+            keyAlias releaseKeyAlias
+            keyPassword releaseKeyPassword
         }
     }
     buildTypes {
