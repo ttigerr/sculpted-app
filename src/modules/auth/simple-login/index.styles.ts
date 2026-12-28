@@ -6,11 +6,10 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     marginTop: RFValue(20),
-    //marginHorizontal: RFValue(16),
   },
   content: {
     flex: 1,
-    paddingHorizontal: RFValue(16),
+    paddingHorizontal: 24,
   },
   logoContent: {
     flex: 1,
@@ -22,17 +21,11 @@ export const styles = StyleSheet.create({
     height: RFValue(64),
     marginBottom: RFValue(20),
   },
-  termsContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+  actions: {
+    marginTop: 32,
   },
-  termsText: {
-    flex: 1,
-    fontSize: 12,
-  },
-  linkText: {
-    textDecorationLine: 'none',
-    fontSize: 12,
+  hidden: {
+    opacity: 0,
   },
   loginText: {
     fontSize: 16,
@@ -41,15 +34,6 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     alignSelf: 'center',
     color: theme.colors.caption,
-  },
-  boldText: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#333',
-  },
-  lightText: {
-    letterSpacing: 0.16,
-    color: '#555',
   },
   bold: {
     fontSize: RFValue(16),

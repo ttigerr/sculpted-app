@@ -10,6 +10,7 @@ import {resolvePostAuth} from 'src/modules/auth/shared/post-auth-route';
 import {goToPostAuthStep} from 'src/modules/auth/shared/post-auth-navigate';
 import {emailRules, passwordRules} from 'src/modules/auth/sign-up/useSignUp';
 import useContinueWithGoogle from 'src/modules/auth/shared/useContinueWithGoogle';
+import {openPrivacy, openTerms} from 'src/modules/auth/shared/legal-links';
 
 type EmailLoginFormData = {
   email: string;
@@ -74,6 +75,9 @@ const useEmailLogin = ({navigation}: NavigationPropsType) => {
     handleEmailLogin,
     continueWithGoogle,
     goToSignUp,
+    goBack: () => navigation.goBack(),
+    handleOpenTermUrl: openTerms,
+    handleOpenPrivacyUrl: openPrivacy,
   };
 };
 

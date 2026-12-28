@@ -1,5 +1,5 @@
 import React from 'react';
-import {SafeAreaView, View} from 'react-native';
+import {SafeAreaView, ScrollView, View} from 'react-native';
 import {
   Text,
   Link,
@@ -9,10 +9,21 @@ import {
 } from 'src/modules/core/ui-library';
 import {NavigationPropsType} from 'src/utils/types';
 import useEmailLogin from './useEmailLogin';
+import AuthHeader from 'src/modules/auth/components/auth-header';
 import LoadingModal from 'src/modules/core/components/loading-modal';
 import {styles} from './index.styles';
 import {RFValue} from 'react-native-responsive-fontsize';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
+
+const OrDivider = () => (
+  <View style={styles.divider}>
+    <View style={styles.dividerLine} />
+    <Text variant="paragraph" style={styles.dividerText}>
+      {'or'}
+    </Text>
+    <View style={styles.dividerLine} />
+  </View>
+);
 
 const EmailLogin = (props: NavigationPropsType) => {
   const {
@@ -23,60 +34,86 @@ const EmailLogin = (props: NavigationPropsType) => {
     handleEmailLogin,
     continueWithGoogle,
     goToSignUp,
+    goBack,
+    handleOpenTermUrl,
+    handleOpenPrivacyUrl,
   } = useEmailLogin(props);
 
   return (
     <MainWrapper>
       <SafeAreaView style={styles.container}>
-        <View style={styles.content}>
-          <Text variant="h1" style={{fontSize: 36, lineHeight: 53}}>
-            {'Log in'}
-          </Text>
-          <Separator height={RFValue(20)} />
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled">
+          <AuthHeader onBack={goBack} />
+          <View style={styles.form}>
+            <Text variant="h1" style={styles.title}>
+              {'Log in'}
+            </Text>
+            <Separator height={RFValue(20)} />
 
-          <TextInput
-            control={emailLoginControl}
-            name="email"
-            label="Email"
-            rules={emailRules}
-            placeholder={'Enter email'}
-            autoCapitalize="none"
-            borderRoundness={25}
-            height={62}
-          />
-          <Separator height={RFValue(20)} />
-          <TextInput
-            control={emailLoginControl}
-            name="password"
-            label="Password"
-            rules={passwordRules}
-            placeholder={'Enter your password'}
-            type="password"
-            borderRoundness={25}
-            height={62}
-          />
-          <Separator height={RFValue(20)} />
-          <Button onPress={handleEmailLogin} label="Log in" height={62} />
-          <Separator height={RFValue(20)} />
-          <Button
-            onPress={continueWithGoogle}
-            label="Continue with Google"
-            mode="outlined"
-            height={62}
-          />
-          <Separator height={RFValue(20)} />
+            <TextInput
+              control={emailLoginControl}
+              name="email"
+              label="Email"
+              rules={emailRules}
+              placeholder={'Enter email'}
+              autoCapitalize="none"
+              variant="filled"
+              borderRoundness={25}
+              height={56}
+            />
+            <Separator height={RFValue(20)} />
+            <TextInput
+              control={emailLoginControl}
+              name="password"
+              label="Password"
+              rules={passwordRules}
+              placeholder={'Enter your password'}
+              type="password"
+              variant="filled"
+              borderRoundness={25}
+              height={56}
+            />
+            <Separator height={RFValue(20)} />
+            <Button onPress={handleEmailLogin} label="Log in" height={56} />
+            <OrDivider />
+            <Button
+              onPress={continueWithGoogle}
+              label="Continue with Google"
+              mode="outlined"
+              height={56}
+              // The outlined button's own padding clips the label at 56.
+              style={styles.outlinedButton}
+            />
+            <Separator height={16} />
+            <Text variant="caption" style={styles.legal}>
+              {'By continuing, you agree to our '}
+              <Link
+                label="Terms of Service"
+                onPress={handleOpenTermUrl}
+                style={styles.legalLink}
+              />
+              {' and '}
+              <Link
+                label="Privacy Policy"
+                onPress={handleOpenPrivacyUrl}
+                style={styles.legalLink}
+              />
+            </Text>
+          </View>
 
           <Text variant="paragraph" style={styles.bottomLink}>
             {'New here? '}
             <Link
               label="Sign up"
               onPress={goToSignUp}
-              style={styles.loginText}
+              style={styles.signUpText}
             />
           </Text>
-
-          <LoadingModal visible={loading} />
-        </View>
+          <Separator height={RFValue(20)} />
+        </ScrollView>
+        <LoadingModal visible={loading} />
       </SafeAreaView>
     </MainWrapper>
   );

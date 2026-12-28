@@ -104,6 +104,8 @@ export const theme = {
     textInputColor: '#F4F4F4',
     textInputBorderColor: '#606060',
     textInputFocusBorderColor: '#F4F4F4',
+    filledInputBackground: '#161718',
+    inputError: '#FF505A',
     progressBarColor: '#F4F4F4',
     progressBarBackgroundColor: '#1F2021',
     editTextInputColor: '#BDC1C3',

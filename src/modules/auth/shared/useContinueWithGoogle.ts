@@ -14,9 +14,7 @@ import {Dispatch, UnknownAction} from '@reduxjs/toolkit';
 // Sign-up and log-in are the same Google flow; the API says whether this
 // is a new user, who still has to pick their virtues in onboarding.
 //
-// Shared between src/modules/auth/simple-login and
-// src/modules/auth/email-login, which both offer a "Continue with Google"
-// button alongside their native-credential forms.
+// Offered on src/modules/auth/email-login.
 const useContinueWithGoogle = (
   navigation: NavigationPropsType['navigation'],
   dispatch: Dispatch<UnknownAction>,

@@ -4,19 +4,11 @@ import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {useDispatch} from 'react-redux';
 import {setToken} from 'src/store/slices/auth/authSlice';
 import {getAccessToken} from 'src/config/storage/token-storage';
-import InAppBrowser from 'react-native-inappbrowser-reborn';
-import {PRIVACY_STATEMENT, TERM_AND_CONDITION} from 'src/consts/constants';
-import useContinueWithGoogle from 'src/modules/auth/shared/useContinueWithGoogle';
 import {resolvePostAuth} from 'src/modules/auth/shared/post-auth-route';
 import {goToPostAuthStep} from 'src/modules/auth/shared/post-auth-navigate';
 
 const useSimpleLogin = ({navigation}: NavigationPropsType) => {
   const dispatch = useDispatch();
-  const {continueWithGoogle, loading} = useContinueWithGoogle(
-    navigation,
-    dispatch,
-  );
-
   // True until we know whether a saved session sends the user elsewhere.
   const [checkingSession, setCheckingSession] = useState(true);
 
@@ -57,9 +49,7 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
     };
   }, [dispatch, navigation]);
 
-  const handleSignUp = continueWithGoogle;
-
-  const goToSignUp = () => {
+  const handleGetStarted = () => {
     navigation.navigate({
       name: navigationScreenNames.signUp,
       params: {source: 'auth'},
@@ -70,52 +60,10 @@ const useSimpleLogin = ({navigation}: NavigationPropsType) => {
     navigation.navigate(navigationScreenNames.emailLogin);
   };
 
-  const handleOpenTermUrl = async () => {
-    //Linking.openURL(TERM_AND_CONDITION).catch(err => console.error('Failed to open URL:', err));
-    try {
-      await InAppBrowser.isAvailable();
-      InAppBrowser.openAuth(TERM_AND_CONDITION, '', {
-        dismissButtonStyle: 'cancel',
-        ephemeralWebSession: false,
-
-        // For android
-        showTitle: true,
-        enableUrlBarHiding: true,
-        enableDefaultShare: true,
-        forceCloseOnRedirection: true,
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const handleOpenPrivacyUrl = async () => {
-    //Linking.openURL(PRIVACY_STATEMENT).catch(err => console.error('Failed to open URL:', err));
-    try {
-      await InAppBrowser.isAvailable();
-      InAppBrowser.openAuth(PRIVACY_STATEMENT, '', {
-        dismissButtonStyle: 'cancel',
-        ephemeralWebSession: false,
-
-        // For android
-        showTitle: true,
-        enableUrlBarHiding: true,
-        enableDefaultShare: true,
-        forceCloseOnRedirection: true,
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   return {
     checkingSession,
-    loading,
-    handleSignUp,
-    goToSignUp,
+    handleGetStarted,
     goToEmailLogin,
-    handleOpenTermUrl,
-    handleOpenPrivacyUrl,
   };
 };
 

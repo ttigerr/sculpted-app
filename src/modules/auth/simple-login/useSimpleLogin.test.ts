@@ -7,10 +7,6 @@ jest.mock('react-redux', () => {
   const dispatch = jest.fn();
   return {useDispatch: () => dispatch};
 });
-jest.mock('src/config/auth/neon-auth', () => ({
-  signInWithGoogle: jest.fn(),
-  SignInCancelledError: class SignInCancelledError extends Error {},
-}));
 jest.mock('src/config/storage/token-storage', () => ({
   getAccessToken: jest.fn(),
 }));
@@ -20,11 +16,6 @@ jest.mock('src/modules/auth/shared/post-auth-route', () => ({
 jest.mock('src/modules/auth/shared/post-auth-navigate', () => ({
   goToPostAuthStep: jest.fn(),
 }));
-jest.mock('react-native-inappbrowser-reborn', () => ({
-  __esModule: true,
-  default: {isAvailable: jest.fn(), openAuth: jest.fn()},
-}));
-
 const {getAccessToken} = require('src/config/storage/token-storage') as {
   getAccessToken: jest.Mock<() => Promise<string | null>>;
 };
@@ -124,4 +115,17 @@ it('navigates to the dedicated email-login screen from the "Log in" link', async
   expect(navigation.navigate).toHaveBeenCalledWith(
     navigationScreenNames.emailLogin,
   );
+});
+
+it('goes to Sign Up from "Get Started"', async () => {
+  const {result, navigation} = await launch();
+
+  act(() => {
+    result.current.handleGetStarted();
+  });
+
+  expect(navigation.navigate).toHaveBeenCalledWith({
+    name: navigationScreenNames.signUp,
+    params: {source: 'auth'},
+  });
 });
