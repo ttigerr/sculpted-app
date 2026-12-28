@@ -18,6 +18,13 @@ jest.mock('src/store/api/api', () => ({
   useSaveIntegrationsMutation: () => [mockSave],
 }));
 
+let mockOnFocus: () => void = () => {};
+jest.mock('@react-navigation/native', () => ({
+  useFocusEffect: (callback: () => void) => {
+    mockOnFocus = callback;
+  },
+}));
+
 const Toast = require('react-native-toast-message').default;
 
 const makeNavigation = () => ({
@@ -158,4 +165,81 @@ it('skips straight to the reminder step and saves no interest', () => {
   expect(mockSave).toHaveBeenCalledWith({interested: []});
   expect(mockUnwrap).not.toHaveBeenCalled();
   expect(Toast.show).not.toHaveBeenCalled();
+});
+
+it('ignores Skip while a Continue save is in flight', async () => {
+  let finish: (value: unknown) => void = () => {};
+  mockUnwrap.mockReturnValue(new Promise(resolve => (finish = resolve)));
+  const {result, navigation} = setup();
+  act(() => result.current.toggleProvider('garmin'));
+
+  let pending: Promise<void> | undefined;
+  act(() => {
+    pending = result.current.onSubmit();
+  });
+  act(() => result.current.onSkip());
+
+  await act(async () => {
+    finish({});
+    await pending;
+  });
+  expect(mockSave).toHaveBeenCalledTimes(1);
+  expect(mockSave).toHaveBeenCalledWith({interested: ['garmin']});
+  expect(navigation.navigate).toHaveBeenCalledTimes(1);
+});
+
+it('ignores Skip after Continue has saved', async () => {
+  const {result, navigation} = setup();
+  act(() => result.current.toggleProvider('garmin'));
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+  act(() => result.current.onSkip());
+
+  expect(mockSave).toHaveBeenCalledTimes(1);
+  expect(navigation.navigate).toHaveBeenCalledTimes(1);
+});
+
+it('ignores Continue and repeat Skip after Skip has started a save', async () => {
+  const {result, navigation} = setup();
+  act(() => result.current.toggleProvider('garmin'));
+
+  await act(async () => {
+    result.current.onSkip();
+    await result.current.onSubmit();
+    result.current.onSkip();
+  });
+
+  expect(mockSave).toHaveBeenCalledTimes(1);
+  expect(mockSave).toHaveBeenCalledWith({interested: []});
+  expect(navigation.navigate).toHaveBeenCalledTimes(1);
+});
+
+it('still allows Skip after a failed Continue save', async () => {
+  jest.spyOn(console, 'error').mockImplementationOnce(() => {});
+  mockUnwrap.mockRejectedValue(new Error('offline'));
+  const {result, navigation} = setup();
+  act(() => result.current.toggleProvider('garmin'));
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+  act(() => result.current.onSkip());
+
+  expect(navigation.navigate).toHaveBeenCalledWith(reminderStep);
+});
+
+it('works again when the user comes back to the screen', async () => {
+  const {result, navigation} = setup();
+  act(() => result.current.onSkip());
+  act(() => mockOnFocus());
+  act(() => result.current.toggleProvider('coros'));
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+
+  expect(mockSave).toHaveBeenLastCalledWith({interested: ['coros']});
+  expect(navigation.navigate).toHaveBeenCalledTimes(2);
 });

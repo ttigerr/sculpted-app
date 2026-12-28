@@ -64,7 +64,7 @@ const DevicesStep = (props: NavigationPropsType) => {
       </SafeAreaView>
       <SafeAreaView style={styles.buttonContainer}>
         <Button
-          onPress={onSubmit}
+          onPress={isSaving ? undefined : onSubmit}
           disabled={isSaving}
           label="Continue"
           height={62}
@@ -73,7 +73,7 @@ const DevicesStep = (props: NavigationPropsType) => {
         <Separator height={RFValue(12)} />
         <Button
           mode="outlined"
-          onPress={onSkip}
+          onPress={isSaving ? undefined : onSkip}
           disabled={isSaving}
           label="Skip for now"
           height={62}

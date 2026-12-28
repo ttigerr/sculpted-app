@@ -1,4 +1,5 @@
-import {useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import {NavigationPropsType} from 'src/utils/types';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
@@ -14,6 +15,8 @@ const useOnboardingDevices = (props: NavigationPropsType) => {
   const source = route.params?.source ?? '';
   const [selected, setSelected] = useState<Provider[]>([]);
   const [isSaving, setIsSaving] = useState(false);
+  // Shared by Continue and Skip, so only one answer is ever sent: held while a
+  // save is in flight and after it went through.
   const submittingRef = useRef(false);
   const isMountedRef = useRef(true);
   const [saveIntegrations] = useSaveIntegrationsMutation();
@@ -24,6 +27,14 @@ const useOnboardingDevices = (props: NavigationPropsType) => {
       isMountedRef.current = false;
     };
   }, []);
+
+  // This screen stays mounted under the reminder step. Coming back to it is a
+  // new choice, so both buttons must work again.
+  useFocusEffect(
+    useCallback(() => {
+      submittingRef.current = false;
+    }, []),
+  );
 
   const goBack = () => navigation.goBack();
 
@@ -41,7 +52,7 @@ const useOnboardingDevices = (props: NavigationPropsType) => {
     });
 
   const onSubmit = async () => {
-    // Ignore extra taps while the request is in flight.
+    // Ignore taps once either button has started a save.
     if (submittingRef.current) {
       return;
     }
@@ -58,10 +69,11 @@ const useOnboardingDevices = (props: NavigationPropsType) => {
         goToReminder();
       }
     } catch (error) {
+      // Nothing was saved, so let the user retry or skip.
+      submittingRef.current = false;
       console.error('Error saving device interest:', error);
       Toast.show(TOAST_SAVE_ERROR_CONFIG);
     } finally {
-      submittingRef.current = false;
       setIsSaving(false);
     }
   };
@@ -70,6 +82,7 @@ const useOnboardingDevices = (props: NavigationPropsType) => {
     if (submittingRef.current) {
       return;
     }
+    submittingRef.current = true;
     // Fire and forget: a failed save must never hold up onboarding.
     saveIntegrations({interested: []});
     goToReminder();
