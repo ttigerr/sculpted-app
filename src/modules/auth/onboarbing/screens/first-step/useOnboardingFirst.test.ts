@@ -68,17 +68,16 @@ describe('useOnboardingFirstStep onSubmit', () => {
       virtue2: 'Wisdom',
       virtue3: 'Justice',
     });
-    expect(navigation.navigate).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: navigationScreenNames.onboardingSecondStep,
-      }),
-    );
+    expect(navigation.navigate).toHaveBeenCalledWith({
+      name: navigationScreenNames.onboardingDevicesStep,
+      params: {source: 'auth'},
+    });
   });
 
-  it('skips postCompass and still navigates to step 2 when today entry already exists', async () => {
+  it('skips postCompass and still navigates to the devices step when today entry already exists', async () => {
     // The 07ad282 fix: a same-day re-entry (isNewUser=true but today's entry exists)
     // previously showed a toast and returned, leaving the user stuck on step 1.
-    // After the fix, the existing entry is preserved and navigation to step 2 always happens.
+    // After the fix, the existing entry is preserved and navigation onwards always happens.
     compassService.getUserCompass.mockResolvedValue([
       {
         id: 1,
@@ -110,11 +109,10 @@ describe('useOnboardingFirstStep onSubmit', () => {
     });
 
     expect(compassService.postCompass).not.toHaveBeenCalled();
-    expect(navigation.navigate).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: navigationScreenNames.onboardingSecondStep,
-      }),
-    );
+    expect(navigation.navigate).toHaveBeenCalledWith({
+      name: navigationScreenNames.onboardingDevicesStep,
+      params: {source: 'auth'},
+    });
   });
 
   it('shows a toast and does not navigate when fewer than 3 virtues are selected', async () => {

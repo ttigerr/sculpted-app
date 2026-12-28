@@ -92,7 +92,7 @@ const useOnboardingFirstStep = (props: NavigationPropsType) => {
         }
 
         navigation.navigate({
-          name: navigationScreenNames.onboardingSecondStep,
+          name: navigationScreenNames.onboardingDevicesStep,
           params: {source},
         });
       } catch (error) {
