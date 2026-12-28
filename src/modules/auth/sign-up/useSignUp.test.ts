@@ -231,3 +231,27 @@ it('goToLogin navigates to the dedicated email-login screen', () => {
   const [arg] = (navigation.navigate as any).mock.calls[0];
   expect(arg.name).toBe(navigationScreenNames.emailLogin);
 });
+
+it('sends the date of birth as YYYY-MM-DD', async () => {
+  (signUpWithEmail as any).mockResolvedValue({
+    accessToken: 'access-1',
+    user: {id: 'u1', name: 'Ann Lee', email: 'ann@example.com'},
+    isNewUser: true,
+  });
+  const navigation = makeNavigation();
+  const {result} = renderHook(() => useSignUp({navigation, route: baseRoute}));
+  await fillForm(result);
+  // Late in the local day, so a UTC conversion would shift the date in some
+  // time zones.
+  await act(async () => {
+    result.current.setBdDate(new Date(1990, 0, 5, 23, 30));
+  });
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+
+  expect(mockUpdateProfile).toHaveBeenCalledWith(
+    expect.objectContaining({birthday: '1990-01-05'}),
+  );
+});

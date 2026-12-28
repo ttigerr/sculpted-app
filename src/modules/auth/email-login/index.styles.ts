@@ -8,11 +8,43 @@ export const styles = StyleSheet.create({
     marginTop: RFValue(20),
   },
   content: {
-    flex: 1,
-    paddingHorizontal: RFValue(16),
-    justifyContent: 'center',
+    flexGrow: 1,
+    paddingHorizontal: 24,
   },
-  loginText: {
+  form: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingVertical: 24,
+  },
+  title: {
+    fontSize: 28,
+    lineHeight: 36,
+  },
+  outlinedButton: {
+    paddingVertical: 0,
+  },
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 20,
+  },
+  dividerLine: {
+    flex: 1,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: theme.colors.textInputBorderColor,
+  },
+  dividerText: {
+    marginHorizontal: 12,
+    color: theme.colors.caption,
+  },
+  legal: {
+    textAlign: 'center',
+    lineHeight: 18,
+  },
+  legalLink: {
+    fontSize: 12,
+  },
+  signUpText: {
     fontSize: 16,
   },
   bottomLink: {

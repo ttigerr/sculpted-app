@@ -9,14 +9,29 @@ type DateButtonProps = {
   innerText: string;
   label: string;
   onPress: () => void;
+  // Matches TextInput's 'filled' variant.
+  variant?: 'outlined' | 'filled';
+  hasError?: boolean;
 };
-const DateButton: React.FC<DateButtonProps> = ({innerText, label, onPress}) => {
+const DateButton: React.FC<DateButtonProps> = ({
+  innerText,
+  label,
+  onPress,
+  variant = 'outlined',
+  hasError = false,
+}) => {
   return (
     <View style={styles.container}>
       <Text style={styles.label} variant="body2">
         {label}
       </Text>
-      <Pressable style={styles.inputContainer} onPress={onPress}>
+      <Pressable
+        style={[
+          styles.inputContainer,
+          variant === 'filled' && styles.filled,
+          variant === 'filled' && hasError && styles.filledError,
+        ]}
+        onPress={onPress}>
         <Text style={styles.placeholder}>{innerText}</Text>
         <Icon name="calendar" />
       </Pressable>
@@ -42,6 +57,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  filled: {
+    height: 56,
+    backgroundColor: theme.colors.filledInputBackground,
+    borderColor: 'transparent',
+    borderRadius: 25,
+  },
+  filledError: {
+    borderColor: theme.colors.inputError,
   },
   placeholder: {
     fontSize: 16,

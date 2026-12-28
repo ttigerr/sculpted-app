@@ -10,7 +10,7 @@ import {
   Separator,
   CheckBox,
 } from 'src/modules/core/ui-library';
-import Icon from 'src/modules/core/components/icon';
+import AuthHeader from 'src/modules/auth/components/auth-header';
 import DateButton from 'src/modules/profile/components/date-button';
 import DateSelector from 'src/modules/core/components/date-selector';
 import LoadingModal from 'src/modules/core/components/loading-modal';
@@ -41,14 +41,17 @@ const SignUp = (props: NavigationPropsType) => {
     onConfirmDateSelector,
     handleOpenTermUrl,
     handleOpenPrivacyUrl,
+    goBack,
   } = useSignUp(props);
   const [checked, setChecked] = React.useState(true);
   return (
     <MainWrapper>
       <SafeAreaView style={styles.container}>
         <ScrollView style={styles.scrollView}>
-          <Text variant="h1" style={{fontSize: 36, lineHeight: 53}}>
-            {'Unleash Your Full Potential!!'}
+          <AuthHeader onBack={goBack} />
+          <Separator height={RFValue(20)} />
+          <Text variant="h1" style={styles.title}>
+            {'Create your account'}
           </Text>
           <Separator height={RFValue(20)} />
           <TextInput
@@ -57,10 +60,10 @@ const SignUp = (props: NavigationPropsType) => {
             label="First name"
             rules={nameRules}
             placeholder={'Enter first name'}
-            left={<Icon name="user" size="normal" />}
             maxLength={50}
+            variant="filled"
             borderRoundness={25}
-            height={62}
+            height={56}
           />
           <Separator height={RFValue(20)} />
           <TextInput
@@ -69,10 +72,10 @@ const SignUp = (props: NavigationPropsType) => {
             label="Last name"
             rules={nameRules}
             placeholder={'Enter last name'}
-            left={<Icon name="user" size="normal" />}
             maxLength={50}
+            variant="filled"
             borderRoundness={25}
-            height={62}
+            height={56}
           />
           <Separator height={RFValue(20)} />
           <TextInput
@@ -81,10 +84,10 @@ const SignUp = (props: NavigationPropsType) => {
             label="Email"
             rules={emailRules}
             placeholder={'Enter email'}
-            left={<Icon name="email" size="normal" />}
             autoCapitalize="none"
+            variant="filled"
             borderRoundness={25}
-            height={62}
+            height={56}
           />
           <Separator height={RFValue(20)} />
           <TextInput
@@ -93,10 +96,10 @@ const SignUp = (props: NavigationPropsType) => {
             label="Password"
             rules={passwordRules}
             placeholder={'Enter your password'}
-            left={<Icon name="lock" size="normal" />}
             type="password"
+            variant="filled"
             borderRoundness={25}
-            height={62}
+            height={56}
           />
           <Separator height={RFValue(20)} />
           <TextInput
@@ -105,15 +108,17 @@ const SignUp = (props: NavigationPropsType) => {
             label="Confirm Password"
             rules={confirmPasswordRules}
             placeholder={'Re-enter your password'}
-            left={<Icon name="lock" size="normal" />}
             type="password"
+            variant="filled"
             borderRoundness={25}
-            height={62}
+            height={56}
           />
           <Separator height={RFValue(20)} />
           <DateButton
             onPress={() => setOpen(true)}
             label="Date of birth"
+            variant="filled"
+            hasError={Boolean(dobError)}
             innerText={moment(bdDate).format('DD/MM/YYYY') || 'Select date'}
           />
           {dobError && (
@@ -130,8 +135,9 @@ const SignUp = (props: NavigationPropsType) => {
             placeholder={'Enter phone number'}
             type="phone"
             keyboardType="phone-pad"
+            variant="filled"
             borderRoundness={25}
-            height={62}
+            height={56}
           />
           <Separator height={RFValue(20)} />
 
@@ -159,9 +165,10 @@ const SignUp = (props: NavigationPropsType) => {
           </View>
           <Separator height={RFValue(20)} />
           <Button
-            onPress={onSubmit}
+            // `disabled` only dims this button, so drop the handler too.
+            onPress={checked ? onSubmit : undefined}
             label="Sign up"
-            height={62}
+            height={56}
             buttonFontSize={24}
             disabled={!checked}
           />
@@ -193,7 +200,11 @@ const styles = StyleSheet.create({
     marginTop: RFValue(20),
   },
   scrollView: {
-    paddingHorizontal: RFValue(16),
+    paddingHorizontal: 24,
+  },
+  title: {
+    fontSize: 28,
+    lineHeight: 36,
   },
   bottomLink: {
     fontSize: 16,

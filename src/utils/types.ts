@@ -4,6 +4,7 @@ export type NavigationType = {
   push: Function;
   navigate: Function;
   goBack: Function;
+  canGoBack?: () => boolean;
   dispatch: Function;
   reset: Function;
   getParent?: () => NavigationType | undefined;

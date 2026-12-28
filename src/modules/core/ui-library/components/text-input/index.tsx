@@ -58,6 +58,8 @@ type MtxInputPropsType = PaperInputProps & {
   left?: React.ReactNode;
   height?: number;
   borderRoundness?: number;
+  // 'filled' has a solid background and a border only on focus or error.
+  variant?: 'outlined' | 'filled';
 };
 
 const TextInput = forwardRef<TextInputBase, MtxInputPropsType>(
@@ -86,11 +88,13 @@ const TextInput = forwardRef<TextInputBase, MtxInputPropsType>(
       left,
       height,
       borderRoundness,
+      variant = 'outlined',
       ...rest
     },
     ref,
   ) => {
     const isPassword = type == 'password';
+    const isFilled = variant === 'filled';
     const [showPassword, setShowPassword] = useState(isPassword);
 
     return (
@@ -115,13 +119,23 @@ const TextInput = forwardRef<TextInputBase, MtxInputPropsType>(
                 ref={ref}
                 maxLength={maxLength}
                 mode="outlined"
-                outlineColor={theme.colors.textInputBorderColor}
+                outlineColor={
+                  isFilled ? 'transparent' : theme.colors.textInputBorderColor
+                }
                 activeOutlineColor={theme.colors.textInputFocusBorderColor}
                 textColor={theme.colors.textInputColor}
                 placeholderTextColor={theme.colors.textInputBorderColor}
                 placeholder={placeholder}
-                theme={{roundness: borderRoundness}}
-                style={[styles.input, {height: height}]}
+                theme={{
+                  roundness: borderRoundness,
+                  ...(isFilled && {colors: {error: theme.colors.inputError}}),
+                }}
+                {...(isFilled && {error: Boolean(error)})}
+                style={[
+                  styles.input,
+                  isFilled && styles.filledInput,
+                  {height: height},
+                ]}
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
@@ -166,8 +180,11 @@ const styles = StyleSheet.create({
     color: theme.colors.textInputFocusBorderColor,
     backgroundColor: '#00000000',
   },
+  filledInput: {
+    backgroundColor: theme.colors.filledInputBackground,
+  },
   errorLabel: {
-    color: '#FF505A',
+    color: theme.colors.inputError,
     lineHeight: RFValue(0),
     fontSize: RFValue(12),
   },

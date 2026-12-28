@@ -115,6 +115,36 @@ describe('useOnboardingFirstStep onSubmit', () => {
     });
   });
 
+  it.each([
+    [true, navigationScreenNames.onboardingSecondStep],
+    [false, navigationScreenNames.onboardingDevicesStep],
+  ])('with devicesAnswered=%s goes on to %s', async (devicesAnswered, name) => {
+    const navigation = makeNavigation();
+    const route = {
+      ...baseRoute,
+      params: {source: 'auth', devicesAnswered},
+    };
+    const {result} = renderHook(() =>
+      useOnboardingFirstStep({navigation, route}),
+    );
+
+    for (const v of VIRTUES) {
+      act(() => {
+        result.current.toggleChip(v);
+      });
+    }
+
+    await act(async () => {
+      await result.current.onSubmit();
+    });
+
+    expect(compassService.postCompass).toHaveBeenCalledTimes(1);
+    expect(navigation.navigate).toHaveBeenCalledWith({
+      name,
+      params: {source: 'auth'},
+    });
+  });
+
   it('shows a toast and does not navigate when fewer than 3 virtues are selected', async () => {
     const Toast = require('react-native-toast-message').default;
     const navigation = makeNavigation();

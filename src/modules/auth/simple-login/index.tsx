@@ -1,32 +1,16 @@
 import React, {useEffect, useRef} from 'react';
 import {View, SafeAreaView, Image, ImageStyle, Animated} from 'react-native';
-import {
-  Text,
-  CheckBox,
-  Link,
-  Separator,
-  Button,
-} from 'src/modules/core/ui-library';
+import {Text, Link, Separator, Button} from 'src/modules/core/ui-library';
 import {NavigationPropsType} from 'src/utils/types';
 import useSimpleLogin from './useSimpleLogin';
 import {SplashLogo} from 'assets/img';
-// import {SplashLogo} from 'assets/img'; // Option 1: Use existing image
-// import YourNewImage from 'assets/img/your-new-image.png'; // Option 2: Use local file
-import LoadingModal from 'src/modules/core/components/loading-modal';
 import {styles} from './index.styles';
 import {RFValue} from 'react-native-responsive-fontsize';
 import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
 
 const SimpleLogin = (props: NavigationPropsType) => {
-  const {
-    loading,
-    handleSignUp,
-    goToEmailLogin,
-    handleOpenTermUrl,
-    handleOpenPrivacyUrl,
-  } = useSimpleLogin(props);
-
-  const [termsAccepted, setTermsAccepted] = React.useState(true);
+  const {checkingSession, handleGetStarted, goToEmailLogin} =
+    useSimpleLogin(props);
 
   // Handle the animations
   const fadeAnim1 = useRef(new Animated.Value(0)).current;
@@ -89,49 +73,32 @@ const SimpleLogin = (props: NavigationPropsType) => {
             </Animated.Text>
           </View>
 
-          {/* Term of service and privacy parts */}
-          <View style={styles.termsContainer}>
-            <CheckBox
-              checked={termsAccepted}
-              onPress={() => setTermsAccepted(!termsAccepted)}
+          {/* Kept in the layout but hidden while a saved session is checked,
+              so nobody taps into sign-up just before being moved on. */}
+          <View
+            testID="landing-actions"
+            style={[styles.actions, checkingSession && styles.hidden]}
+            pointerEvents={checkingSession ? 'none' : 'auto'}
+            accessibilityElementsHidden={checkingSession}
+            importantForAccessibility={
+              checkingSession ? 'no-hide-descendants' : 'auto'
+            }>
+            <Button
+              onPress={handleGetStarted}
+              label="Get Started"
+              height={62}
             />
-            <Text variant="caption" style={styles.termsText}>
-              {'By signing up, you agree to our '}
+            <Separator height={16} />
+            <Text variant="paragraph" style={styles.bottomLink}>
+              {'Already have an account? '}
               <Link
-                label="Terms of Service"
-                onPress={handleOpenTermUrl}
-                style={styles.linkText}
-              />
-              {' and '}
-              <Link
-                label="Privacy Policy"
-                onPress={handleOpenPrivacyUrl}
-                style={styles.linkText}
+                label="Log in"
+                onPress={goToEmailLogin}
+                style={styles.loginText}
               />
             </Text>
           </View>
-          <Separator height={RFValue(20)} />
-
-          {/* Sign up button */}
-          <Button
-            onPress={handleSignUp}
-            label="Sign up"
-            height={62}
-            disabled={!termsAccepted}
-          />
-          <Separator height={RFValue(20)} />
-
-          <Text variant="paragraph" style={styles.bottomLink}>
-            {'Already have an account? '}
-            <Link
-              label="Log in"
-              onPress={goToEmailLogin}
-              style={styles.loginText}
-            />
-          </Text>
           <Separator height={RFValue(42)} />
-
-          <LoadingModal visible={loading} />
         </View>
       </SafeAreaView>
     </MainWrapper>

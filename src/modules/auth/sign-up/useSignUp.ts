@@ -4,12 +4,8 @@ import {useDispatch} from 'react-redux';
 import {NavigationPropsType} from 'src/utils/types';
 import {useForm, FieldValues} from 'react-hook-form';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
-import {
-  PRIVACY_STATEMENT,
-  TERM_AND_CONDITION,
-  TOAST_PROFILE_SAVE_ERROR_CONFIG,
-} from 'src/consts/constants';
-import InAppBrowser from 'react-native-inappbrowser-reborn';
+import {TOAST_PROFILE_SAVE_ERROR_CONFIG} from 'src/consts/constants';
+import {openPrivacy, openTerms} from 'src/modules/auth/shared/legal-links';
 import moment from 'moment';
 import Toast from 'react-native-toast-message';
 import {setUserData} from 'src/store/slices/auth/authSlice';
@@ -120,7 +116,8 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
         password,
         `${firstName} ${lastName}`.trim(),
       );
-      const birthday = moment(bdDate).toISOString();
+      // The API takes a calendar date, not a timestamp.
+      const birthday = moment(bdDate).format('YYYY-MM-DD');
       dispatch(
         setUserData({
           token: tokens.accessToken,
@@ -175,42 +172,6 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
     });
   };
 
-  const handleOpenTermUrl = async () => {
-    try {
-      await InAppBrowser.isAvailable();
-      InAppBrowser.openAuth(TERM_AND_CONDITION, '', {
-        dismissButtonStyle: 'cancel',
-        ephemeralWebSession: false,
-
-        // For android
-        showTitle: true,
-        enableUrlBarHiding: true,
-        enableDefaultShare: true,
-        forceCloseOnRedirection: true,
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const handleOpenPrivacyUrl = async () => {
-    try {
-      await InAppBrowser.isAvailable();
-      InAppBrowser.openAuth(PRIVACY_STATEMENT, '', {
-        dismissButtonStyle: 'cancel',
-        ephemeralWebSession: false,
-
-        // For android
-        showTitle: true,
-        enableUrlBarHiding: true,
-        enableDefaultShare: true,
-        forceCloseOnRedirection: true,
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   return {
     onSubmit,
     control,
@@ -230,8 +191,9 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
     setBdDate,
     dobError,
     onConfirmDateSelector,
-    handleOpenTermUrl,
-    handleOpenPrivacyUrl,
+    goBack: () => navigation.goBack(),
+    handleOpenTermUrl: openTerms,
+    handleOpenPrivacyUrl: openPrivacy,
   };
 };
 

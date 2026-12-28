@@ -30,6 +30,15 @@ jest.mock('react-native-inappbrowser-reborn', () => ({
   default: {isAvailable: jest.fn(), openAuth: jest.fn()},
 }));
 
+jest.mock('src/modules/auth/shared/post-auth-route', () => ({
+  resolvePostAuth: jest.fn(),
+}));
+
+const {resolvePostAuth} =
+  require('src/modules/auth/shared/post-auth-route') as {
+    resolvePostAuth: jest.Mock<(...args: any[]) => Promise<any>>;
+  };
+
 const {signInWithEmail, signInWithGoogle} =
   require('src/config/auth/neon-auth') as {
     signInWithEmail: ReturnType<typeof jest.fn<(...args: any[]) => any>>;
@@ -49,6 +58,9 @@ const baseRoute = {params: {}, key: 'k', name: 'EmailLogin'} as const;
 
 beforeEach(() => {
   jest.clearAllMocks();
+  resolvePostAuth.mockImplementation(async ({virtuesMissing}) => ({
+    step: virtuesMissing ? 'virtues' : 'done',
+  }));
 });
 
 it('routes a new user to onboarding with the object navigate overload so source reaches the tab', async () => {
@@ -71,7 +83,7 @@ it('routes a new user to onboarding with the object navigate overload so source 
   expect(navigation.navigate).toHaveBeenCalledTimes(1);
   const [arg] = (navigation.navigate as any).mock.calls[0];
   // Must be a single object argument — string+options overload nests source
-  // one level too deep (same regression guard as useSimpleLogin.test.ts).
+  // one level too deep (same regression guard as useContinueWithGoogle.test.ts).
   expect(typeof arg).toBe('object');
   expect(arg).toEqual({
     name: navigationScreenNames.onboardingFirstStep,
@@ -95,10 +107,35 @@ it('routes an existing user straight to the home screen', async () => {
     await result.current.handleEmailLogin();
   });
 
-  expect(navigation.navigate).toHaveBeenCalledWith(
-    navigationScreenNames.bottomNavigation,
-    {source: 'auth'},
+  expect(resolvePostAuth).toHaveBeenCalledWith({virtuesMissing: false});
+  expect(navigation.navigate).toHaveBeenCalledWith({
+    name: navigationScreenNames.bottomNavigation,
+    params: {source: 'auth'},
+  });
+});
+
+it('routes a user who has not answered about devices to that step only', async () => {
+  const navigation = makeNavigation();
+  (signInWithEmail as any).mockResolvedValue({
+    accessToken: 'access-1',
+    user: {id: 'u1', name: 'Ann', email: 'ann@example.com', image: null},
+    isNewUser: false,
+  });
+  resolvePostAuth.mockResolvedValue({step: 'devices', devicesAnswered: false});
+
+  const {result} = renderHook(() =>
+    useEmailLogin({navigation, route: baseRoute}),
   );
+
+  await act(async () => {
+    await result.current.handleEmailLogin();
+  });
+
+  expect(navigation.navigate).toHaveBeenCalledTimes(1);
+  expect(navigation.navigate).toHaveBeenCalledWith({
+    name: navigationScreenNames.onboardingDevicesStep,
+    params: {source: 'auth'},
+  });
 });
 
 it('shows an alert when email/password sign-in fails', async () => {
@@ -123,11 +160,11 @@ it('shows an alert when email/password sign-in fails', async () => {
   );
 });
 
-it('continueWithGoogle (shared hook) produces the same navigate-call shape as useSimpleLogin', async () => {
+it('continueWithGoogle (shared hook) produces the same navigate-call shape as on its own', async () => {
   // Regression guard: Google sign-in moved to
   // src/modules/auth/shared/useContinueWithGoogle.ts and is reused here, so
   // this screen's "Continue with Google" button must keep the same
-  // object-overload navigate() shape as useSimpleLogin.test.ts.
+  // object-overload navigate() shape as useContinueWithGoogle.test.ts.
   const navigation = makeNavigation();
   (signInWithGoogle as any).mockResolvedValue({
     accessToken: 'access-1',
