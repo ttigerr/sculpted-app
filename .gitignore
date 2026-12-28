@@ -77,3 +77,5 @@ android/app/src/main/assets/index.android.bundle
 # Release signing material; never commit
 android/keystore.properties
 android/app/release.keystore
+.env.*
+!.env.example
