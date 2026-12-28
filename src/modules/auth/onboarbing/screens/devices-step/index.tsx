@@ -44,7 +44,7 @@ const DevicesStep = (props: NavigationPropsType) => {
             <Separator height={RFValue(14)} />
             <Text variant="paragraph2" style={styles.paragraph}>
               {
-                "We're planning to use your activities to personalise your goals. Nothing is connected or shared today. We'll ask your permission before reading any data."
+                "We're planning to use your activities to personalise your goals. Nothing is linked or shared today. We'll ask your permission before reading any data."
               }
             </Text>
             <Separator height={RFValue(20)} />
