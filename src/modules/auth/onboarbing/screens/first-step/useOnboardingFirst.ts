@@ -91,8 +91,11 @@ const useOnboardingFirstStep = (props: NavigationPropsType) => {
           await compassService.postCompass(newVirtueGroup);
         }
 
+        // Don't ask about devices again if that was already answered.
         navigation.navigate({
-          name: navigationScreenNames.onboardingDevicesStep,
+          name: props.route.params?.devicesAnswered
+            ? navigationScreenNames.onboardingSecondStep
+            : navigationScreenNames.onboardingDevicesStep,
           params: {source},
         });
       } catch (error) {

@@ -1,12 +1,13 @@
 import {useState} from 'react';
 import {Alert} from 'react-native';
 import {NavigationPropsType} from 'src/utils/types';
-import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 import {setUserData} from 'src/store/slices/auth/authSlice';
 import {
   SignInCancelledError,
   signInWithGoogle,
 } from 'src/config/auth/neon-auth';
+import {resolvePostAuth} from 'src/modules/auth/shared/post-auth-route';
+import {goToPostAuthStep} from 'src/modules/auth/shared/post-auth-navigate';
 import {Dispatch, UnknownAction} from '@reduxjs/toolkit';
 
 // Google sign-in through Neon Auth (see src/config/auth/neon-auth.ts).
@@ -35,16 +36,8 @@ const useContinueWithGoogle = (
           profilePictureUrl: user.image ?? '',
         }),
       );
-      if (isNewUser) {
-        navigation.navigate({
-          name: navigationScreenNames.onboardingFirstStep,
-          params: {source: 'auth'},
-        });
-      } else {
-        navigation.navigate(navigationScreenNames.bottomNavigation, {
-          source: 'auth',
-        });
-      }
+      const result = await resolvePostAuth({virtuesMissing: isNewUser});
+      goToPostAuthStep(navigation, result, {reset: false});
     } catch (error) {
       if (!(error instanceof SignInCancelledError)) {
         Alert.alert(

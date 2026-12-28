@@ -69,7 +69,7 @@ const inRange = ({fromDate, toDate}: CompassRange, day: string) =>
 export const api = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReauth,
-  tagTypes: ['Compass', 'Task', 'Integrations'],
+  tagTypes: ['Compass', 'Task', 'Integrations', 'Virtues'],
   endpoints: builder => ({
     // ---- compass ----
 
@@ -178,6 +178,14 @@ export const api = createApi({
       },
     }),
 
+    // ---- virtues ----
+
+    // The user's saved virtues; empty until they have onboarded.
+    getVirtues: builder.query<{virtues: string[]}, void>({
+      query: () => 'me/virtues',
+      providesTags: ['Virtues'],
+    }),
+
     // ---- integrations ----
 
     // Interest in Garmin/COROS only; nothing is linked to either yet.
@@ -246,6 +254,7 @@ export const {
   useCreateTaskMutation,
   useUpdateTaskMutation,
   useDeleteTaskMutation,
+  useGetVirtuesQuery,
   useGetIntegrationsQuery,
   useSaveIntegrationsMutation,
   useUpdateProfileMutation,

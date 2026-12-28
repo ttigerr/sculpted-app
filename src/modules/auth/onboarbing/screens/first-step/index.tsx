@@ -33,7 +33,10 @@ const FirstStep = (props: NavigationPropsType) => {
         <ScrollView style={styles.scrollView}>
           <Separator height={RFValue(20)} />
           <View style={styles.navigationBarContainer}>
-            <BackButton style={styles.backButton} onPress={goBack} />
+            {/* Nothing to go back to when a relaunch opened this screen. */}
+            {props.navigation.canGoBack?.() !== false && (
+              <BackButton style={styles.backButton} onPress={goBack} />
+            )}
             <View style={styles.progressBarContainer}>
               <ProgressBar progress={1 / 3} />
             </View>

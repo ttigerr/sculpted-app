@@ -6,6 +6,8 @@ import {useDispatch} from 'react-redux';
 import {useForm, FieldValues} from 'react-hook-form';
 import {setUserData} from 'src/store/slices/auth/authSlice';
 import {signInWithEmail} from 'src/config/auth/neon-auth';
+import {resolvePostAuth} from 'src/modules/auth/shared/post-auth-route';
+import {goToPostAuthStep} from 'src/modules/auth/shared/post-auth-navigate';
 import {emailRules, passwordRules} from 'src/modules/auth/sign-up/useSignUp';
 import useContinueWithGoogle from 'src/modules/auth/shared/useContinueWithGoogle';
 
@@ -45,16 +47,8 @@ const useEmailLogin = ({navigation}: NavigationPropsType) => {
           profilePictureUrl: user.image ?? '',
         }),
       );
-      if (isNewUser) {
-        navigation.navigate({
-          name: navigationScreenNames.onboardingFirstStep,
-          params: {source: 'auth'},
-        });
-      } else {
-        navigation.navigate(navigationScreenNames.bottomNavigation, {
-          source: 'auth',
-        });
-      }
+      const result = await resolvePostAuth({virtuesMissing: isNewUser});
+      goToPostAuthStep(navigation, result, {reset: false});
     } catch (error) {
       Alert.alert(
         'Log in failed',

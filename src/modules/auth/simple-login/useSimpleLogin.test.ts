@@ -3,27 +3,39 @@ import {renderHook, act} from '@testing-library/react-native';
 import useSimpleLogin from './useSimpleLogin';
 import {navigationScreenNames} from 'src/utils/navigation-screen-names';
 
-jest.mock('react-redux', () => ({
-  useDispatch: jest.fn(() => jest.fn()),
-}));
-
+jest.mock('react-redux', () => {
+  const dispatch = jest.fn();
+  return {useDispatch: () => dispatch};
+});
 jest.mock('src/config/auth/neon-auth', () => ({
   signInWithGoogle: jest.fn(),
   SignInCancelledError: class SignInCancelledError extends Error {},
 }));
-
 jest.mock('src/config/storage/token-storage', () => ({
-  getAccessToken: jest.fn(async () => null),
+  getAccessToken: jest.fn(),
 }));
-
+jest.mock('src/modules/auth/shared/post-auth-route', () => ({
+  resolvePostAuth: jest.fn(),
+}));
+jest.mock('src/modules/auth/shared/post-auth-navigate', () => ({
+  goToPostAuthStep: jest.fn(),
+}));
 jest.mock('react-native-inappbrowser-reborn', () => ({
   __esModule: true,
   default: {isAvailable: jest.fn(), openAuth: jest.fn()},
 }));
 
-const {signInWithGoogle} = require('src/config/auth/neon-auth') as {
-  signInWithGoogle: ReturnType<typeof jest.fn<(...args: any[]) => any>>;
+const {getAccessToken} = require('src/config/storage/token-storage') as {
+  getAccessToken: jest.Mock<() => Promise<string | null>>;
 };
+const {resolvePostAuth} =
+  require('src/modules/auth/shared/post-auth-route') as {
+    resolvePostAuth: jest.Mock<(...args: any[]) => Promise<any>>;
+  };
+const {goToPostAuthStep} =
+  require('src/modules/auth/shared/post-auth-navigate') as {
+    goToPostAuthStep: jest.Mock;
+  };
 
 const makeNavigation = () => ({
   navigate: jest.fn(),
@@ -36,92 +48,74 @@ const makeNavigation = () => ({
 
 const baseRoute = {params: {}, key: 'k', name: 'Login'} as const;
 
+const launch = async () => {
+  const navigation = makeNavigation();
+  const hook = renderHook(() => useSimpleLogin({navigation, route: baseRoute}));
+  await act(async () => {});
+  return {navigation, ...hook};
+};
+
 beforeEach(() => {
   jest.clearAllMocks();
+  getAccessToken.mockResolvedValue(null);
 });
 
-it('routes a new user to onboarding with the object navigate overload so source reaches the tab', async () => {
-  // Before the fac20f8 fix, navigate was called as navigate(name, {params:{source:'auth'}, key:'...'})
-  // which is React Navigation's string overload: route.params becomes {params:{source:'auth'}, key:'...'}.
-  // The BottomNavigation check `source === 'auth'` would receive undefined and default to profileNavigation.
-  // After the fix, navigate is called as navigate({name, params:{source:'auth'}}) so route.params = {source:'auth'}.
-  // Google sign-in now lives in src/modules/auth/shared/useContinueWithGoogle.ts,
-  // exercised here through useSimpleLogin's handleSignUp (the "Sign up" button
-  // on this screen, which is the Google flow).
-  const navigation = makeNavigation();
-  (signInWithGoogle as any).mockResolvedValue({
-    accessToken: 'access-1',
-    user: {id: 'u1', name: 'Ann', email: 'ann@example.com', image: null},
-    isNewUser: true,
-  });
+it('stops checking straight away when there is no saved session', async () => {
+  const {result} = await launch();
 
-  const {result} = renderHook(() =>
-    useSimpleLogin({navigation, route: baseRoute}),
-  );
-
-  await act(async () => {
-    await result.current.handleSignUp();
-  });
-
-  expect(navigation.navigate).toHaveBeenCalledTimes(1);
-  const [arg] = (navigation.navigate as any).mock.calls[0];
-  // Must be a single object argument — string+options overload nests source one level too deep.
-  expect(typeof arg).toBe('object');
-  expect(arg).toEqual({
-    name: navigationScreenNames.onboardingFirstStep,
-    params: {source: 'auth'},
-  });
+  expect(result.current.checkingSession).toBe(false);
+  expect(resolvePostAuth).not.toHaveBeenCalled();
+  expect(goToPostAuthStep).not.toHaveBeenCalled();
 });
 
-it('routes an existing user straight to the home screen', async () => {
-  const navigation = makeNavigation();
-  (signInWithGoogle as any).mockResolvedValue({
-    accessToken: 'access-1',
-    user: {id: 'u1', name: 'Ann', email: 'ann@example.com', image: null},
-    isNewUser: false,
-  });
+it('is checking until the saved session has been resolved', async () => {
+  getAccessToken.mockResolvedValue('token');
+  resolvePostAuth.mockReturnValue(new Promise(() => {}));
 
-  const {result} = renderHook(() =>
-    useSimpleLogin({navigation, route: baseRoute}),
-  );
+  const {result} = await launch();
 
-  await act(async () => {
-    await result.current.handleSignUp();
-  });
-
-  expect(navigation.navigate).toHaveBeenCalledWith(
-    navigationScreenNames.bottomNavigation,
-    {source: 'auth'},
-  );
+  expect(result.current.checkingSession).toBe(true);
 });
 
-it('shows an alert when sign-in fails with a non-cancellation error', async () => {
-  const navigation = makeNavigation();
-  (signInWithGoogle as any).mockRejectedValue(new Error('Network error'));
-  jest
-    .spyOn(require('react-native').Alert, 'alert')
-    .mockImplementation(() => {});
+it.each(['virtues', 'devices', 'done'])(
+  'resets away on relaunch when resolved to %s',
+  async step => {
+    getAccessToken.mockResolvedValue('token');
+    resolvePostAuth.mockResolvedValue({step});
 
-  const {result} = renderHook(() =>
-    useSimpleLogin({navigation, route: baseRoute}),
-  );
+    const {result, navigation} = await launch();
 
-  await act(async () => {
-    await result.current.handleSignUp();
-  });
+    expect(resolvePostAuth).toHaveBeenCalledWith();
+    expect(goToPostAuthStep).toHaveBeenCalledWith(
+      navigation,
+      {step},
+      {reset: true},
+    );
+    // The screen is being replaced, so it doesn't flash its buttons.
+    expect(result.current.checkingSession).toBe(true);
+  },
+);
 
-  expect(navigation.navigate).not.toHaveBeenCalled();
-  expect(require('react-native').Alert.alert).toHaveBeenCalledWith(
-    'Sign-in failed',
-    'Network error',
-  );
+it('shows the landing screen when the saved session is signed out', async () => {
+  getAccessToken.mockResolvedValue('token');
+  resolvePostAuth.mockResolvedValue({step: 'signedOut'});
+
+  const {result} = await launch();
+
+  expect(result.current.checkingSession).toBe(false);
 });
 
-it('navigates to the dedicated email-login screen from the "Log in" link', () => {
-  const navigation = makeNavigation();
-  const {result} = renderHook(() =>
-    useSimpleLogin({navigation, route: baseRoute}),
-  );
+it('shows the landing screen when the saved session cannot be read', async () => {
+  jest.spyOn(console, 'log').mockImplementationOnce(() => {});
+  getAccessToken.mockRejectedValue(new Error('keychain'));
+
+  const {result} = await launch();
+
+  expect(result.current.checkingSession).toBe(false);
+});
+
+it('navigates to the dedicated email-login screen from the "Log in" link', async () => {
+  const {result, navigation} = await launch();
 
   act(() => {
     result.current.goToEmailLogin();
