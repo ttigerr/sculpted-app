@@ -41,3 +41,8 @@ export const tertiaryGradientColorList = [
   {offset: '80%', color: theme.colors.background, opacity: '1'},
   {offset: '100%', color: theme.colors.background, opacity: '1'},
 ];
+
+export const integrationProviders = [
+  {id: 'garmin', label: 'Garmin'},
+  {id: 'coros', label: 'COROS'},
+] as const;
