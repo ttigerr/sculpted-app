@@ -1,0 +1,161 @@
+import {jest, it, expect, beforeEach} from '@jest/globals';
+import {renderHook, act} from '@testing-library/react-native';
+import useOnboardingDevices from './useOnboardingDevices';
+import {navigationScreenNames} from 'src/utils/navigation-screen-names';
+import {
+  TOAST_DEVICE_REQUIRED_CONFIG,
+  TOAST_SAVE_ERROR_CONFIG,
+} from 'src/consts/constants';
+
+jest.mock('react-native-toast-message', () => ({
+  __esModule: true,
+  default: {show: jest.fn()},
+}));
+
+const mockUnwrap = jest.fn<() => Promise<unknown>>();
+const mockSave = jest.fn((_body: unknown) => ({unwrap: mockUnwrap}));
+jest.mock('src/store/api/api', () => ({
+  useSaveIntegrationsMutation: () => [mockSave],
+}));
+
+const Toast = require('react-native-toast-message').default;
+
+const makeNavigation = () => ({
+  navigate: jest.fn(),
+  goBack: jest.fn(),
+  push: jest.fn(),
+  dispatch: jest.fn(),
+  reset: jest.fn(),
+  setOptions: jest.fn(),
+});
+
+const baseRoute = {
+  params: {source: 'auth'},
+  key: 'k',
+  name: 'OnboardingDevicesStep',
+} as const;
+
+const reminderStep = {
+  name: navigationScreenNames.onboardingSecondStep,
+  params: {source: 'auth'},
+};
+
+const setup = () => {
+  const navigation = makeNavigation();
+  const hook = renderHook(() =>
+    useOnboardingDevices({navigation, route: baseRoute}),
+  );
+  return {navigation, ...hook};
+};
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockUnwrap.mockResolvedValue({});
+});
+
+it('starts with nothing selected and toggles both providers', () => {
+  const {result} = setup();
+  expect(result.current.selected).toEqual([]);
+
+  act(() => result.current.toggleProvider('garmin'));
+  act(() => result.current.toggleProvider('coros'));
+  expect(result.current.selected).toEqual(['garmin', 'coros']);
+
+  act(() => result.current.toggleProvider('garmin'));
+  expect(result.current.selected).toEqual(['coros']);
+});
+
+it('saves the selection and then goes to the reminder step', async () => {
+  const {result, navigation} = setup();
+  act(() => result.current.toggleProvider('garmin'));
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+
+  expect(mockSave).toHaveBeenCalledWith({interested: ['garmin']});
+  expect(navigation.navigate).toHaveBeenCalledWith(reminderStep);
+});
+
+it('makes no request when Continue is tapped with nothing selected', async () => {
+  const {result, navigation} = setup();
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+
+  expect(mockSave).not.toHaveBeenCalled();
+  expect(navigation.navigate).not.toHaveBeenCalled();
+  expect(Toast.show).toHaveBeenCalledWith(TOAST_DEVICE_REQUIRED_CONFIG);
+});
+
+it('shows a toast and stays when saving fails', async () => {
+  jest.spyOn(console, 'error').mockImplementationOnce(() => {});
+  mockUnwrap.mockRejectedValue(new Error('offline'));
+  const {result, navigation} = setup();
+  act(() => result.current.toggleProvider('coros'));
+
+  await act(async () => {
+    await result.current.onSubmit();
+  });
+
+  expect(Toast.show).toHaveBeenCalledWith(TOAST_SAVE_ERROR_CONFIG);
+  expect(navigation.navigate).not.toHaveBeenCalled();
+  expect(result.current.isSaving).toBe(false);
+});
+
+it('ignores extra taps while Continue is saving', async () => {
+  let finish: (value: unknown) => void = () => {};
+  mockUnwrap.mockReturnValue(new Promise(resolve => (finish = resolve)));
+  const {result, navigation} = setup();
+  act(() => result.current.toggleProvider('garmin'));
+
+  let pending: Promise<void> | undefined;
+  act(() => {
+    pending = result.current.onSubmit();
+  });
+  expect(result.current.isSaving).toBe(true);
+
+  act(() => {
+    result.current.onSubmit();
+    result.current.onSkip();
+  });
+  expect(mockSave).toHaveBeenCalledTimes(1);
+  expect(navigation.navigate).not.toHaveBeenCalled();
+
+  await act(async () => {
+    finish({});
+    await pending;
+  });
+  expect(navigation.navigate).toHaveBeenCalledTimes(1);
+});
+
+it('does not navigate if the user left before the save finished', async () => {
+  let finish: (value: unknown) => void = () => {};
+  mockUnwrap.mockReturnValue(new Promise(resolve => (finish = resolve)));
+  const {result, navigation, unmount} = setup();
+  act(() => result.current.toggleProvider('garmin'));
+
+  let pending: Promise<void> | undefined;
+  act(() => {
+    pending = result.current.onSubmit();
+  });
+  unmount();
+
+  await act(async () => {
+    finish({});
+    await pending;
+  });
+  expect(navigation.navigate).not.toHaveBeenCalled();
+});
+
+it('skips straight to the reminder step and saves no interest', () => {
+  const {result, navigation} = setup();
+
+  act(() => result.current.onSkip());
+
+  expect(navigation.navigate).toHaveBeenCalledWith(reminderStep);
+  expect(mockSave).toHaveBeenCalledWith({interested: []});
+  expect(mockUnwrap).not.toHaveBeenCalled();
+  expect(Toast.show).not.toHaveBeenCalled();
+});
