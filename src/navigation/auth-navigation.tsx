@@ -6,6 +6,7 @@ import SimpleLogin from 'src/modules/auth/simple-login';
 import EmailLogin from 'src/modules/auth/email-login';
 import OnboardingFirstStep from 'src/modules/auth/onboarbing/screens/first-step';
 import OnboardingSecondStep from 'src/modules/auth/onboarbing/screens/second-step';
+import OnboardingDevicesStep from 'src/modules/auth/onboarbing/screens/devices-step';
 import EmailVerification from 'src/modules/auth/forgot-password/email-verification/email-verification';
 import OTPVerification from 'src/modules/auth/forgot-password/otp-verification/otp-verification';
 import NewPassword from 'src/modules/auth/forgot-password/new-password/new-password';
@@ -33,6 +34,10 @@ const AuthNavigation = () => {
       <Stack.Screen
         name={navigationScreenNames.onboardingFirstStep}
         component={OnboardingFirstStep}
+      />
+      <Stack.Screen
+        name={navigationScreenNames.onboardingDevicesStep}
+        component={OnboardingDevicesStep}
       />
       <Stack.Screen
         name={navigationScreenNames.onboardingSecondStep}

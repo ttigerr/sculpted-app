@@ -28,6 +28,12 @@ export const TOAST_BASE_CONFIG = {
   visibilityTime: 2000,
 };
 
+export const TOAST_DEVICE_REQUIRED_CONFIG = {
+  type: 'error',
+  text1: 'Pick a device or tap Skip',
+  visibilityTime: 2000,
+};
+
 export const TOAST_SAVE_ERROR_CONFIG = {
   type: 'error',
   text1: "Couldn't save your changes.",

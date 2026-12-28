@@ -17,6 +17,7 @@ const ProfileMain = (props: NavigationPropsType) => {
     onBackButtonPressed,
     goToEditScreen,
     journalReminder,
+    goToConnectedDevices,
     isConfirmationModalVisible,
     isDeleteModalVisible,
     signout,
@@ -101,6 +102,14 @@ const ProfileMain = (props: NavigationPropsType) => {
           <Separator height={RFValue(20)} />
           {/* List items */}
           {/* Hidden: password reset flow is not implemented (mock only); restore a "Reset Password" item calling resetPassword to re-enable. */}
+          <ListItem
+            title="Garmin & COROS"
+            variant="body1"
+            left={<Icon name="stat" size="normal" />}
+            right={<Icon name="right-arrow" size="small" />}
+            onPress={goToConnectedDevices}
+          />
+          <Separator height={RFValue(20)} />
           <ListItem
             title="Journal Reminder"
             variant="body1"

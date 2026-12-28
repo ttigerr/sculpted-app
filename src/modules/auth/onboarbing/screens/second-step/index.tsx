@@ -26,13 +26,13 @@ const SecondStep = (props: NavigationPropsType) => {
           <View style={styles.navigationBarContainer}>
             <BackButton style={styles.backButton} onPress={goBack} />
             <View style={styles.progressBarContainer}>
-              <ProgressBar progress={1} />
+              <ProgressBar progress={3 / 3} />
             </View>
           </View>
           <Separator height={RFValue(20)} />
           <View style={styles.contentContainer}>
             <Text variant="h3" style={styles.h3}>
-              {'STEP 2/2'}
+              {'STEP 3/3'}
             </Text>
             <Separator height={RFValue(14)} />
             <Text variant="h1" style={styles.h1}>

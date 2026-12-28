@@ -1,5 +1,6 @@
 import {createApi} from '@reduxjs/toolkit/query/react';
 import {Compass} from 'src/models/compass/compass';
+import {Integrations} from 'src/models/integrations/integrations';
 import {Task} from 'src/utils/types';
 import {baseQueryWithReauth} from './base-query';
 
@@ -68,7 +69,7 @@ const inRange = ({fromDate, toDate}: CompassRange, day: string) =>
 export const api = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReauth,
-  tagTypes: ['Compass', 'Task'],
+  tagTypes: ['Compass', 'Task', 'Integrations'],
   endpoints: builder => ({
     // ---- compass ----
 
@@ -177,6 +178,22 @@ export const api = createApi({
       },
     }),
 
+    // ---- integrations ----
+
+    // Interest in Garmin/COROS only; nothing is linked to either yet.
+    getIntegrations: builder.query<Integrations, void>({
+      query: () => 'me/integrations',
+      providesTags: ['Integrations'],
+    }),
+
+    saveIntegrations: builder.mutation<
+      Integrations,
+      Pick<Integrations, 'interested'>
+    >({
+      query: body => ({url: 'me/integrations', method: 'PUT', body}),
+      invalidatesTags: ['Integrations'],
+    }),
+
     // ---- account ----
 
     // Saves profile fields collected outside the Google flow (native
@@ -229,6 +246,8 @@ export const {
   useCreateTaskMutation,
   useUpdateTaskMutation,
   useDeleteTaskMutation,
+  useGetIntegrationsQuery,
+  useSaveIntegrationsMutation,
   useUpdateProfileMutation,
   useDeleteAccountMutation,
 } = api;

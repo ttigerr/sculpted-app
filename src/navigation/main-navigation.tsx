@@ -4,6 +4,7 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import AuthNavigation from './auth-navigation';
 import BottomNavigation from './bottom-navigation';
 import ProfileEdit from 'src/modules/profile/profile-edit';
+import ConnectedDevices from 'src/modules/profile/connected-devices';
 import Journal from 'src/modules/homepage/journal';
 import CompassHome from 'src/modules/compass/home';
 import TodoHome from 'src/modules/todo/home';
@@ -42,6 +43,10 @@ const MainNavigation = () => {
         <Stack.Screen
           name={navigationScreenNames.edit}
           component={ProfileEdit}
+        />
+        <Stack.Screen
+          name={navigationScreenNames.connectedDevices}
+          component={ConnectedDevices}
         />
         <Stack.Screen
           name={navigationScreenNames.journal}

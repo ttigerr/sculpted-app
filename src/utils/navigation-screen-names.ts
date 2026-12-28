@@ -10,6 +10,8 @@ export const navigationScreenNames = {
   profileNavigation: 'ProfileNavigation',
   onboardingFirstStep: 'OnboardingFirstStep',
   onboardingSecondStep: 'OnboardingSecondStep',
+  onboardingDevicesStep: 'OnboardingDevicesStep',
+  connectedDevices: 'ConnectedDevices',
   emailVerification: 'EmailVerification',
   otpVerification: 'OTPVerification',
   newPassword: 'NewPassword',

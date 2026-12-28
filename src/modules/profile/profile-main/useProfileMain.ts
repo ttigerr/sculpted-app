@@ -48,6 +48,12 @@ const useProfileMain = (props: NavigationPropsType) => {
     console.log(fromDashboard);
   };
 
+  const goToConnectedDevices = () => {
+    navigation.navigate(navigationScreenNames.connectedDevices, {
+      from: navigationScreenNames.profile,
+    });
+  };
+
   // To handle sign out
   const goToSignup = async () => {
     setIsLoading(true); // Show loader
@@ -136,6 +142,7 @@ const useProfileMain = (props: NavigationPropsType) => {
     goToEditScreen,
     resetPassword,
     journalReminder,
+    goToConnectedDevices,
     userData,
     fromDashboard,
     isConfirmationModalVisible,
