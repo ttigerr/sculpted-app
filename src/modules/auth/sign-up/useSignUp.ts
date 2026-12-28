@@ -120,7 +120,8 @@ const useSignUp = (navigationProps: NavigationPropsType) => {
         password,
         `${firstName} ${lastName}`.trim(),
       );
-      const birthday = moment(bdDate).toISOString();
+      // The API takes a calendar date, not a timestamp.
+      const birthday = moment(bdDate).format('YYYY-MM-DD');
       dispatch(
         setUserData({
           token: tokens.accessToken,

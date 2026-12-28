@@ -159,7 +159,8 @@ const SignUp = (props: NavigationPropsType) => {
           </View>
           <Separator height={RFValue(20)} />
           <Button
-            onPress={onSubmit}
+            // `disabled` only dims this button, so drop the handler too.
+            onPress={checked ? onSubmit : undefined}
             label="Sign up"
             height={62}
             buttonFontSize={24}
