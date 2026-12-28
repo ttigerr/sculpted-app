@@ -1,9 +1,9 @@
 name: Deploy Sculpted App
 
+# Manual only: the TestFlight lane and signing setup are not working yet, so
+# this must not run on push.
 on:
-  push:
-    branches:
-      - main 
+  workflow_dispatch:
 
 jobs:
 
@@ -18,10 +18,18 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+
+      # .env is gitignored, so recreate it from repository variables.
+      # These values are bundled into the app (public), so variables, not secrets.
+      - name: Create .env
+        run: |
+          cat > .env <<EOF
+          API_URL=${{ vars.API_URL }}
+          EOF
 
       - name: Install Fastlane
         run: gem install fastlane -NV

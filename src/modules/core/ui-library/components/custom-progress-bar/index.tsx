@@ -8,9 +8,9 @@ import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {Text} from 'src/modules/core/ui-library';
 
-const CustomProgressBar: React.FC<ProgressBarProps & {progress: number}> = ({
+const CustomProgressBar: React.FC<ProgressBarProps> = ({
   color,
-  progress,
+  progress = 0,
   style,
 }) => (
   <View style={styles.progressBarContainer}>
@@ -21,7 +21,12 @@ const CustomProgressBar: React.FC<ProgressBarProps & {progress: number}> = ({
         style={[styles.progressBar, style]}
       />
     </View>
-    <Text variant="body2" style={{marginLeft: 10}}>
+    <Text
+      variant="body2"
+      style={[
+        styles.progressBarText,
+        {color: progress <= 0 ? '#6F6F70' : '#FFFFFF'},
+      ]}>
       {progress * 100}
       {'%'}
     </Text>
@@ -42,5 +47,10 @@ const styles = StyleSheet.create({
   progressBarContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  progressBarText: {
+    marginLeft: 10,
+    fontSize: 12,
+    fontWeight: '500',
   },
 });

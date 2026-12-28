@@ -1,6 +1,6 @@
 import {StyleSheet} from 'react-native';
 import React from 'react';
-import {Chip} from 'src/modules/core/ui-library';
+import {Chip, Text} from 'src/modules/core/ui-library';
 import {ChipProps} from 'react-native-paper';
 
 type ItemProps = Omit<ChipProps, 'children'> & {
@@ -17,7 +17,7 @@ const SkillsChip: React.FC<ItemProps> = ({
 }) => {
   return (
     <Chip selected={selected} style={styles.chip} onPress={onPress} {...props}>
-      {label}
+      {<Text variant="paragraph1">{label}</Text>}
     </Chip>
   );
 };
@@ -26,6 +26,7 @@ export default SkillsChip;
 
 const styles = StyleSheet.create({
   chip: {
-    marginRight: 12,
+    height: 34,
+    marginRight: 7,
   },
 });

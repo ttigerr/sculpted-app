@@ -3,14 +3,13 @@ import {View, TextInput, StyleSheet, Keyboard} from 'react-native';
 import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
 import {Controller, Control, FieldValues} from 'react-hook-form';
-import {OtpValue} from 'src/utils/types';
 
 type OtpInputProps = {
-  control: Control;
+  control: Control<any>;
   name: string;
   rules: FieldValues;
 };
-const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
+const OtpInput: React.FC<OtpInputProps> = ({control, rules}) => {
   const inputs = useRef<Array<TextInput | null>>([]);
 
   useEffect(() => {
@@ -22,11 +21,16 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
   const handleChangeText = (
     text: string,
     index: number,
-    otp: OtpValue,
-    onChange: (value: OtpValue) => void,
+    otp: number[],
+    onChange: (value: number[]) => void,
   ) => {
-    const newOtp: OtpValue = [...otp] as OtpValue;
-    newOtp[index] = text;
+    let numericValue = parseInt(text, 10);
+    if (isNaN(numericValue)) {
+      numericValue = 0; // fallback for non-numeric
+    }
+
+    const newOtp = [...otp];
+    newOtp[index] = numericValue;
     onChange(newOtp);
 
     if (text && index < 3) {
@@ -37,15 +41,16 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
     }
   };
 
+  // 0 means "empty": the box shows nothing for it.
   const handleBackspace = (
     e: any,
     index: number,
-    otp: OtpValue,
-    onChange: (value: OtpValue) => void,
+    otp: number[],
+    onChange: (value: number[]) => void,
   ) => {
     if (e.nativeEvent.key === 'Backspace' && index > 0) {
-      const newOtp: OtpValue = [...otp] as OtpValue;
-      newOtp[index] = '';
+      const newOtp = [...otp];
+      newOtp[index] = 0;
       onChange(newOtp);
       inputs.current[index - 1]?.focus();
     }
@@ -54,14 +59,12 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
   return (
     <Controller
       control={control}
-      name={name}
-      defaultValue={['', '', '', '']}
+      name="otpCode"
+      defaultValue={[0, 0, 0, 0]}
       rules={rules}
       render={({field: {onChange, value}}) => {
-        const otp: OtpValue =
-          Array.isArray(value) && value.length === 4
-            ? (value as OtpValue)
-            : ['', '', '', ''];
+        const otp: number[] =
+          Array.isArray(value) && value.length === 4 ? value : [0, 0, 0, 0];
         return (
           <View style={styles.container}>
             {otp.map((digit, index) => (
@@ -70,7 +73,7 @@ const OtpInput: React.FC<OtpInputProps> = ({control, name, rules}) => {
                 style={styles.input}
                 keyboardType="numeric"
                 maxLength={1}
-                value={digit}
+                value={digit ? digit.toString() : ''}
                 onChangeText={text =>
                   handleChangeText(text, index, otp, onChange)
                 }
@@ -89,14 +92,13 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: 10,
   },
   input: {
     borderWidth: 2,
     borderColor: theme.colors.textInputBorderColor,
-    borderRadius: 20,
-    width: RFValue(74),
-    height: RFValue(74),
+    borderRadius: 25,
+    width: 80,
+    height: 80,
     textAlign: 'center',
     fontSize: RFValue(24),
     color: theme.colors.textInputColor,

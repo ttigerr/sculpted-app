@@ -1,12 +1,7 @@
-import {userMockData, jwtMockData} from 'src/consts/mock-data';
-
-export const loginMockApiCall = async (): Promise<object> => {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve({
-        token: jwtMockData,
-        user: userMockData,
-      });
-    }, 2000);
+// Stand-in for the email/password reset requests, which the API does not
+// have (accounts sign in with Google). Waits like a request would and
+// returns nothing; it never signs anyone in.
+export const resendOtpMockApiCall = (): Promise<void> =>
+  new Promise(resolve => {
+    setTimeout(resolve, 2000);
   });
-};

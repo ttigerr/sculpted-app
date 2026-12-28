@@ -1,28 +1,27 @@
 import {Compass} from 'src/models/compass/compass';
-import {get, post} from './http-service';
+import {store} from 'src/store/store';
+import {api} from 'src/store/api/api';
 
-/* get the user's compass info for the selected date range
+// Promise-style access to the compass endpoints for code outside React
+// components. Screens use the RTK Query hooks from src/store/api/api.ts.
+
+/* get the user's compass entries for the selected date range
  * params: {fromDate: only show dates including and after this date}
  * optional params: {toDate: show dates upto this date}
  */
-async function getUserCompass(
-  fromDate: string,
-  toDate?: string,
-): Promise<Compass[]> {
-  let url = `compass?fromDate=${fromDate}`;
-
-  if (toDate) {
-    url += `&toDate=${toDate}`;
-  }
-
-  const res = await get<Compass[]>(url);
-  return Array.isArray(res) ? res : [];
+function getUserCompass(fromDate: string, toDate?: string): Promise<Compass[]> {
+  return store
+    .dispatch(
+      api.endpoints.getCompass.initiate(
+        toDate ? {fromDate, toDate} : {fromDate},
+        {subscribe: false, forceRefetch: true},
+      ),
+    )
+    .unwrap();
 }
 
-async function postCompass(data: Compass): Promise<Compass> {
-  const url = 'compass';
-  const res = await post<Compass>(url, data);
-  return res;
+function postCompass(data: Compass): Promise<Compass> {
+  return store.dispatch(api.endpoints.saveCompass.initiate(data)).unwrap();
 }
 
 export const compassService = {

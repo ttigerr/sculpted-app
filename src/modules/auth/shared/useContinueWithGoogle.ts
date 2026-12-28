@@ -1,0 +1,54 @@
+import {useState} from 'react';
+import {Alert} from 'react-native';
+import {NavigationPropsType} from 'src/utils/types';
+import {setUserData} from 'src/store/slices/auth/authSlice';
+import {
+  SignInCancelledError,
+  signInWithGoogle,
+} from 'src/config/auth/neon-auth';
+import {resolvePostAuth} from 'src/modules/auth/shared/post-auth-route';
+import {goToPostAuthStep} from 'src/modules/auth/shared/post-auth-navigate';
+import {Dispatch, UnknownAction} from '@reduxjs/toolkit';
+
+// Google sign-in through Neon Auth (see src/config/auth/neon-auth.ts).
+// Sign-up and log-in are the same Google flow; the API says whether this
+// is a new user, who still has to pick their virtues in onboarding.
+//
+// Offered on src/modules/auth/email-login.
+const useContinueWithGoogle = (
+  navigation: NavigationPropsType['navigation'],
+  dispatch: Dispatch<UnknownAction>,
+) => {
+  const [loading, setIsLoading] = useState(false);
+
+  const continueWithGoogle = async () => {
+    setIsLoading(true);
+    try {
+      const {accessToken, user, isNewUser} = await signInWithGoogle();
+      dispatch(
+        setUserData({
+          token: accessToken,
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          profilePictureUrl: user.image ?? '',
+        }),
+      );
+      const result = await resolvePostAuth({virtuesMissing: isNewUser});
+      goToPostAuthStep(navigation, result, {reset: false});
+    } catch (error) {
+      if (!(error instanceof SignInCancelledError)) {
+        Alert.alert(
+          'Sign-in failed',
+          (error as Error)?.message ?? String(error),
+        );
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return {continueWithGoogle, loading};
+};
+
+export default useContinueWithGoogle;
