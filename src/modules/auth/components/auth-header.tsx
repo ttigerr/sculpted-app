@@ -1,6 +1,5 @@
 import React from 'react';
-import {Image, ImageStyle, StyleSheet, View} from 'react-native';
-import {SplashLogo} from 'assets/img';
+import {StyleSheet, View} from 'react-native';
 import BackButton from 'src/modules/core/components/back-button';
 
 type AuthHeaderProps = {
@@ -19,11 +18,6 @@ const AuthHeader: React.FC<AuthHeaderProps> = ({onBack}) => (
         accessibilityLabel="Back"
       />
     )}
-    <Image
-      source={SplashLogo}
-      style={styles.logo as ImageStyle}
-      resizeMode="contain"
-    />
   </View>
 );
 
@@ -32,15 +26,10 @@ export default AuthHeader;
 const styles = StyleSheet.create({
   container: {
     height: 44,
-    alignItems: 'center',
     justifyContent: 'center',
   },
   backButton: {
     position: 'absolute',
     left: 0,
-  },
-  logo: {
-    width: 36,
-    height: 28,
   },
 });

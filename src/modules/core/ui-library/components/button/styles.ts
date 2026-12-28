@@ -14,10 +14,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: theme.colors.outlinedButtonBorderColor,
     paddingVertical: RFValue(6),
-    borderRadius: 25,
+    borderRadius: 40,
   },
   gradientContainer: {
-    borderRadius: 25,
+    borderRadius: 40,
   },
   buttonText: {
     justifyContent: 'center',

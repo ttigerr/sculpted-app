@@ -1,6 +1,6 @@
 import {StyleSheet} from 'react-native';
-import {theme} from 'src/config/theme';
 import {RFValue} from 'react-native-responsive-fontsize';
+import {theme} from 'src/config/theme';
 
 export const styles = StyleSheet.create({
   container: {
@@ -17,11 +17,34 @@ export const styles = StyleSheet.create({
     paddingVertical: 24,
   },
   title: {
-    fontSize: 28,
+    fontSize: 30,
     lineHeight: 36,
+    fontWeight: '700',
   },
   outlinedButton: {
     paddingVertical: 0,
+  },
+  googleButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 56,
+    borderRadius: 40,
+    borderWidth: 1,
+    borderColor: theme.colors.textInputBorderColor,
+    backgroundColor: '#FFFFFF',
+    gap: 12,
+  },
+  googleButtonPressed: {
+    opacity: 0.8,
+  },
+  googleLogo: {
+    width: 20,
+    height: 20,
+  },
+  googleButtonText: {
+    color: '#1F1F1F',
+    fontWeight: '500',
   },
   divider: {
     flexDirection: 'row',

@@ -1,5 +1,5 @@
 import React from 'react';
-import {SafeAreaView, ScrollView, View} from 'react-native';
+import {Image, Pressable, SafeAreaView, ScrollView, View} from 'react-native';
 import {
   Text,
   Link,
@@ -7,6 +7,7 @@ import {
   Button,
   TextInput,
 } from 'src/modules/core/ui-library';
+import {GoogleLogo} from 'assets/img';
 import {NavigationPropsType} from 'src/utils/types';
 import useEmailLogin from './useEmailLogin';
 import AuthHeader from 'src/modules/auth/components/auth-header';
@@ -78,14 +79,23 @@ const EmailLogin = (props: NavigationPropsType) => {
             <Separator height={RFValue(20)} />
             <Button onPress={handleEmailLogin} label="Log in" height={56} />
             <OrDivider />
-            <Button
+            <Pressable
               onPress={continueWithGoogle}
-              label="Continue with Google"
-              mode="outlined"
-              height={56}
-              // The outlined button's own padding clips the label at 56.
-              style={styles.outlinedButton}
-            />
+              style={({pressed}) => [
+                styles.googleButton,
+                pressed && styles.googleButtonPressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel="Continue with Google">
+              <Image
+                source={GoogleLogo}
+                style={styles.googleLogo}
+                resizeMode="contain"
+              />
+              <Text variant="body2" style={styles.googleButtonText}>
+                {'Continue with Google'}
+              </Text>
+            </Pressable>
             <Separator height={16} />
             <Text variant="caption" style={styles.legal}>
               {'By continuing, you agree to our '}

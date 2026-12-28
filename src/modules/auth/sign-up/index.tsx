@@ -1,26 +1,26 @@
-import {StyleSheet, ScrollView, View} from 'react-native';
-import React from 'react';
 import moment from 'moment';
-import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
-import {
-  TextInput,
-  Button,
-  Text,
-  Link,
-  Separator,
-  CheckBox,
-} from 'src/modules/core/ui-library';
+import React from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { RFValue } from 'react-native-responsive-fontsize';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
+import { theme } from 'src/config/theme';
 import AuthHeader from 'src/modules/auth/components/auth-header';
-import DateButton from 'src/modules/profile/components/date-button';
 import DateSelector from 'src/modules/core/components/date-selector';
 import LoadingModal from 'src/modules/core/components/loading-modal';
-import {NavigationPropsType} from 'src/utils/types';
+import MainWrapper from 'src/modules/core/components/wrapper/MainWrapper';
+import {
+  Button,
+  CheckBox,
+  Link,
+  Separator,
+  Text,
+  TextInput,
+} from 'src/modules/core/ui-library';
+import { toastConfig } from 'src/modules/core/ui-library/components/toast';
+import DateButton from 'src/modules/profile/components/date-button';
+import { NavigationPropsType } from 'src/utils/types';
 import useSignUp from './useSignUp';
-import {theme} from 'src/config/theme';
-import {RFValue} from 'react-native-responsive-fontsize';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import Toast from 'react-native-toast-message';
-import {toastConfig} from 'src/modules/core/ui-library/components/toast';
 
 const SignUp = (props: NavigationPropsType) => {
   const {
@@ -203,8 +203,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   title: {
-    fontSize: 28,
+    fontSize: 30,
     lineHeight: 36,
+    fontWeight: '700',
   },
   bottomLink: {
     fontSize: 16,
